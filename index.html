@@ -805,6 +805,7 @@ body { overflow-x: hidden; overflow-x: clip; }
 .wrow input { flex: 1 1 60%; }
 .wmsg { margin: 0; font-size: 13.5px; color: var(--fg-2); min-height: 1em; text-wrap: pretty; }
 .wmsg.ok { color: var(--green); } .wmsg.bad { color: var(--red); }
+#sbwait { display: none; }
 @media (max-width: 480px) { .wrow { flex-direction: column; } .wrow .btn { width: 100%; justify-content: center; } }
 
 /* ---------- Will it run on your PC? ---------- */
@@ -1707,14 +1708,18 @@ mark { background: linear-gradient(transparent 58%, rgba(139,122,255,.55) 0); co
         <div><span>Cancel</span><b>Anytime</b></div>
       </div>
       <a class="btn pri" id="buygo" target="_blank" rel="noopener noreferrer">Continue to secure checkout</a>
-      <form class="wait" id="waitform" hidden>
+      <form class="wait" id="waitform" method="post" target="sbwait" hidden>
         <label class="wl" for="waitmail">Want to know the moment it opens?</label>
         <div class="wrow">
           <input id="waitmail" type="email" name="email" required autocomplete="email" placeholder="you@example.com" spellcheck="false" enterkeyhint="send">
           <button class="btn pri" type="submit" id="waitgo">Email me</button>
         </div>
+        <input type="hidden" name="_subject" value="Screen Buddy waiting list">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_template" value="table">
         <p class="wmsg" id="waitmsg" role="status" aria-live="polite"></p>
       </form>
+      <iframe name="sbwait" id="sbwait" title="Sign-up" hidden></iframe>
       <p class="lock"><svg width="12" height="12"><use href="#i-lock"/></svg><span id="buynote"></span></p>
     </div>
   </div>
@@ -2019,7 +2024,7 @@ mark { background: linear-gradient(transparent 58%, rgba(139,122,255,.55) 0); co
   // 'https://formsubmit.co/your@email.com' (FormSubmit needs no account; the first message
   // you get asks you to confirm). Only these four services are accepted, so a tampered
   // address cannot quietly send your visitors' emails somewhere else.
-  const SIGNUP = '';
+  const SIGNUP = 'https://formsubmit.co/landonhoehn221@gmail.com';
   const FORMS = /(^|\.)(formsubmit\.co|formspree\.io|getform\.io|buttondown\.email)$/;
   const safeForm = u => { try { const x = new URL(u); return x.protocol === 'https:' && FORMS.test(x.hostname) ? x.href : ''; } catch (e) { return ''; } };
   const PLANS = { monthly: ['Monthly plan', '$25 a month', '$25 every month'], yearly: ['Yearly plan', '$240 a year', '$240 a year (about $20 a month)'] };
@@ -2043,26 +2048,24 @@ mark { background: linear-gradient(transparent 58%, rgba(139,122,255,.55) 0); co
   /* ---------- "Email me when it opens" ---------- */
   const wf = $('waitform'), wmsg = $('waitmsg'), wmail = $('waitmail'), wgo = $('waitgo');
   const say = (text, kind) => { wmsg.textContent = text; wmsg.className = 'wmsg' + (kind ? ' ' + kind : ''); };
-  wf.addEventListener('submit', async e => {
-    e.preventDefault();
+  let sending = null;
+  wf.addEventListener('submit', e => {
     const address = wmail.value.trim();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(address)) { say('That email address does not look right.', 'bad'); wmail.focus(); return; }
     const to = safeForm(SIGNUP);
-    if (!to) { say('Thanks for asking. The waiting list is not switched on yet, so nothing was sent and your address was not kept.'); return; }
+    // The browser's own check lets "a@b" through, so look for a dot in the domain too.
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(address)) { e.preventDefault(); say('That email address does not look right.', 'bad'); wmail.focus(); return; }
+    if (!to) { e.preventDefault(); say('Thanks for asking. The waiting list is not switched on yet, so nothing was sent and your address was not kept.'); return; }
+    wf.action = to;                      // the post goes into the hidden frame, so the page stays put
     wgo.disabled = true; say('Sending…');
-    try {
-      const body = new FormData();
-      body.append('email', address);
-      body.append('_subject', 'Screen Buddy waiting list');
-      const answer = await fetch(to, { method: 'POST', body: body, headers: { Accept: 'application/json' } });
-      if (!answer.ok) throw new Error(answer.status);
-      say('Thanks. We will email you the day it opens, and nothing else.', 'ok');
-      wmail.value = '';
-      wf.querySelector('.wrow').hidden = true;
-    } catch (err) {
-      say('That did not go through. Please try again in a minute.', 'bad');
-    }
-    wgo.disabled = false;
+    clearTimeout(sending);
+    sending = setTimeout(() => { wgo.disabled = false; say('That is taking too long. Please try again in a minute.', 'bad'); }, 20000);
+  });
+  $('sbwait').addEventListener('load', () => {
+    if (!sending) return;                // ignore the frame's own first, empty load
+    clearTimeout(sending); sending = null;
+    wgo.disabled = false; wmail.value = '';
+    wf.querySelector('.wrow').hidden = true;
+    say('Thanks. We will email you the day it opens, and nothing else.', 'ok');
   });
 
   /* ---------- Quiz lab ---------- */
