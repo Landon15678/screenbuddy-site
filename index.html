@@ -2058,7 +2058,7 @@ mark { background: linear-gradient(transparent 58%, rgba(139,122,255,.55) 0); co
     wf.action = to;                      // the post goes into the hidden frame, so the page stays put
     wgo.disabled = true; say('Sending…');
     clearTimeout(sending);
-    sending = setTimeout(() => { wgo.disabled = false; say('That is taking too long. Please try again in a minute.', 'bad'); }, 20000);
+    sending = setTimeout(() => { wgo.disabled = false; say('That is taking too long. Please try again in a minute.', 'bad'); }, 35000);   // the very first send of the day can take ~20s
   });
   $('sbwait').addEventListener('load', () => {
     if (!sending) return;                // ignore the frame's own first, empty load
