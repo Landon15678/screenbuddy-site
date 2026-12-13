@@ -793,6 +793,20 @@ body { overflow-x: hidden; overflow-x: clip; }
 .picker .hint { translate: none; transform: translateX(-50%); }
 .toast, .hint2 { translate: none; left: 0; right: 0; margin-left: auto; margin-right: auto; width: -webkit-max-content; width: max-content; }
 @media (max-width: 900px) { .field textarea, .spot-in input { font-size: 16px; } }
+/* ---------- Email me when it opens ---------- */
+.wait { display: grid; gap: 10px; width: 100%; text-align: left; }
+.wait[hidden] { display: none; }
+.wl { font-size: 14px; font-weight: 600; color: var(--fg); }
+.wrow { display: flex; gap: 8px; }
+.wrow input { flex: 1 1 auto; min-width: 0; padding: 11px 13px; border-radius: 10px; border: 1px solid var(--hair); background: var(--fill); color: var(--fg); font: inherit; font-size: 15px; }
+.wrow input:focus-visible { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(139,122,255,.25); }
+/* the dialog makes every button full width; the one beside the email box must not be */
+.modal .wrow .btn { flex: 0 0 auto; width: auto; padding-inline: 18px; }
+.wrow input { flex: 1 1 60%; }
+.wmsg { margin: 0; font-size: 13.5px; color: var(--fg-2); min-height: 1em; text-wrap: pretty; }
+.wmsg.ok { color: var(--green); } .wmsg.bad { color: var(--red); }
+@media (max-width: 480px) { .wrow { flex-direction: column; } .wrow .btn { width: 100%; justify-content: center; } }
+
 /* ---------- Will it run on your PC? ---------- */
 .spec-card { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 36px; padding: clamp(22px,4vw,40px); border-radius: 14px; background: var(--glass-solid); border: 1px solid var(--hair); max-width: 900px; width: 100%; margin: 0 auto; }
 .spec-card h3 { margin: 0 0 6px; font-size: 15px; font-weight: 650; }
@@ -1693,6 +1707,14 @@ mark { background: linear-gradient(transparent 58%, rgba(139,122,255,.55) 0); co
         <div><span>Cancel</span><b>Anytime</b></div>
       </div>
       <a class="btn pri" id="buygo" target="_blank" rel="noopener noreferrer">Continue to secure checkout</a>
+      <form class="wait" id="waitform" hidden>
+        <label class="wl" for="waitmail">Want to know the moment it opens?</label>
+        <div class="wrow">
+          <input id="waitmail" type="email" name="email" required autocomplete="email" placeholder="you@example.com" spellcheck="false" enterkeyhint="send">
+          <button class="btn pri" type="submit" id="waitgo">Email me</button>
+        </div>
+        <p class="wmsg" id="waitmsg" role="status" aria-live="polite"></p>
+      </form>
       <p class="lock"><svg width="12" height="12"><use href="#i-lock"/></svg><span id="buynote"></span></p>
     </div>
   </div>
@@ -1992,6 +2014,14 @@ mark { background: linear-gradient(transparent 58%, rgba(139,122,255,.55) 0); co
   const CHECKOUT = { monthly: '', yearly: '' };
   const STORES = /(^|\.)(stripe\.com|lemonsqueezy\.com|gumroad\.com|paddle\.com)$/;
   const safeUrl = u => { try { const x = new URL(u); return x.protocol === 'https:' && STORES.test(x.hostname) ? x.href : ''; } catch (e) { return ''; } };
+  // Where the "Email me" addresses go. Leave it empty and the box tells people the truth
+  // instead of pretending. To switch it on, paste one free form address here, for example
+  // 'https://formsubmit.co/your@email.com' (FormSubmit needs no account; the first message
+  // you get asks you to confirm). Only these four services are accepted, so a tampered
+  // address cannot quietly send your visitors' emails somewhere else.
+  const SIGNUP = '';
+  const FORMS = /(^|\.)(formsubmit\.co|formspree\.io|getform\.io|buttondown\.email)$/;
+  const safeForm = u => { try { const x = new URL(u); return x.protocol === 'https:' && FORMS.test(x.hostname) ? x.href : ''; } catch (e) { return ''; } };
   const PLANS = { monthly: ['Monthly plan', '$25 a month', '$25 every month'], yearly: ['Yearly plan', '$240 a year', '$240 a year (about $20 a month)'] };
   const bw = $('buywrap'), buyGo = $('buygo'); let back = null;
   function openBuy(k){
@@ -1999,14 +2029,41 @@ mark { background: linear-gradient(transparent 58%, rgba(139,122,255,.55) 0); co
     $('buyplan').textContent = `${n} · ${p}`; $('buythen').textContent = then;
     const url = safeUrl(CHECKOUT[k]);
     if (url) { buyGo.href = url; buyGo.removeAttribute('aria-disabled'); buyGo.textContent = 'Continue to secure checkout'; $('buynote').textContent = 'You finish on our payment partner’s secure page. We never see your card.'; }
-    else { buyGo.removeAttribute('href'); buyGo.setAttribute('aria-disabled', 'true'); buyGo.textContent = 'Checkout opens soon'; $('buynote').textContent = 'Sales open soon. Secure checkout is not connected yet.'; }
-    bw.hidden = false; $('buyx').focus();
+    else { buyGo.hidden = true; $('buynote').textContent = 'Sales open soon. Nothing is charged today.'; }
+    wf.hidden = !!url;                       // the waiting list only shows while checkout is shut
+    wmsg.textContent = ''; wmsg.className = 'wmsg';
+    bw.hidden = false; (url ? $('buyx') : $('waitmail')).focus();
   }
   function closeBuy(){ bw.hidden = true; if (back && back.focus) back.focus(); }
   document.querySelectorAll('[data-buy]').forEach(b => b.addEventListener('click', () => openBuy(b.dataset.buy)));
   $('buyx').onclick = closeBuy;
   bw.addEventListener('click', e => { if (e.target === bw) closeBuy(); });
   buyGo.addEventListener('click', e => { if (buyGo.getAttribute('aria-disabled') === 'true') e.preventDefault(); });
+
+  /* ---------- "Email me when it opens" ---------- */
+  const wf = $('waitform'), wmsg = $('waitmsg'), wmail = $('waitmail'), wgo = $('waitgo');
+  const say = (text, kind) => { wmsg.textContent = text; wmsg.className = 'wmsg' + (kind ? ' ' + kind : ''); };
+  wf.addEventListener('submit', async e => {
+    e.preventDefault();
+    const address = wmail.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(address)) { say('That email address does not look right.', 'bad'); wmail.focus(); return; }
+    const to = safeForm(SIGNUP);
+    if (!to) { say('Thanks for asking. The waiting list is not switched on yet, so nothing was sent and your address was not kept.'); return; }
+    wgo.disabled = true; say('Sending…');
+    try {
+      const body = new FormData();
+      body.append('email', address);
+      body.append('_subject', 'Screen Buddy waiting list');
+      const answer = await fetch(to, { method: 'POST', body: body, headers: { Accept: 'application/json' } });
+      if (!answer.ok) throw new Error(answer.status);
+      say('Thanks. We will email you the day it opens, and nothing else.', 'ok');
+      wmail.value = '';
+      wf.querySelector('.wrow').hidden = true;
+    } catch (err) {
+      say('That did not go through. Please try again in a minute.', 'bad');
+    }
+    wgo.disabled = false;
+  });
 
   /* ---------- Quiz lab ---------- */
   const Q = [
