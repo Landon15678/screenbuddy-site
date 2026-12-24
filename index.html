@@ -456,7 +456,7 @@ footer small{color:var(--mute)}
 <h4>If you connect your phone</h4><p>Your texts, and pictures of your main screen while it works, go through Telegram.</p>
 <h4>Who else is involved</h4><p>Once it opens, Lemon Squeezy will take payments, so we never see your card. Google serves this website's font and sees your IP address. We never sell your data.</p>
 <h4>Deleting your data</h4><p>Delete the app and its folder to remove what's on your PC. To delete your account, <span class="ct"></span></p>
-<h4>This website</h4><p>No ads and no tracking. Screen Buddy is not for children under 13.</p></div></div>
+<h4>This website</h4><p>No ads and no cookies. We count how many times the page is opened, how often its buttons are used and which site people came from. We don't record who you are. The counts are kept with Supabase. Screen Buddy is not for children under 13.</p></div></div>
 <div class="mw" id="m-terms" hidden><div class="md" role="dialog" aria-modal="true" aria-labelledby="tt"><button class="x" aria-label="Close">✕</button><h3 id="tt">Terms of use</h3><p>Last updated December 23, 2026.</p>
 <h4>Billing</h4><p>You are not charged unless you choose to pay. The monthly plan is $19.99 and renews every month until you cancel. Cancel from your receipt email and keep access until the end of the month you paid for. Your AI company bills you separately.</p>
 <h4>Under 18</h4><p>Ask a parent or guardian first. They need to be the one who pays.</p>
@@ -629,7 +629,21 @@ const open = id => { back = document.activeElement; $(id).hidden = false; $(id).
 const closeAll = () => { document.querySelectorAll('.mw').forEach(m => m.hidden = true); if (back && back.focus) back.focus(); };
 /* Until DOWNLOAD is filled in, the buttons collect emails. Then they turn into the download by themselves. */
 const SIGNUP = 'https://formsubmit.co/ajax/landonhoehn221@gmail.com'; // FormSubmit asks this inbox to confirm once, then sends every address there.
+/* Anonymous daily counts for the owner's dashboard: a name and where people came from, nothing about who they are. The key is Supabase's public one. */
+const cameFrom = (() => {
+  const f = (new URLSearchParams(location.search).get('from') || '').toLowerCase(); if (f) return f;
+  let h = ''; try { h = new URL(document.referrer).hostname; } catch (e) {}
+  for (const s of ['instagram', 'tiktok', 'youtube', 'google']) if (h.includes(s)) return s;
+  return h ? 'other' : 'direct';
+})();
+const count = n => {
+  if (location.hostname !== 'landon15678.github.io' || navigator.webdriver) return;
+  fetch('https://pfcvionimfqwdruajvom.supabase.co/rest/v1/rpc/count_hit', { method: 'POST', keepalive: true, headers: { apikey: 'sb_publishable_HnLHk8xqq3Ugrbf_AQo-gw_TnMOVmfH', 'Content-Type': 'application/json' }, body: JSON.stringify({ p_name: n, p_src: cameFrom }) }).catch(() => {});
+};
+count('visit');
+$('bg').addEventListener('click', () => count('download_click'));
 document.querySelectorAll('.buy').forEach(b => b.addEventListener('click', () => {
+  count('buy_click');
   closeMn(); $('sent').textContent = ''; $('ws').textContent = '';
   const u = safe(DOWNLOAD), g = $('bg');
   if (u) { g.href = u; $('bn').textContent = ''; }
@@ -647,7 +661,7 @@ $('wf').addEventListener('submit', async e => {
     const r = await fetch(SIGNUP, { method: 'POST', signal: stop.signal, headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ email, _subject: 'Screen Buddy waiting list', _template: 'table' }) });
     const d = await r.json();
     if (!r.ok || String(d.success) !== 'true') throw new Error(d.message || r.status);
-    $('wf').hidden = true; say("You're on the list. We'll email you when it opens.");
+    count('email_signup'); $('wf').hidden = true; say("You're on the list. We'll email you when it opens.");
   } catch (err) { console.warn('Sign-up failed:', err.message); say("That didn't go through, so you're not on the list yet. Try again in a bit, or follow @screen._.buddy on Instagram."); }
   clearTimeout(timer); $('wg').disabled = false;
 });
