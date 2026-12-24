@@ -10,16 +10,38 @@
 body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;box-sizing:border-box;background:#120d2b;color:#f6f4ff;font:17px/1.55 "Segoe UI",system-ui,sans-serif}
 main{max-width:440px;background:#221a52;border:1px solid rgba(255,255,255,.14);border-radius:22px;padding:32px}
 h1{margin:0 0 10px;font-size:30px;line-height:1.15}p{margin:0;color:#b9b2dd}a{display:inline-block;margin-top:20px;color:#a796ff}
+form{margin-top:20px;display:grid;gap:12px}form[hidden]{display:none}label{display:grid;gap:6px;color:#f6f4ff}
+input,button{font:inherit;border-radius:12px;padding:12px 14px;box-sizing:border-box;width:100%}input{background:#120d2b;color:#f6f4ff;border:1px solid rgba(255,255,255,.3)}
+button{background:#6f55f2;color:#fff;border:0;font-weight:600;cursor:pointer}button:disabled{opacity:.6}
 </style>
 </head>
 <body>
-<main><h1 id="t">Check the app</h1><p id="p">Open Screen Buddy on your Windows PC and sign in with your email and password.</p><a href="./">Screen Buddy home</a></main>
+<main><h1 id="t">Check the app</h1><p id="p">Open Screen Buddy on your Windows PC and sign in with your email and password.</p>
+<form id="f" hidden><label>New password<input id="a" type="password" autocomplete="new-password" minlength="8" required></label><label>Type it again<input id="b" type="password" autocomplete="new-password" minlength="8" required></label><button id="go">Save new password</button><p id="m" role="alert"></p></form>
+<a href="./">Screen Buddy home</a></main>
 <script>
 // Supabase sends people here from its emails, with the result in the address.
 const q = new URLSearchParams(location.hash.slice(1) || location.search.slice(1));
 const show = (t, p) => { document.getElementById('t').textContent = t; document.getElementById('p').textContent = p; };
 if (q.get('error') || q.get('error_code')) show("That link didn't work", 'It may have expired or already been used. Try signing in to Screen Buddy on your PC, and if that fails, ask for a new email there.');
 else if (q.get('type') === 'signup') show('Your email is confirmed', 'Go back to Screen Buddy on your Windows PC and sign in with your email and password.');
+else if (q.get('type') === 'recovery' && q.get('access_token')) {
+  show('Pick a new password', 'Use at least 8 characters.');
+  const $ = id => document.getElementById(id), token = q.get('access_token');
+  $('f').hidden = false;
+  $('f').onsubmit = async e => {
+    e.preventDefault();
+    if ($('a').value !== $('b').value) { $('m').textContent = "Those two don't match."; return; }
+    $('go').disabled = true; $('m').textContent = 'Saving...';
+    try {
+      const r = await fetch('https://pfcvionimfqwdruajvom.supabase.co/auth/v1/user', { method: 'PUT', headers: { apikey: 'sb_publishable_HnLHk8xqq3Ugrbf_AQo-gw_TnMOVmfH', authorization: 'Bearer ' + token, 'content-type': 'application/json' }, body: JSON.stringify({ password: $('a').value }) });
+      if (r.ok) { $('f').hidden = true; show('Your password is changed', 'Go back to Screen Buddy on your Windows PC and sign in with the new one.'); return; }
+      const d = await r.json().catch(() => ({}));
+      $('m').textContent = r.status === 401 || r.status === 403 ? 'This link has expired. Ask for a new email in Screen Buddy.' : d.msg || "That didn't save. Try again.";
+    } catch { $('m').textContent = "Couldn't connect. Check your internet and try again."; }
+    $('go').disabled = false;
+  };
+}
 history.replaceState(null, '', location.pathname); // Take the sign-in token out of the address and history.
 </script>
 </body>
