@@ -450,7 +450,7 @@ footer small{color:var(--mute)}
 <div class="mw" id="m-buy" hidden><div class="md" role="dialog" aria-modal="true" aria-labelledby="bt"><button class="x" aria-label="Close">✕</button><h3 id="bt">Get 10 free tries</h3><p id="bp">Download it on your Windows PC, unzip it, open ScreenBuddy.exe and make an account. We'll email you a 6 digit code to type in, so check your spam folder too. Windows may show a blue warning the first time, because the app is new and it isn't digitally signed yet, so Windows can't check who made it. If you're unsure, don't run it. You also need an AI key, or a PC that can run the free AI.</p><form id="wf" novalidate hidden><label for="wm">Your email</label><div class="wrow"><input id="wm" type="email" name="email" autocomplete="email" placeholder="you@example.com" spellcheck="false" enterkeyhint="send"><button class="btn pri" id="wg" type="submit">Tell me</button></div><p class="fine">Only for telling you when it opens. You need to be 13 or older.</p></form><p id="ws" role="status"></p><p id="bn" style="margin-top:12px;font-weight:700;color:var(--ink)"></p><a class="btn pri" id="bg" style="width:100%;margin-top:18px" target="_blank" rel="noopener noreferrer">Download for Windows</a><button class="btn sec" id="send" style="width:100%;margin-top:10px">Send it to my PC</button><p id="sent" role="status" style="margin-top:10px"></p></div></div>
 <div class="mw" id="m-priv" hidden><div class="md" role="dialog" aria-modal="true" aria-labelledby="pt"><button class="x" aria-label="Close">✕</button><h3 id="pt">Privacy policy</h3><p>Last updated December 24, 2026.</p>
 <h4>What stays on your PC</h4><p>Your settings, chats and AI key are saved in your Windows user folder. We can't see them.</p>
-<h4>If you left your email here before it opened</h4><p>We use it only to tell you when Screen Buddy opens. It was sent to us by FormSubmit, a form service, and arrived in our Gmail inbox. To have it deleted, <span class="ct"></span></p>
+<h4>If you left your email here before it opened</h4><p>We use it only to tell you when Screen Buddy opens. It is saved with Supabase, the service that also keeps our accounts. To have it deleted, <span class="ct"></span></p>
 <h4>What we keep about your account</h4><p>Your email address, the date your plan runs until, and how many free tries you have left. Your password is stored scrambled by our sign-in provider, Supabase, so we can't read it. If you tick the box to share tips, we also keep short notes on how your school's website is laid out, linked to your account.</p>
 <h4>What is sent to do a job</h4><p>Your message and pictures of your screen go to the AI company you picked, using your own key. If you picked a box, only the box is sent. Otherwise it's your whole main screen. That company's privacy rules apply. If you use a free AI on your own PC, they stay on your PC.</p>
 <h4>If you connect your phone</h4><p>Your texts, and pictures of your main screen while it works, go through Telegram.</p>
@@ -628,12 +628,12 @@ let back = null;
 const open = id => { back = document.activeElement; $(id).hidden = false; $(id).querySelector('.x').focus(); };
 const closeAll = () => { document.querySelectorAll('.mw').forEach(m => m.hidden = true); if (back && back.focus) back.focus(); };
 /* Until DOWNLOAD is filled in, the buttons collect emails. Then they turn into the download by themselves. */
-const SIGNUP = 'https://formsubmit.co/ajax/landonhoehn221@gmail.com'; // FormSubmit asks this inbox to confirm once, then sends every address there.
+const SIGNUP = 'https://pfcvionimfqwdruajvom.supabase.co/rest/v1/rpc/join_waitlist'; // Saves the address in Supabase, table waitlist. Nobody can read that list from here.
 /* Anonymous daily counts for the owner's dashboard: a name and where people came from, nothing about who they are. The key is Supabase's public one. */
 const cameFrom = (() => {
   const f = (new URLSearchParams(location.search).get('from') || '').toLowerCase(); if (f) return f;
   let h = ''; try { h = new URL(document.referrer).hostname; } catch (e) {}
-  for (const s of ['instagram', 'tiktok', 'youtube', 'google']) if (h.includes(s)) return s;
+  for (const s of ['instagram', 'tiktok', 'youtube', 'facebook', 'google']) if (h.includes(s)) return s;
   return h ? 'other' : 'direct';
 })();
 const count = n => {
@@ -658,9 +658,8 @@ $('wf').addEventListener('submit', async e => {
   $('wg').disabled = true; say('Sending…');
   const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 35000);
   try {
-    const r = await fetch(SIGNUP, { method: 'POST', signal: stop.signal, headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ email, _subject: 'Screen Buddy waiting list', _template: 'table' }) });
-    const d = await r.json();
-    if (!r.ok || String(d.success) !== 'true') throw new Error(d.message || r.status);
+    const r = await fetch(SIGNUP, { method: 'POST', signal: stop.signal, headers: { apikey: 'sb_publishable_HnLHk8xqq3Ugrbf_AQo-gw_TnMOVmfH', 'Content-Type': 'application/json' }, body: JSON.stringify({ p_email: email, p_src: cameFrom }) });
+    if (!r.ok) throw new Error(r.status);
     count('email_signup'); $('wf').hidden = true; say("You're on the list. We'll email you when it opens.");
   } catch (err) { console.warn('Sign-up failed:', err.message); say("That didn't go through, so you're not on the list yet. Try again in a bit, or follow @screen._.buddy on Instagram."); }
   clearTimeout(timer); $('wg').disabled = false;
