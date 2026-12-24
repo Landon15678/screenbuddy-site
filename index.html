@@ -9,8 +9,8 @@
 <meta property="og:title" content="Screen Buddy · Your school to-do list, done by itself">
 <meta property="og:description" content="For Windows. 10 free tries, no card.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://landon15678.github.io/screenbuddy-site/">
-<meta property="og:image" content="https://landon15678.github.io/screenbuddy-site/poster.jpg">
+<meta property="og:url" content="https://screenbuddy.pages.dev/">
+<meta property="og:image" content="https://screenbuddy.pages.dev/poster.jpg">
 <meta name="theme-color" content="#120d2b">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236a55f5'/%3E%3Ccircle cx='16' cy='16' r='3.5' fill='white'/%3E%3Cpath d='M8 12V10a2 2 0 0 1 2-2h2M20 8h2a2 2 0 0 1 2 2v2M24 20v2a2 2 0 0 1-2 2h-2M12 24h-2a2 2 0 0 1-2-2v-2' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -620,7 +620,7 @@ if ('IntersectionObserver' in window) {
 
 /* Modals */
 const DOWNLOAD = 'https://github.com/Landon15678/screenbuddy-site/releases/latest/download/ScreenBuddy.zip'; // The https link to the app's zip file. Paying happens inside the app, so the payment finds the right account.
-const SITE = 'https://landon15678.github.io/screenbuddy-site/';     // This page's public address, for the Send it to my PC button. Empty: the address it's opened at.
+const SITE = 'https://screenbuddy.pages.dev/';     // This page's public address, for the Send it to my PC button. Empty: the address it's opened at.
 const CONTACT = 'screenbuddy220@gmail.com';  // A support email address that isn't anyone's personal one.
 const safe = u => { try { return new URL(u).protocol === 'https:' ? u : ''; } catch (e) { return ''; } };
 document.querySelectorAll('.ct').forEach(e => { e.textContent = CONTACT ? 'write to ' + CONTACT + '.' : 'message @screen._.buddy on Instagram.'; });
@@ -637,7 +637,7 @@ const cameFrom = (() => {
   return h ? 'other' : 'direct';
 })();
 const count = n => {
-  if (location.hostname !== 'landon15678.github.io' || navigator.webdriver) return;
+  if (!['screenbuddy.pages.dev', 'landon15678.github.io'].includes(location.hostname) || navigator.webdriver) return;
   fetch('https://pfcvionimfqwdruajvom.supabase.co/rest/v1/rpc/count_hit', { method: 'POST', keepalive: true, headers: { apikey: 'sb_publishable_HnLHk8xqq3Ugrbf_AQo-gw_TnMOVmfH', 'Content-Type': 'application/json' }, body: JSON.stringify({ p_name: n, p_src: cameFrom }) }).catch(() => {});
 };
 count('visit');
