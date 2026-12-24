@@ -118,6 +118,13 @@ nav.top a:hover{color:var(--ink);background:rgba(255,255,255,.07)}
     </div>
   </div>
 </section>
+<section id="video">
+  <div class="wrap">
+    <h2 class="rv">See it in under a minute.</h2>
+    <video controls playsinline preload="none" poster="poster.jpg" src="promo.mp4" aria-label="Screen Buddy promo video" style="display:block;width:100%;border-radius:22px;margin-top:28px;background:#000;aspect-ratio:16/9"></video>
+    <p class="note2">Simulated demo.</p>
+  </div>
+</section>
 
 <style>
 #sites{padding:34px 0;border-block:1px solid var(--line);background:#0e0a24}
@@ -264,13 +271,6 @@ nav.top a:hover{color:var(--ink);background:rgba(255,255,255,.07)}
 .stp h3{font-size:22px;margin-bottom:8px}.stp p{color:var(--mute)}
 @media(max-width:760px){.steps{grid-template-columns:1fr}}
 </style>
-<section id="video">
-  <div class="wrap">
-    <h2 class="rv">See it in under a minute.</h2>
-    <video controls playsinline preload="none" poster="poster.jpg" src="promo.mp4" aria-label="Screen Buddy promo video" style="display:block;width:100%;border-radius:22px;margin-top:28px;background:#000;aspect-ratio:16/9"></video>
-    <p class="note2">Simulated demo.</p>
-  </div>
-</section>
 <section id="how" style="padding-top:0">
   <div class="wrap">
     <h2 class="rv">Three steps. That's it.</h2>
@@ -307,6 +307,10 @@ nav.top a:hover{color:var(--ink);background:rgba(255,255,255,.07)}
       <div class="rv"><h3>A Windows PC</h3><ul><li><b>Windows 10 or 11.</b> It doesn't run on a Mac, a Chromebook or a phone.</li><li><b>For jobs you text it,</b> the PC has to be on, unlocked and online.</li><li><b>The first time you open it,</b> Windows may show a warning, because the app isn't digitally signed yet and Windows can't check who made it. If you're unsure, don't run it.</li></ul></div>
       <div class="rv"><h3>An AI to run it</h3><ul><li><b>Screen Buddy is the hands and eyes.</b> An AI does the thinking, and you pick which one.</li><li><b>ChatGPT Plus and Claude Pro don't cover it.</b> Those plans are only for their own apps. You can get an API key from an AI company and pay them for what you use, or run a free AI if your PC has an NVIDIA graphics card with at least 4 GB.</li><li><b>The three ways are right below.</b> You can switch anytime in settings.</li></ul></div>
     </div>
+    <div class="key rv" id="key"><h3>Get a ChatGPT key in three steps</h3>
+      <ol><li>Make an account on <a href="https://platform.openai.com/api-keys" target="_blank" rel="noopener noreferrer">OpenAI's key page</a>. It's separate from ChatGPT Plus.</li><li>Add a little credit under Billing and set a spending limit.</li><li>Press Create new secret key, copy it, and paste it into Screen Buddy under Settings, AI. Never share it with anyone.</li></ol>
+      <p><b>What it costs:</b> about a cent and a half a step at OpenAI's list price in December 2026. Four short practice assignments took 22 steps in our test with Claude, so that would be roughly 35 cents. It's an estimate, not a real bill, and hard jobs cost more.</p>
+      <p><b>Under 18?</b> Ask a parent to make the account and set the limit. OpenAI only allows minors with a parent's OK.</p></div>
   </div>
 </section>
 
@@ -318,6 +322,7 @@ nav.top a:hover{color:var(--ink);background:rgba(255,255,255,.07)}
 .way .tag{align-self:flex-start;border-radius:999px;padding:4px 12px;font-size:13px;font-weight:800;border:1px solid var(--line);color:var(--mute)}
 .way.top .tag{background:var(--vi);border-color:var(--vi);color:#fff}
 .way dl{margin:18px 0 0;display:grid;gap:10px}.way dt{font-size:13px;color:var(--mute);font-weight:700}.way dd{margin:0;font-weight:600}
+.key{margin-top:26px;background:var(--card);border:2px solid var(--vi);border-radius:20px;padding:26px}.key h3{font-size:22px;margin-bottom:10px}.key ol{margin:0 0 14px;padding-left:22px;display:grid;gap:8px}.key p{color:var(--mute);margin-top:10px}.key a{color:inherit;text-decoration:underline}
 .nopc{margin-top:18px;border:1px dashed var(--line);border-radius:20px;padding:22px 26px}
 .nopc h3{font-size:20px;margin-bottom:6px}.nopc p{color:var(--mute)}
 @media(max-width:860px){.ways{grid-template-columns:1fr}}
@@ -396,7 +401,7 @@ nav.top a:hover{color:var(--ink);background:rgba(255,255,255,.07)}
     <div class="faq">
       <details><summary>Can it really do a whole job by itself?</summary><p>Yes, for many jobs on websites and apps. It works one step at a time, like a person would, so long jobs take a while. Some sites block it or confuse it, and then it tells you where it got stuck.</p></details>
       <details><summary>How does texting it work?</summary><p>Through Telegram, a free chat app. You make your own private bot, which takes a few minutes, and the app shows you how. Only your phone can use it. Jobs run on your PC, so it has to be on and unlocked.</p></details>
-      <details><summary>Which AI does it use?</summary><p>The one you choose: Claude, ChatGPT, Gemini, Grok, Mistral, Groq, OpenRouter, or a free one on your own PC. Most companies let you set a spending limit.</p></details>
+      <details><summary>Which AI does it use?</summary><p>The one you choose: Claude, ChatGPT, Gemini, Grok, Mistral, Groq, OpenRouter, or a free one on your own PC. Most companies let you set a spending limit. Each has its own age rule: Gemini, Grok, Groq and OpenRouter say you must be 18 or older.</p></details>
       <details><summary>What will the AI cost me?</summary><p>It depends on the AI and the job. In our test in December 2026, one step (look, then click or type) used about 7,200 tokens. At list prices that's under a tenth of a cent with Claude Haiku 5.5, and about a cent and a half with Claude Sonnet 5.6. A small job takes a few steps, and a long one can take hundreds.</p></details>
       <details><summary>Does it work on my school's site?</summary><p>It uses your screen the way you do, so it can work on most sites you can open, like Canvas, Google Classroom, Schoology and Blackboard. We're still testing it on these sites, so use your free tries to see if yours works. It won't run in a locked test browser.</p></details>
       <details><summary>I'm on my phone. How do I get it?</summary><p>Press Get 10 free tries, then Send it to my PC, and open the link on your Windows PC. After that you can text it jobs from your phone.</p></details>
@@ -447,7 +452,7 @@ footer small{color:var(--mute)}
 @media(max-width:860px){.stick{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;gap:12px;align-items:center;justify-content:space-between;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(14,10,36,.95);border-top:1px solid var(--line);transform:translateY(110%);visibility:hidden;transition:transform .3s,visibility .3s}.stick.on{transform:none;visibility:visible}.stick b{line-height:1.2}.stick small{display:block;color:var(--mute);font-weight:600}footer{padding-bottom:110px}}
 </style>
 <div class="stick" id="stick"><b>10 free tries<small>For Windows</small></b><button class="btn pri buy">Get 10 free tries</button></div>
-<div class="mw" id="m-buy" hidden><div class="md" role="dialog" aria-modal="true" aria-labelledby="bt"><button class="x" aria-label="Close">✕</button><h3 id="bt">Get 10 free tries</h3><p id="bp">Download it on your Windows PC, unzip it, open ScreenBuddy.exe and make an account. We'll email you a 6 digit code to type in, so check your spam folder too. Windows may show a blue warning the first time, because the app is new and it isn't digitally signed yet, so Windows can't check who made it. If you're unsure, don't run it. You also need an AI key, or an NVIDIA graphics card to run the free one.</p><form id="wf" novalidate hidden><label for="wm">Your email</label><div class="wrow"><input id="wm" type="email" name="email" autocomplete="email" placeholder="you@example.com" spellcheck="false" enterkeyhint="send"><button class="btn pri" id="wg" type="submit">Tell me</button></div><p class="fine">We only use it to tell you when the download is open. You need to be 13 or older.</p></form><p id="ws" role="status"></p><p id="bn" style="margin-top:12px;font-weight:700;color:var(--ink)"></p><a class="btn pri" id="bg" style="width:100%;margin-top:18px" target="_blank" rel="noopener noreferrer">Download for Windows</a><button class="btn sec" id="send" style="width:100%;margin-top:10px">Send it to my PC</button><p id="sent" role="status" style="margin-top:10px"></p></div></div>
+<div class="mw" id="m-buy" hidden><div class="md" role="dialog" aria-modal="true" aria-labelledby="bt"><button class="x" aria-label="Close">✕</button><h3 id="bt">Get 10 free tries</h3><p id="bp">Download it on your Windows PC, unzip it, open ScreenBuddy.exe and make an account. We'll email you a 6 digit code to type in, so check your spam folder too. Windows may show a blue warning the first time, because the app is new and it isn't digitally signed yet, so Windows can't check who made it. If you're unsure, don't run it. You also need an AI key, or an NVIDIA graphics card to run the free one. <a href="#key" id="kl" style="color:inherit;text-decoration:underline">How to get a key</a>.</p><form id="wf" novalidate hidden><label for="wm">Your email</label><div class="wrow"><input id="wm" type="email" name="email" autocomplete="email" placeholder="you@example.com" spellcheck="false" enterkeyhint="send"><button class="btn pri" id="wg" type="submit">Tell me</button></div><p class="fine">We only use it to tell you when the download is open. You need to be 13 or older.</p></form><p id="ws" role="status"></p><p id="bn" style="margin-top:12px;font-weight:700;color:var(--ink)"></p><a class="btn pri" id="bg" style="width:100%;margin-top:18px" target="_blank" rel="noopener noreferrer">Download for Windows</a><button class="btn sec" id="send" style="width:100%;margin-top:10px">Send it to my PC</button><p id="sent" role="status" style="margin-top:10px"></p></div></div>
 <div class="mw" id="m-priv" hidden><div class="md" role="dialog" aria-modal="true" aria-labelledby="pt"><button class="x" aria-label="Close">✕</button><h3 id="pt">Privacy policy</h3><p>Last updated December 24, 2026.</p>
 <h4>What stays on your PC</h4><p>Your settings, chats and AI key are saved in your Windows user folder. We can't see them.</p>
 <h4>If you left your email here before it opened</h4><p>We use it only to tell you when Screen Buddy opens. It is saved with Supabase, the service that also keeps our accounts. To have it deleted, <span class="ct">write to screenbuddy220@gmail.com.</span></p>
@@ -646,7 +651,7 @@ document.querySelectorAll('.buy').forEach(b => b.addEventListener('click', () =>
   count('buy_click');
   closeMn(); $('sent').textContent = ''; $('ws').textContent = '';
   const u = safe(DOWNLOAD), g = $('bg');
-  if (u) { g.href = u; $('bn').textContent = ''; }
+  if (u) { g.href = u; $('bn').textContent = onPhone ? "It runs on a Windows PC, so send yourself the link and open it there." : ''; }
   else { $('bt').textContent = "It's almost here"; $('bp').textContent = "Screen Buddy isn't open yet. Leave your email and we'll tell you the moment you can download it."; }
   g.hidden = $('send').hidden = $('bn').hidden = !u; $('wf').hidden = !!u;
   open('m-buy'); if (!u) $('wm').focus();
@@ -664,8 +669,12 @@ $('wf').addEventListener('submit', async e => {
   } catch (err) { console.warn('Sign-up failed:', err.message); say("That didn't go through, so you're not on the list yet. Try again in a bit, or follow @screen._.buddy on Instagram."); }
   clearTimeout(timer); $('wg').disabled = false;
 });
-/* Most people arrive on a phone from a video, but the app needs a PC. */
+/* Most people arrive on a phone from a video, but the app needs a PC. There, sending the link comes first. */
+const onPhone = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+if (onPhone) { $('bg').before($('send')); $('send').className = 'btn pri'; $('bg').className = 'btn sec'; $('send').style.marginTop = '18px'; $('bg').style.marginTop = '10px'; }
+$('kl').addEventListener('click', closeAll);
 $('send').addEventListener('click', async () => {
+  count('send_click');
   const url = safe(SITE) || location.href.split('#')[0];
   if (navigator.share) { try { await navigator.share({ title: 'Screen Buddy', text: 'Open this on my Windows PC', url }); return; } catch (e) { if (e.name === 'AbortError') return; } }
   try { await navigator.clipboard.writeText(url); $('sent').textContent = 'Link copied. Send it to yourself and open it on your PC.'; }
@@ -680,7 +689,7 @@ document.querySelectorAll('.mw').forEach(m => m.addEventListener('click', e => {
 addEventListener('keydown', e => { if (e.key === 'Escape') { closeAll(); closeMn(); } });
 
 /* Custom 404 for unknown links */
-const known = ['top', 'sites', 'versus', 'examples', 'video', 'how', 'jobs', 'need', 'ai', 'privacy', 'pricing', 'faq'];
+const known = ['top', 'sites', 'versus', 'examples', 'video', 'how', 'jobs', 'need', 'key', 'ai', 'privacy', 'pricing', 'faq'];
 function route(){
   const h = decodeURIComponent(location.hash.slice(1)), bad = !!h && !known.includes(h);
   $('nf').hidden = !bad;
