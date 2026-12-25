@@ -1,0 +1,42 @@
+# Uploads the site to screenbuddy.pages.dev after every push to main, then tells Bing and other IndexNow search engines about the guides.
+# Needs two repository secrets: CLOUDFLARE_API_TOKEN (permission: Account, Cloudflare Pages, Edit) and CLOUDFLARE_ACCOUNT_ID.
+# Until both exist it does nothing.
+name: Upload to Cloudflare
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: cloudflare
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - id: ready
+        run: |
+          if [ -n "$CLOUDFLARE_API_TOKEN" ] && [ -n "$CLOUDFLARE_ACCOUNT_ID" ]; then echo "yes=1" >> "$GITHUB_OUTPUT"; else echo "Cloudflare secrets not set yet, nothing uploaded."; fi
+      - if: steps.ready.outputs.yes
+        uses: actions/checkout@v6
+      - name: Upload everything except the app zip, which is over Cloudflare's 25 MB limit
+        if: steps.ready.outputs.yes
+        run: |
+          mkdir "$RUNNER_TEMP/site"
+          git ls-files | grep -v -e '^ScreenBuddy.zip$' -e '^\.github/' | xargs -d '\n' cp --parents -t "$RUNNER_TEMP/site"
+          test -s "$RUNNER_TEMP/site/index.html" && test -s "$RUNNER_TEMP/site/latest.json"
+          cd "$RUNNER_TEMP"
+          npx --yes wrangler@4 pages deploy site --project-name=screenbuddy --branch=main --commit-hash="$GITHUB_SHA" --commit-dirty=true
+      - name: Check it is live and tell search engines
+        if: steps.ready.outputs.yes
+        run: |
+          sleep 20
+          curl -fsS https://screenbuddy.pages.dev/sitemap.xml -o map.xml
+          cmp map.xml sitemap.xml
+          key=$(ls | grep -E '^[0-9a-f]{32}\.txt$' | sed 's/\.txt//')
+          grep -o '<loc>[^<]*' map.xml | sed 's/<loc>//' | jq -R . | jq -s --arg k "$key" '{host:"screenbuddy.pages.dev",key:$k,urlList:.}' > urls.json
+          curl -sS -o /dev/null -w 'IndexNow answered %{http_code}\n' -H 'Content-Type: application/json; charset=utf-8' -d @urls.json https://api.indexnow.org/indexnow || true
