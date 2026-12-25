@@ -4,167 +4,135 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Screen Buddy · Your school to-do list, done by itself</title>
-<meta name="claude:search" content="Product website for Screen Buddy, an AI helper for Windows that does jobs on your computer. The top shows a school to-do list ticking itself off. Visitors watch live demos on a tilted 3D screen: it circles an answer, fills in a form by moving its own cursor, takes a job texted from a phone, explains a problem and switches between AIs. Dark violet page with a video, one monthly plan, what you need before buying, and an FAQ.">
-<meta name="description" content="Text Screen Buddy your school to-do list. It opens the sites on your Windows PC, clicks, types and finishes the job by itself. Works with Claude, ChatGPT, Gemini and more. For Windows. 10 free tries, no card.">
+<meta name="description" content="Type one sentence and Screen Buddy goes through your missing work on your Windows PC, one by one. Or point it at just one assignment. Works with Claude, ChatGPT, Gemini and more. 10 free tries, no card.">
 <meta property="og:title" content="Screen Buddy · Your school to-do list, done by itself">
 <meta property="og:description" content="For Windows. 10 free tries, no card.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://screenbuddy.pages.dev/">
-<meta property="og:image" content="https://screenbuddy.pages.dev/poster.jpg">
-<meta name="theme-color" content="#120d2b">
+<meta property="og:image" content="https://screenbuddy.pages.dev/art-share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b1440">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236a55f5'/%3E%3Ccircle cx='16' cy='16' r='3.5' fill='white'/%3E%3Cpath d='M8 12V10a2 2 0 0 1 2-2h2M20 8h2a2 2 0 0 1 2 2v2M24 20v2a2 2 0 0 1-2 2h-2M12 24h-2a2 2 0 0 1-2-2v-2' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..800&display=swap">
+<link rel="preload" href="art-montserrat.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-:root{color-scheme:dark;--bg:#120d2b;--bg2:#1b1540;--card:#221a52;--ink:#f6f4ff;--mute:#b9b2dd;--vi:#7b66ff;--vi2:#a796ff;--co:#ff7a59;--ok:#3ddc84;--bad:#ff5a6a;--line:rgba(255,255,255,.12)}
+@font-face{font-family:Montserrat;src:url(art-montserrat.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Figtree;src:url(art-figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
+:root{color-scheme:light;--line-ink:#17102b;--ink:#17102b;--mute:#544c70;--paper:#fff7e8;--cream:#ffe9bd;--card:#fff;--night:#0b1440;--night2:#152266;--sun:#ffd84d;--sun2:#d99a12;--vi:#6a55f5;--vi2:#a796ff;--co:#ff8a4c;--ok:#18864b;--bad:#d42a44;--line:rgba(23,16,43,.18);--head:Montserrat,"Arial Black",system-ui,sans-serif}
+.dark,.md,.stick{--ink:#f8f5ff;--mute:#c3c8f0;--card:#1a2872;--line:rgba(255,255,255,.18);--ok:#58d68d;--bad:#ff7a8a;color:var(--ink)}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,"Segoe UI",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
-h1,h2,h3,h4{line-height:1.1;margin:0;font-weight:800;letter-spacing:-.02em}
-h2{font-size:clamp(30px,5vw,46px);text-wrap:balance}
-p{margin:0}a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
-:focus-visible{outline:3px solid var(--co);outline-offset:3px;border-radius:8px}
-.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:0;font-weight:700;text-decoration:none;font-size:16px;transition:transform .2s}
-.btn:active{transform:scale(.97)}.pri{background:var(--co);color:#1a0d08}.sec{background:rgba(255,255,255,.08);color:var(--ink);border:1px solid var(--line)}
-.sub{color:var(--mute);font-size:17px;max-width:62ch;margin-top:14px}
-section{padding:84px 0}
-.rv{opacity:0;transform:perspective(900px) rotateX(18deg) translateY(40px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}.dev{transform:rotateX(4deg)!important}}
-</style>
-</head>
-<body>
+html{scroll-behavior:smooth;scroll-padding-top:76px;background:var(--night)}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.5 Figtree,"Segoe UI",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:var(--head);line-height:1.08;margin:0;font-weight:900;letter-spacing:-.025em;text-wrap:balance}
+h2{font-size:clamp(31px,5.2vw,58px)}
+h3{font-size:clamp(22px,2.4vw,28px);letter-spacing:-.02em;line-height:1.15}
+p{margin:0;text-wrap:pretty}a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}img,video{display:block;height:auto}
+:focus-visible{outline:3px solid var(--vi);outline-offset:3px;border-radius:8px}.dark :focus-visible,.md :focus-visible{outline-color:var(--sun)}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+section{padding:104px 0;position:relative}
+.sub{color:var(--mute);font-size:clamp(17px,1.6vw,20px);max-width:58ch;margin-top:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 26px;border-radius:16px;border:3px solid var(--line-ink);font-weight:800;text-decoration:none;font-size:17px;line-height:1.1;transition:transform .16s,box-shadow .16s;touch-action:manipulation}
+.pri{background:var(--sun);color:#17102b;box-shadow:0 5px 0 var(--line-ink)}
+.pri:hover{transform:translateY(-2px);box-shadow:0 7px 0 var(--line-ink)}.pri:active{transform:translateY(4px);box-shadow:0 1px 0 var(--line-ink)}
+.sec{background:#fff;color:#17102b}.sec:hover{background:var(--cream)}.sec:active{transform:scale(.98)}
+.dark .pri,.stick .pri,.md .pri{border-color:#0a0620;box-shadow:0 5px 0 #0a0620}
+.panel{border:3px solid var(--line-ink);border-radius:24px;background:var(--card);overflow:hidden}
+.note2{color:var(--mute);font-size:14px;margin-top:20px}
+.row{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .6s,transform .7s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}
+@media(max-width:760px){section{padding:72px 0}.wrap{padding:0 20px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
 
-<style>
-header{position:sticky;top:0;z-index:50;background:rgba(18,13,43,.85);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.bar{display:flex;align-items:center;gap:16px;height:64px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;text-decoration:none;min-height:44px}
-.ic{width:32px;height:32px;border-radius:9px;background:var(--vi);display:grid;place-items:center;flex:none}
-nav.top{display:flex;gap:4px;margin-left:auto}
-nav.top a{text-decoration:none;color:var(--mute);font-weight:600;padding:10px 12px;border-radius:10px}
-nav.top a:hover{color:var(--ink);background:rgba(255,255,255,.07)}
-.bar .btn{min-height:44px;padding:0 18px}
-.mb{display:none;margin-left:auto;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:none}
+/* ---- top bar */
+header{position:sticky;top:0;z-index:50;background:var(--night);border-bottom:3px solid var(--line-ink)}
+.bar{display:flex;align-items:center;gap:16px;height:66px}
+.logo{display:flex;align-items:center;gap:10px;font:900 19px var(--head);letter-spacing:-.02em;text-decoration:none;min-height:44px;white-space:nowrap}
+.ic{width:34px;height:34px;border-radius:10px;background:var(--vi);display:grid;place-items:center;flex:none}
+nav.top{display:flex;gap:2px;margin-left:auto}
+nav.top a{text-decoration:none;color:var(--mute);font-weight:600;font-size:16px;padding:10px 12px;border-radius:10px}
+nav.top a:hover{color:#fff;background:rgba(255,255,255,.1)}
+.bar .btn{min-height:44px;padding:0 18px;font-size:16px;border-radius:13px;box-shadow:0 3px 0 #0a0620;white-space:nowrap}
+.mb{display:none;margin-left:auto;width:46px;height:46px;border-radius:12px;border:2px solid var(--line);background:none}
 .mnav{display:none}
-@media(max-width:860px){nav.top,.bar .pri{display:none}.mb{display:grid;place-items:center}
-.mnav{display:grid;gap:4px;padding:8px 20px 18px;border-top:1px solid var(--line)}
-.mnav a{text-decoration:none;font-weight:700;font-size:18px;padding:12px 0;border-radius:10px}.mnav .btn{margin-top:8px}}
-</style>
-<header>
-  <div class="wrap bar">
-    <a class="logo" href="#top" aria-label="Screen Buddy, back to top"><span class="ic"><svg width="18" height="18" viewBox="0 0 32 32"><circle cx="16" cy="16" r="3.5" fill="#fff"/><path d="M8 12V10a2 2 0 0 1 2-2h2M20 8h2a2 2 0 0 1 2 2v2M24 20v2a2 2 0 0 1-2 2h-2M12 24h-2a2 2 0 0 1-2-2v-2" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg></span>Screen Buddy</a>
-    <nav class="top" aria-label="Main"><a href="#examples">Examples</a><a href="#how">How it works</a><a href="#need">What you need</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav>
-    <button class="btn pri buy">Get 10 free tries</button>
-    <button class="mb" id="mb" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
-  </div>
-  <nav class="mnav" id="mnav" hidden aria-label="Menu">
-    <a href="#examples">Examples</a><a href="#how">How it works</a><a href="#need">What you need</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a>
-    <button class="btn pri buy">Get 10 free tries</button>
-  </nav>
-</header>
-<main id="top">
+@media(max-width:940px){nav.top,.bar .pri{display:none}.mb{display:grid;place-items:center}
+.mnav{display:grid;gap:2px;padding:8px 20px 20px;border-top:1px solid var(--line)}
+.mnav a{text-decoration:none;font-weight:700;font-size:19px;padding:12px 0}.mnav .btn{margin-top:10px}}
 
-<style>
-.hero{padding:56px 0 64px;background:radial-gradient(1100px 520px at 78% 35%,#2b2070 0,transparent 70%)}
-.hg{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px;align-items:center}
-.hero h1{font-size:clamp(42px,6.4vw,68px);line-height:1.02}
-.hero h1 em{font-style:normal;color:var(--vi2)}
-.hero .sub{margin:20px 0 28px;font-size:18px}
-.row{display:flex;flex-wrap:wrap;gap:12px}
-.nocard{margin-top:12px;font-weight:700}
-.pts{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px;color:var(--mute);font-size:14px}
-.pts span::before{content:"✓ ";color:var(--ok);font-weight:800}
-.scene{perspective:1400px;height:440px;position:relative}
-.rig{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(12deg) rotateY(-18deg);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
-.lap{position:absolute;left:0;right:6%;top:12%;bottom:12%;border-radius:18px;background:#0b0820;border:10px solid #2b2560;box-shadow:0 60px 80px -30px rgba(0,0,0,.7);overflow:hidden;padding:22px 24px;font-size:14px}
-.lap .tg{display:inline-block;background:#2b2560;color:var(--mute);border-radius:6px;padding:2px 8px;font-size:12px}
-.lap h4{margin:12px 0;font-size:17px;max-width:52%}
-.lap .o{background:#1b1540;border:1px solid var(--line);border-radius:10px;padding:7px 10px;margin:6px 0;width:48%}
-.lap .o{display:flex;align-items:center;gap:8px;width:54%;transition:.3s;white-space:nowrap}.lap .o i{width:18px;height:18px;border-radius:50%;border:2px solid var(--mute);flex:none;display:grid;place-items:center;font:800 11px/1 Figtree,sans-serif;color:#0b2417}
-.lap .o.now{border-color:var(--vi2);background:#2f2768}.lap .o.g{border-color:var(--ok);background:rgba(61,220,132,.14)}.lap .o.g i{background:var(--ok);border-color:var(--ok)}.lap .o.g i::before{content:"✓"}
-.lay{position:absolute;transform-style:preserve-3d}
-.hbox{left:14px;top:22%;width:58%;height:66%;border:3px dashed var(--vi2);border-radius:14px;transform:translateZ(40px)}
-.hbox b{position:absolute;top:-28px;left:0;background:var(--vi);font-size:12px;padding:3px 10px;border-radius:999px;white-space:nowrap}
-.hchat{right:0;top:34%;width:36%;background:rgba(34,26,82,.96);border:1px solid rgba(255,255,255,.2);border-radius:18px;padding:14px;transform:translateZ(110px);box-shadow:0 40px 60px -20px rgba(0,0,0,.7);font-size:13px}
-.hchat .h{display:flex;align-items:center;gap:8px;font-weight:800;margin-bottom:8px}
-.hchat .h .ic{width:24px;height:24px;border-radius:7px}
-.hchat .me,.hchat .ai{border-radius:12px;padding:8px 10px;margin:6px 0}
-.hchat .me{background:var(--vi);margin-left:24%}.hchat .ai{background:#2f2768}
-.hpill{left:28%;top:2%;transform:translateZ(150px);background:#050507;border-radius:999px;padding:8px 16px;font-size:13px;font-weight:700;white-space:nowrap;display:flex;gap:8px;align-items:center;box-shadow:0 20px 40px -10px rgba(0,0,0,.6)}
-.hpill i{width:8px;height:8px;border-radius:50%;background:var(--ok);animation:pu 1.4s infinite}
-@keyframes pu{50%{opacity:.3}}
-.hcur{transform:translateZ(80px);animation:mv 6s ease-in-out infinite;left:30%;top:60%}
-@keyframes mv{0%,100%{left:40%;top:78%}45%,60%{left:30%;top:57%}}
-@media(max-width:860px){.hg{grid-template-columns:1fr;gap:28px}.scene{height:340px;margin-top:20px}.lap{right:0;padding:16px;font-size:12px}.lap h4{font-size:14px;max-width:56%}.lap .o{width:56%;padding:5px 8px;margin:5px 0}.hero{padding-top:30px}.hero h1{font-size:46px}.hero .sub{margin:14px 0 18px;font-size:17px}.hero .row{flex-wrap:nowrap;gap:8px}.hero .btn{padding:0 15px;font-size:15px;white-space:nowrap}.pts{display:none}.hg{gap:6px}.scene{margin-top:0}.hchat{width:40%;top:38%;font-size:12px;padding:10px}.hpill,.lap .tg{display:none}.lap h4{margin-top:4px}}
-</style>
-<section class="hero">
-  <div class="wrap hg">
-    <div>
-      <h1>Your school<br>to&#8209;do list.<br><em>Done by itself.</em></h1>
-      <p class="sub">Text Screen Buddy what you need done. It opens the site on your Windows PC, reads the page, clicks, types and finishes the job. You don't touch the mouse.</p>
-      <div class="row"><button class="btn pri buy">Get 10 free tries</button><a class="btn sec" href="#examples">Watch it work</a></div>
-      <p class="nocard">For Windows. No card needed. You also need an AI key, or an NVIDIA graphics card to run a free AI. <a href="#need" style="color:inherit;text-decoration:underline">See what you need</a>.</p>
-      <div class="pts"><span>Uses the sites you already use</span><span>You pick the AI</span><span>Stop it anytime</span></div>
-    </div>
-    <div class="scene" id="scene" aria-hidden="true">
-      <div class="rig" id="rig">
-        <div class="lap"><span class="tg">Your PC at home</span><h4>Due this week</h4><div id="todo"><div class="o"><i></i>Works cited page</div><div class="o"><i></i>Notes into slides</div><div class="o"><i></i>Study guide</div><div class="o"><i></i>Club sign-up</div><div class="o"><i></i>Print my poster</div></div></div>
-        <div class="lay hbox"><b>Screen Buddy is driving</b></div>
-        <div class="lay hchat"><div class="h"><span class="ic"><svg width="14" height="14" viewBox="0 0 32 32"><circle cx="16" cy="16" r="4" fill="#fff"/></svg></span>Your phone</div><div class="me">Can you do my list? I'm at practice</div><div class="ai" id="todoN">On it.</div></div>
-        <div class="lay hpill"><i></i>Taking over</div>
-        <svg class="lay hcur" width="26" height="26" viewBox="0 0 24 24"><path d="M5 3l14 7.5-6.3 1.6L9.6 19z" fill="#ff7a59" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/></svg>
-      </div>
-    </div>
-  </div>
-</section>
-<section id="video">
-  <div class="wrap">
-    <h2 class="rv">See it in under a minute.</h2>
-    <video controls playsinline preload="none" poster="poster.jpg" src="promo.mp4" aria-label="Screen Buddy promo video" style="display:block;width:100%;border-radius:22px;margin-top:28px;background:#000;aspect-ratio:16/9"></video>
-    <p class="note2">Simulated demo.</p>
-  </div>
-</section>
+/* ---- the drawn night */
+.hero{padding:0;height:min(calc(100svh - 66px),860px);min-height:600px;overflow:hidden;background:#021358;border-bottom:3px solid var(--line-ink)}
+.room{position:absolute;right:0;bottom:0;width:max(100%,calc(min(100svh - 66px,860px)*16/9),1067px);aspect-ratio:16/9;container-type:inline-size}
+.room .art{width:100%;height:100%;object-fit:cover}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(4,12,60,.72),rgba(4,12,60,.35) 42%,transparent 58%)}
+.hero>.wrap{position:relative;z-index:3;height:100%;display:flex;flex-direction:column;justify-content:center;padding-bottom:5vh}
+.hero h1{font-size:clamp(46px,5vw,76px);line-height:1;letter-spacing:-.04em}.hero h1 span,.hero h1 em{display:block;white-space:nowrap}
+.hero h1 em{font-style:normal;color:var(--sun)}
+.hero .sub{color:#e6e9ff;max-width:27em;margin:22px 0 28px}
+.fact{margin-top:20px;font-size:15px;color:#d5daff;max-width:29em}.fact b{color:#fff}
+.sleep{position:absolute;left:49.6%;top:54.5%;width:10.3%;height:19.4%;overflow:hidden;z-index:2}
+.sleep img{width:100%;margin-top:22%;transform-origin:50% 80%;animation:br 4.2s ease-in-out infinite}
+@keyframes br{50%{transform:translateY(-2.2%) scale(1.012)}}
+.zz{position:absolute;left:58.5%;top:55%;z-index:3;font:900 2.4cqw var(--head);color:#fff;-webkit-text-stroke:.55cqw #17102b;paint-order:stroke fill}
+.zz i{position:absolute;font-style:normal;opacity:0;animation:zz 4.2s linear infinite}.zz i:nth-child(2){animation-delay:1.4s}.zz i:nth-child(3){animation-delay:2.8s}
+@keyframes zz{0%{opacity:0;transform:translate(0,0) scale(.6)}15%{opacity:1}75%{opacity:1}100%{opacity:0;transform:translate(3cqw,-10cqw) scale(1.5) rotate(14deg)}}
+.lap{position:absolute;left:76.5%;top:52.8%;width:13.9%;height:11.4%;z-index:2;background:#fff;color:#17102b;transform:skewX(2deg);border-radius:.3cqw;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;overflow:hidden;font-family:var(--head);transition:background .3s}
+.lap::before{content:"";position:absolute;inset:0 0 auto;height:15%;background:var(--vi)}
+.lap b{font-size:3.7cqw;font-weight:900;color:#d42a44;margin-top:.8cqw;letter-spacing:-.05em}.lap span{font-size:1.25cqw;font-weight:800;margin-top:.05cqw}
+.lap.ok b{color:#18864b}
+.ask{position:absolute;left:47.5%;top:25%;z-index:4;display:grid;gap:.6cqw;font-weight:700;font-size:max(1.25cqw,15px)}
+.ask span{justify-self:start;background:var(--vi);color:#fff;border:3px solid #17102b;border-radius:1.2em 1.2em 1.2em .3em;padding:.55em .95em;white-space:nowrap}
+.ask span+span{background:#fff;color:#17102b;border-radius:1.2em 1.2em .3em 1.2em;justify-self:end;margin-right:-1.4em}
+@media(max-width:1180px) and (min-width:901px){.hero .room,.dawn .room{right:-90px}.ask{display:none}.hero h1{font-size:48px}.hero .sub{max-width:22em;font-size:18px}.fact{max-width:22em}.hero .btn{padding:0 18px;font-size:16px}}
+@media(max-width:900px){
+.hero{height:auto;min-height:0;aspect-ratio:auto}
+.hero>.wrap{height:auto;display:block;padding:32px 20px 84vw}
+.hero::before{background:linear-gradient(#071350 20%,rgba(7,19,80,0) 62%)}
+.room{width:100%;aspect-ratio:1080/1998}
+.hero h1{font-size:clamp(36px,12vw,84px)}.hero .sub{margin:16px 0 22px;font-size:clamp(18px,3vw,24px)}
+.hero .row{gap:10px}.hero .btn{flex:1 1 220px;max-width:350px}
+.sleep{left:8.8%;top:74.5%;width:23.5%;height:11.95%}.zz{left:31%;top:76.5%;font-size:5.4cqw;-webkit-text-stroke-width:1.2cqw}
+@keyframes zz{0%{opacity:0;transform:translate(0,0) scale(.6)}15%{opacity:1}75%{opacity:1}100%{opacity:0;transform:translate(5cqw,-17cqw) scale(1.4) rotate(14deg)}}
+.lap{left:58.2%;top:75.1%;width:21.8%;height:5.8%;border-radius:1cqw}.lap b{font-size:5.8cqw;margin-top:1.3cqw}.lap span{font-size:2.5cqw;margin-top:0}
+.ask{display:none}
+}
 
-<style>
-#sites{padding:34px 0;border-block:1px solid var(--line);background:#0e0a24}
-#sites .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px}
-#sites h2{font-size:20px;letter-spacing:0;margin-right:6px}
-#sites ul{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
-#sites li{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 16px;font-weight:700}
-#sites p{color:var(--mute);font-size:14px;flex-basis:100%}
-.vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:30px}
-.vs>div{border-radius:22px;padding:28px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
-.vs>.win2{background:linear-gradient(150deg,#4a35c9,#2b2070);border-color:var(--vi2)}
-.vs h3{font-size:24px;margin-bottom:14px}
-.vs ul{list-style:none;margin:0;padding:0;display:grid;gap:12px;font-size:18px}
-.vs li{display:flex;gap:10px}.vs li::before{content:"✕";color:var(--bad);font-weight:800}.vs .win2 li::before{content:"✓";color:var(--ok)}
-.vs>div:first-child li{color:var(--mute)}
-.mid{margin-top:30px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}.mid span{color:var(--mute)}
-@media(max-width:760px){.vs{grid-template-columns:1fr}}
-</style>
-<section id="sites">
-  <div class="wrap"><h2>Works through your screen, on the sites you already use.</h2><ul><li>Canvas</li><li>Google Classroom</li><li>Schoology</li><li>Blackboard</li><li>Brightspace</li><li>Moodle</li><li>Google Docs</li></ul><p style="color:var(--mute);margin-top:14px">Some sites may block it or confuse it. Use your free tries to check yours.</p>
-  <p>Point it at your grades page, type one sentence, and it goes down your missing work one by one. It works on your screen, so there's nothing to connect. We aren't made by or connected to these sites. It won't run in a locked test browser.</p></div>
-</section>
-<section id="versus">
-  <div class="wrap">
-    <h2 class="rv">A chatbot tells you. Screen Buddy does it.</h2>
-    <div class="vs">
-      <div class="rv"><h3>A chatbot</h3><ul><li>You copy everything into it</li><li>You get a wall of text back</li><li>You paste it, format it and click through the site</li><li>You're still at your desk at midnight</li></ul></div>
-      <div class="win2 rv"><h3>Screen Buddy</h3><ul><li>It reads the page itself</li><li>It clicks and types right where it goes</li><li>It finishes, then texts you</li><li>You come back and check it</li></ul></div>
-    </div>
-  </div>
-</section>
+/* ---- sites */
+#sites{padding:26px 0;background:var(--sun);border-bottom:3px solid var(--line-ink)}
+#sites .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px}
+#sites h2{font-size:clamp(19px,2vw,24px);letter-spacing:-.02em}
+#sites ul{display:flex;flex-wrap:wrap;gap:4px 18px;list-style:none;margin:0;padding:0;font-weight:700}
+#sites p{flex-basis:100%;font-size:15px;color:#40371a;max-width:100ch}
 
-<style>
-#examples{background:var(--bg2)}
-.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 22px}
-.tab{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:none;font-weight:700;color:var(--mute);white-space:nowrap}
-.tab[aria-selected=true]{background:var(--vi);color:#fff;border-color:var(--vi)}
-.exh{margin-bottom:30px}.exh .btn{margin-top:16px}
-.exh h3{font-size:clamp(24px,3vw,32px)}
-.exh .sub{margin-top:8px}
+/* ---- real app */
+.real{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:44px}
+.shot{display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr);gap:26px;align-items:center;padding:22px}
+.shot video{width:100%;aspect-ratio:9/16;border-radius:18px;border:3px solid var(--line-ink);background:#17102b}
+.say{display:inline-block;background:var(--vi);color:#fff;font-weight:700;border-radius:18px 18px 18px 5px;padding:9px 15px;margin-bottom:18px;font-size:16px;line-height:1.3}
+.shot p{color:var(--mute);margin-top:10px}.shot:nth-child(1){background:#fff}.shot:nth-child(2){background:var(--cream)}
+@media(max-width:1080px){.shot{grid-template-columns:1fr;align-items:start}.shot video{max-width:300px;margin:auto}}
+@media(max-width:760px){.real{grid-template-columns:1fr;gap:22px}}
+
+/* ---- versus */
+@media(max-width:420px){#versus h2{font-size:7.4vw}}
+#versus{background:#8fd3c0;border-block:3px solid var(--line-ink)}
+.vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:44px}
+.vs .pic{height:330px;background-size:cover;border-bottom:3px solid var(--line-ink);position:relative;overflow:hidden}
+.vs .pic img{position:absolute;bottom:-46%;left:50%;height:128%;width:auto;max-width:none;transform:translateX(-50%)}
+.vs .pa{background-image:url(art-desk-night.webp);background-position:50% 62%}.vs .pb{background-image:url(art-kitchen.webp);background-position:50% 62%}
+.vs .pb img{bottom:-42%}
+.vs .tx{padding:26px 28px 30px}
+.vs ul{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px}
+.vs li{display:flex;gap:11px;align-items:flex-start}.vs svg{flex:none;margin-top:3px}
+@media(max-width:760px){.vs{grid-template-columns:1fr;gap:22px}.vs .pic{height:250px}.vs .tx{padding:22px}}
+
+/* ---- live demos */
+#examples{background:var(--night);--vi:#7b66ff;--co:#ff8a4c}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:32px 0 24px}
+.tab{min-height:46px;padding:0 18px;border-radius:14px;border:2px solid var(--line);background:none;font-weight:700;color:var(--mute);white-space:nowrap}
+.tab:hover{color:#fff}.tab[aria-selected=true]{background:var(--sun);color:#17102b;border-color:var(--sun)}
+.exh{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:34px;min-height:104px}
+.exh .sub{margin-top:8px}.exh .btn{flex:none;min-height:46px;padding:0 18px;font-size:16px}
 .stage{perspective:1800px}
 .dev{position:relative;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:14px;background:#2b2560;border-radius:22px;padding:14px;transform:rotateX(24deg) scale(.94);transform-origin:50% 100%;transition:transform 1.1s cubic-bezier(.2,.8,.2,1);box-shadow:0 70px 90px -40px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.15)}
 .stage.in .dev{transform:rotateX(5deg)}
@@ -231,11 +199,181 @@ nav.top a:hover{color:var(--ink);background:rgba(255,255,255,.07)}
 @keyframes rp{from{transform:scale(.3);opacity:1}to{transform:scale(1.4);opacity:0}}
 .note2{color:var(--mute);font-size:13px;margin-top:22px}
 @media(max-width:860px){.dev{grid-template-columns:1fr;padding:10px;transform:rotateX(18deg) scale(.96)}.stage.in .dev{transform:rotateX(3deg)}.win{min-height:330px}.app{padding:16px}.sb{min-height:300px;max-height:300px}}
+
+.dev,.stage.in .dev{transform:none;background:#2a1f63;border:3px solid #0a0620;box-shadow:0 14px 0 rgba(0,0,0,.28)}.stage{perspective:none}
+.win{min-height:430px}.sb{min-height:430px}
+.mis{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fff;border:1.5px solid #d6d3e6;border-radius:12px;padding:10px 14px;margin:9px 0;font-weight:700;transition:.25s}
+.mis b{font-size:13px;border-radius:8px;padding:4px 10px;background:#fbe0e4;color:#b01b34}.mis.ok{border-color:#18864b;background:#effaf3}.mis.ok b{background:#18864b;color:#fff}.mis.you b{background:#e5e1f7;color:#3d2bc0}
+.mid{margin-top:32px;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}.mid span{color:var(--mute)}
+@media(max-width:860px){.dev,.stage.in .dev{transform:none}.win{min-height:350px}.sb{min-height:300px}.exh{display:block;min-height:0}.exh .btn{margin-top:16px}.tabs{flex-wrap:nowrap;overflow-x:auto;margin-inline:-20px;padding:0 20px 6px;scrollbar-width:none}.tab{flex:none}.exh>div{min-height:132px}}
+
+/* ---- how */
+.strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:44px;list-style:none;padding:0}
+.strip .pic{height:280px;border-bottom:3px solid var(--line-ink);background-size:cover;background-position:50% 60%;position:relative;overflow:hidden}
+.strip .pic img{position:absolute;left:50%;transform:translateX(-50%);height:150%;width:auto;max-width:none;bottom:-68%}
+.strip .cap{position:absolute;left:14px;top:14px;background:#fff;border:3px solid var(--line-ink);border-radius:12px;padding:5px 12px;font:800 15px var(--head);letter-spacing:-.01em}
+.strip .tx{padding:22px 24px 26px}.strip p{color:var(--mute);margin-top:9px}
+.strip kbd,.boss kbd{font:700 .86em Figtree,sans-serif;border:2px solid var(--line-ink);border-bottom-width:4px;border-radius:7px;padding:1px 7px;background:#fff;color:#17102b;white-space:nowrap}
+@media(max-width:860px){.strip{grid-template-columns:1fr;gap:20px}.strip .pic{height:240px}}
+
+/* ---- jobs */
+#jobs{padding-top:0}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 56px;margin-top:34px}
+.two h3{margin-bottom:6px}.two ul{list-style:none;margin:0;padding:0}
+.two li{padding:13px 0;border-bottom:2px solid var(--line);font-size:18px}.two li:last-child{border:0}
+@media(max-width:760px){.two{grid-template-columns:1fr;gap:34px}}
+
+/* ---- will it work */
+#need{background:var(--vi);--ink:#fff;--mute:#ebe7ff;color:#fff;border-block:3px solid var(--line-ink)}
+.ck{margin-top:38px;background:#fff;color:#17102b;padding:30px 32px;--mute:#544c70}
+.ck fieldset{border:0;margin:0;padding:0}#ck2,.ckr{margin-top:26px}.ck legend{font:800 21px var(--head);letter-spacing:-.02em;padding:0;margin-bottom:13px}
+.op{display:flex;flex-wrap:wrap;gap:10px}
+.op button{min-height:50px;padding:0 20px;border-radius:14px;border:3px solid var(--line-ink);background:#fff;font-weight:700}
+.op button:hover{background:var(--cream)}.op button[aria-pressed=true]{background:var(--sun);box-shadow:0 4px 0 var(--line-ink)}
+.ckr{border:3px solid var(--line-ink);border-radius:18px;padding:20px 22px}.ckr.yes{background:#d3f3df}.ckr.no{background:#ffdfe1}.ckr.maybe{background:var(--cream)}
+.ckr p{max-width:66ch;margin-top:6px}.ckr .btn{margin-top:16px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 56px;margin-top:44px}
+.facts h3{margin-bottom:12px}.facts ul{margin:0;padding-left:20px;display:grid;gap:9px;color:var(--mute)}.facts li b{color:#fff}
+@media(max-width:760px){.facts{grid-template-columns:1fr;gap:32px}.ck{padding:22px 20px}}
+
+/* ---- which AI */
+.ways{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:22px;margin-top:40px;align-items:start}
+.way{padding:26px}.way.top{background:var(--cream)}
+.way h3{margin:0 0 4px}.way .tag{font-weight:800;font-size:15px;color:var(--vi)}.way p{color:var(--mute);margin-top:8px}
+.way dl{margin:18px 0 0;display:grid;gap:11px}.way dt{font-size:14px;color:var(--mute);font-weight:600}.way dd{margin:0;font-weight:700}
+.way.soon{background:none;border-style:dashed}
+.key{margin-top:24px;padding:30px 32px}.key ol{margin:16px 0;padding-left:24px;display:grid;gap:10px}.key ol::marker{font-weight:800}.key p{color:var(--mute);margin-top:10px;max-width:80ch}
+.nopc{margin-top:22px;color:var(--mute)}.nopc b{color:var(--ink)}
+@media(max-width:940px){.ways{grid-template-columns:1fr}.key{padding:22px 20px}}
+
+/* ---- boss */
+#privacy{background:#ffb38a;border-block:3px solid var(--line-ink);--mute:#4a2a1d}
+.boss{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;margin-top:38px}.boss p{margin-top:9px;color:var(--mute)}
+@media(max-width:760px){.boss{grid-template-columns:1fr;gap:28px}}
+
+/* ---- price */
+#pricing{overflow:hidden}
+.pg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:56px;align-items:center}
+.price{box-shadow:0 12px 0 var(--line-ink)}
+.today{background:var(--sun);padding:28px 32px;border-bottom:3px solid var(--line-ink)}
+.amt{font:900 clamp(50px,6vw,72px)/1 var(--head);letter-spacing:-.05em;margin:4px 0 8px}.amt small{font:700 18px Figtree,sans-serif;letter-spacing:0}
+.today p{color:#40371a}.today .btn{width:100%;margin-top:18px;background:var(--line-ink);color:#fff;box-shadow:none}.today .btn:hover{background:#2e2350}
+.then{padding:26px 32px 30px}.then .amt{font-size:clamp(36px,4vw,46px)}
+.price ul{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:9px}.price li{display:flex;gap:11px;align-items:flex-start}.price li svg{flex:none;margin-top:3px}
+.fine{color:var(--mute);font-size:15px;margin-top:16px}
+@media(max-width:900px){.pg{grid-template-columns:1fr;gap:34px}.today,.then{padding-inline:22px}}
+
+/* ---- faq */
+#faq{padding-top:0}
+@media(min-width:1000px){#faq .wrap{display:grid;grid-template-columns:.8fr 1.5fr;gap:56px;align-items:start}#faq h2{position:sticky;top:110px}}
+.faq{margin-top:0}@media(max-width:999px){.faq{margin-top:24px}}
+.faq details{border-bottom:2px solid var(--line)}
+.faq summary{cursor:pointer;font-weight:700;font-size:19px;padding:19px 0;min-height:44px;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:14px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--vi);font:800 28px/1 var(--head);flex:none}.faq details[open] summary::after{content:"–"}
+.faq p{color:var(--mute);padding-bottom:20px;max-width:72ch}
+
+/* ---- morning */
+.dawn{padding:0;height:min(92svh,820px);min-height:560px;overflow:hidden;background:#021358;border-top:3px solid var(--line-ink)}
+.dawn .art.d{position:absolute;inset:0;opacity:0;transition:opacity 2.4s ease}.dawn.day .art.d{opacity:1}
+.dawn .kid{position:absolute;left:52%;top:47%;height:50%;width:auto;z-index:2;opacity:0;transform:translateY(8%);transition:opacity .5s 1.7s,transform .7s 1.7s cubic-bezier(.2,1.5,.4,1)}.dawn.day .kid{opacity:1;transform:none}
+.dawn .sleep,.dawn .zz{transition:opacity .4s 1.3s}.dawn.day .sleep,.dawn.day .zz{opacity:0}
+.dawn .room{width:max(100%,calc(min(92svh,820px)*16/9),1067px)}
+.dawn>.wrap{position:relative;z-index:3;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding-bottom:7vh}
+.dawn h2{font-size:clamp(40px,5.4vw,74px);line-height:1;letter-spacing:-.04em;max-width:8.6em}
+.dawn h2,.dawn .sub{color:#fff;transition:color 2s}.dawn.day h2{color:#17102b}.dawn.day .sub{color:#17102b}
+.dawn .sub{max-width:22em;margin:18px 0 26px;font-weight:500}
+@media(max-width:1180px) and (min-width:901px){.dawn h2{font-size:48px}.dawn .sub{max-width:20em}}
+@media(max-width:900px){.dawn{height:auto;min-height:0}.dawn>.wrap{height:auto;display:block;padding:56px 20px 104vw}.dawn .room{width:100%;aspect-ratio:1080/1998}.dawn .kid{left:22%;top:74.5%;height:24%}}
+
+/* ---- the rest */
+#nf{min-height:70vh;display:grid;place-items:center;text-align:center}
+#nf .big{font:900 clamp(90px,22vw,180px)/1 var(--head);color:var(--vi)}#nf .sub{margin:0 auto 24px}
+footer{background:var(--night);padding:44px 0 calc(44px + env(safe-area-inset-bottom,0px));border-top:3px solid var(--line-ink)}
+.fg{display:flex;flex-wrap:wrap;gap:16px 28px;justify-content:space-between;align-items:center}
+footer nav{display:flex;flex-wrap:wrap;gap:4px 20px}
+footer nav a,.lk{background:none;border:0;padding:10px 0;color:var(--mute);text-decoration:underline;text-underline-offset:3px;font-size:16px;min-height:44px;display:inline-flex;align-items:center}
+.fine .lk{padding:0;min-height:0;font-size:15px;display:inline}
+footer small{color:var(--mute);flex-basis:100%;font-size:14px}
+.mw{position:fixed;inset:0;z-index:80;background:rgba(6,8,34,.76);display:grid;place-items:center;padding:16px}
+.md{background:#141f5e;border:3px solid #0a0620;border-radius:24px;padding:28px;max-width:560px;width:100%;max-height:88vh;overflow:auto;position:relative}
+.md h3{font-size:28px;margin:0 52px 12px 0}.md h4{margin:18px 0 4px;font-size:17px;letter-spacing:-.01em}.md p{color:var(--mute)}
+.md .sec{background:none;color:#fff;border-color:rgba(255,255,255,.4)}.md .sec:hover{background:rgba(255,255,255,.1)}
+.x{position:absolute;top:14px;right:14px;width:46px;height:46px;border-radius:13px;border:2px solid var(--line);background:none;font-size:18px}
+#wf{margin-top:18px}#wf label{font-weight:700}.wrow{display:flex;gap:8px;margin-top:6px}#wm{flex:1;min-height:48px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.08);color:var(--ink);font:inherit;padding:0 14px}#ws{margin-top:12px;font-weight:700;color:var(--ink)}
+
+.stick{display:none}
+@media(max-width:860px){.fg{flex-direction:column;align-items:flex-start}.stick{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;gap:12px;align-items:center;justify-content:space-between;padding:10px 16px calc(12px + env(safe-area-inset-bottom,0px));background:var(--night);border-top:3px solid #0a0620;transform:translateY(110%);visibility:hidden;transition:transform .3s,visibility .3s}.stick.on{transform:none;visibility:visible}.stick b{line-height:1.2}.stick small{display:block;color:var(--mute);font-weight:500}.stick .btn{min-height:48px;padding:0 18px;font-size:16px;box-shadow:0 3px 0 #0a0620}footer{padding-bottom:116px}}
 </style>
-<section id="examples">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="y" viewBox="0 0 20 20"><path d="M3 10.500 8 15.500 17 5" fill="none" stroke="#18864b" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="n" viewBox="0 0 20 20"><path d="M4 4 16 16M16 4 4 16" fill="none" stroke="#d42a44" stroke-width="3.6" stroke-linecap="round"/></symbol></svg>
+<header class="dark">
+  <div class="wrap bar">
+    <a class="logo" href="#top" aria-label="Screen Buddy, back to top"><span class="ic"><svg width="20" height="20" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="3.5" fill="#fff"/><path d="M8 12V10a2 2 0 0 1 2-2h2M20 8h2a2 2 0 0 1 2 2v2M24 20v2a2 2 0 0 1-2 2h-2M12 24h-2a2 2 0 0 1-2-2v-2" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg></span>Screen Buddy</a>
+    <nav class="top" aria-label="Main"><a href="#video">See it work</a><a href="#how">How it works</a><a href="#need">Will it work for me?</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav>
+    <button class="btn pri buy">Get 10 free tries</button>
+    <button class="mb" id="mb" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+  </div>
+  <nav class="mnav" id="mnav" hidden aria-label="Menu">
+    <a href="#video">See it work</a><a href="#examples">Try the demos</a><a href="#how">How it works</a><a href="#need">Will it work for me?</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a>
+    <button class="btn pri buy">Get 10 free tries</button>
+  </nav>
+</header>
+<main id="top">
+
+<section class="hero dark">
+  <div class="room" aria-hidden="true">
+    <picture><source media="(max-width:900px)" srcset="art-night-tall.webp" width="1080" height="1998"><img class="art" src="art-night-wide.webp" width="2400" height="1350" alt="" fetchpriority="high" decoding="async"></picture>
+    <div class="sleep"><img src="art-kid-sleep.webp" width="670" height="714" alt=""></div>
+    <div class="zz"><i>Z</i><i>Z</i><i>Z</i></div>
+    <div class="ask"><span>do all my missing work</span><span>On it.</span></div>
+    <div class="lap" id="lap"><b id="left">5</b><span id="leftT">to do</span></div>
+  </div>
   <div class="wrap">
-    <h2 class="rv">Watch it work.</h2>
-    <p class="sub rv">Pick an example. Screen Buddy reads the screen, circles things, and moves its own cursor to click and type.</p>
+    <h1><span>Your school</span> <span>to&#8209;do list.</span> <em>Done by itself.</em></h1>
+    <p class="sub">Type one sentence and Screen Buddy goes through all your missing work on your Windows PC, one by one. Or point it at just one assignment.</p>
+    <div class="row"><button class="btn pri buy">Get 10 free tries</button><a class="btn sec" href="#video">Watch the real app</a></div>
+    <p class="fact"><b>For Windows. No card needed.</b> It runs on an AI you pick, so you also need an AI key, or an NVIDIA graphics card for a free one. <a href="#need">Check if it works for you</a>.</p>
+  </div>
+</section>
+
+<section id="sites">
+  <div class="wrap"><h2>It uses the sites you already use.</h2><ul><li>Canvas</li><li>Google Classroom</li><li>Schoology</li><li>Blackboard</li><li>Brightspace</li><li>Moodle</li><li>Google Docs</li></ul>
+  <p>It works on your screen, so there's nothing to connect. Some sites may block it or confuse it, so use your free tries to check yours. It won't run in a locked test browser. We aren't made by or connected to these sites.</p></div>
+</section>
+
+<section id="video">
+  <div class="wrap">
+    <h2 class="rv">This is the real app.</h2>
+    <p class="sub rv">Two recordings, nobody touching the mouse. Give it the whole list, or just the one you care about.</p>
+    <div class="real">
+      <div class="panel shot rv">
+        <video controls playsinline preload="none" poster="art-video-all.webp" src="art-video-all.mp4" width="720" height="1280" aria-label="Recording: one sentence, four assignments turned in. 23 seconds, with a voice and captions."></video>
+        <div><span class="say">Do all my missing assignments.</span><h3>The whole list</h3><p>It opened three classes, did four assignments and turned them in. It left the quiz, because quizzes are yours to do.</p><p>The full run took about 7 minutes. You don't have to watch.</p></div>
+      </div>
+      <div class="panel shot rv">
+        <video controls playsinline preload="none" poster="art-video-one.webp" src="art-video-one.mp4" width="720" height="1280" aria-label="Recording: it does only the assignment it was asked to do. 20 seconds, with a voice and captions."></video>
+        <div><span class="say">Do only the Planet question.</span><h3>Just this one</h3><p>Five things were missing. It found the one it was asked for, answered it, turned it in, and left the rest alone.</p></div>
+      </div>
+    </div>
+    <p class="note2">Real app on a practice school site we made, with the waiting cut out. Music: "Amazing Plan" and "Marty Gots a Plan" by Kevin MacLeod (<a href="https://incompetech.com" target="_blank" rel="noopener">incompetech.com</a>), licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">Creative Commons: By Attribution 4.0</a>.</p>
+  </div>
+</section>
+
+<section id="versus">
+  <div class="wrap">
+    <h2 class="rv">A chatbot tells you.<br>Screen Buddy does it.</h2>
+    <div class="vs">
+      <div class="panel rv"><div class="pic pa"><img src="art-kid-tired.webp" width="700" height="1086" alt="A tired kid holding a laptop at night" loading="lazy"></div><div class="tx"><h3>You and a chatbot</h3><ul><li><svg width="20" height="20"><use href="#n"/></svg>You copy everything into it</li><li><svg width="20" height="20"><use href="#n"/></svg>You get a wall of text back</li><li><svg width="20" height="20"><use href="#n"/></svg>You paste it, format it and click through the site</li><li><svg width="20" height="20"><use href="#n"/></svg>You're still at your desk at midnight</li></ul></div></div>
+      <div class="panel rv"><div class="pic pb"><img src="art-kid-cereal.webp" width="664" height="1672" alt="The same kid eating cereal and smiling" loading="lazy"></div><div class="tx"><h3>You and Screen Buddy</h3><ul><li><svg width="20" height="20"><use href="#y"/></svg>It reads the page itself</li><li><svg width="20" height="20"><use href="#y"/></svg>It clicks and types right where it goes</li><li><svg width="20" height="20"><use href="#y"/></svg>It tells you when it's finished</li><li><svg width="20" height="20"><use href="#y"/></svg>You come back and check it</li></ul></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="examples" class="dark">
+  <div class="wrap">
+    <h2 class="rv">Pick a job. Watch it go.</h2>
     <div class="tabs" role="tablist" aria-label="Examples" id="tabs"></div>
     <div class="exh">
       <div><h3 id="exT"></h3><p class="sub" id="exD"></p></div>
@@ -263,195 +401,134 @@ nav.top a:hover{color:var(--ink);background:rgba(255,255,255,.07)}
   </div>
 </section>
 
-<style>
-.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:34px;perspective:1200px}
-.stp{background:var(--card);border-radius:20px;padding:26px;border:1px solid var(--line);transition:transform .4s}
-.stp:hover{transform:translateZ(30px) rotateX(6deg)}
-.stp .n{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-weight:800;font-size:20px;margin-bottom:16px;color:#fff}
-.stp h3{font-size:22px;margin-bottom:8px}.stp p{color:var(--mute)}
-@media(max-width:760px){.steps{grid-template-columns:1fr}}
-</style>
-<section id="how" style="padding-top:0">
+<section id="how">
   <div class="wrap">
-    <h2 class="rv">Three steps. That's it.</h2>
-    <div class="steps">
-      <div class="stp rv"><div class="n" style="background:var(--vi)">1</div><h3>Tell it the job</h3><p>Type it in the chat box (Ctrl Alt C), or text it from your phone. Want it to stay in one spot? Press Ctrl Alt S and drag a box around it.</p></div>
-      <div class="stp rv"><div class="n" style="background:var(--co)">2</div><h3>It does it</h3><p>It looks at the screen, moves the mouse, clicks and types, one step at a time, on the sites and apps you use. Some sites may block it or confuse it.</p></div>
-      <div class="stp rv"><div class="n" style="background:#1aa7a0">3</div><h3>Check it</h3><p>It tells you when it's finished. Look it over, because AI makes mistakes. Press Ctrl Alt X to stop it anytime.</p></div>
-    </div>
+    <h2 class="rv">Tell it. Leave. Check it.</h2>
+    <ol class="strip">
+      <li class="panel rv"><div class="pic" style="background-image:url(art-hall.webp)"><img src="art-kid-text.webp" width="712" height="1672" alt="A kid texting in a hallway" loading="lazy"><span class="cap">You</span></div><div class="tx"><h3>Tell it the job</h3><p>Type it in the chat box (<kbd>Ctrl Alt C</kbd>), or text it from your phone. To keep it in one spot, press <kbd>Ctrl Alt S</kbd> and drag a box.</p></div></li>
+      <li class="panel rv"><div class="pic" style="background-image:url(art-desk.webp);background-position:50% 38%"><span class="cap">Screen Buddy</span></div><div class="tx"><h3>It does it</h3><p>It looks at the screen, moves the mouse, clicks and types, one step at a time. Leave the PC on and unlocked.</p></div></li>
+      <li class="panel rv"><div class="pic" style="background-image:url(art-kitchen.webp);background-position:50% 55%"><img src="art-kid-shock.webp" width="664" height="1672" alt="The kid looking surprised that it's finished" loading="lazy"><span class="cap">You again</span></div><div class="tx"><h3>Check it</h3><p>It tells you when it's finished. Look it over, because AI makes mistakes. <kbd>Ctrl Alt X</kbd> stops it anytime.</p></div></li>
+    </ol>
   </div>
 </section>
 
-<style>
-#need{background:var(--bg2)}
-.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:30px}
-.two>div{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px}
-.two h3{font-size:22px;margin-bottom:12px}
-.two ul{margin:0;padding-left:20px;display:grid;gap:8px;color:var(--mute)}.two li b{color:var(--ink)}
-@media(max-width:760px){.two{grid-template-columns:1fr}}
-</style>
 <section id="jobs">
   <div class="wrap">
     <h2 class="rv">Hand it the stuff you keep putting off.</h2>
     <div class="two">
-      <div class="rv"><h3>At school</h3><ul><li>Go over practice questions and see how each one works</li><li>Put citations in the right format</li><li>Turn your notes into slides</li><li>Fill in sign-ups and forms</li><li>Print what you forgot to print, from your phone</li></ul></div>
-      <div class="rv"><h3>At work</h3><ul><li>Copy numbers from one app into another</li><li>Fill in the same form over and over</li><li>Sort files and rename them</li><li>Look things up and put them in a list</li><li>Click through that slow website for you</li></ul></div>
+      <div class="rv"><h3>At school</h3><ul><li>Go down your missing work, one by one</li><li>Put citations in the right format</li><li>Turn your notes into slides</li><li>Go over practice questions and see how each one works</li><li>Print what you forgot to print, from your phone</li></ul></div>
+      <div class="rv"><h3>Everywhere else</h3><ul><li>Copy numbers from one app into another</li><li>Fill in the same form over and over</li><li>Sort files and rename them</li><li>Look things up and put them in a list</li><li>Click through that slow website for you</li></ul></div>
     </div>
   </div>
 </section>
+
 <section id="need">
   <div class="wrap">
-    <h2 class="rv">What you need first.</h2>
-    <p class="sub rv">Read this before you pay, so nothing surprises you.</p>
-    <div class="two">
-      <div class="rv"><h3>A Windows PC</h3><ul><li><b>Windows 10 or 11.</b> It doesn't run on a Mac, a Chromebook or a phone.</li><li><b>For jobs you text it,</b> the PC has to be on, unlocked and online.</li><li><b>The first time you open it,</b> Windows may show a warning, because the app isn't digitally signed yet and Windows can't check who made it. If you're unsure, don't run it.</li></ul></div>
-      <div class="rv"><h3>An AI to run it</h3><ul><li><b>Screen Buddy is the hands and eyes.</b> An AI does the thinking, and you pick which one.</li><li><b>ChatGPT Plus and Claude Pro don't cover it.</b> Those plans are only for their own apps. You can get an API key from an AI company and pay them for what you use, or run a free AI if your PC has an NVIDIA graphics card with at least 4 GB.</li><li><b>The three ways are right below.</b> You can switch anytime in settings.</li></ul></div>
+    <h2 class="rv">Will it work for you?</h2>
+    <p class="sub rv">Two taps, so nothing surprises you later.</p>
+    <div class="panel ck rv">
+      <fieldset><legend>What computer would it run on?</legend><div class="op"><button data-ck="pc:win" aria-pressed="false">My own Windows PC</button><button data-ck="pc:school" aria-pressed="false">A school laptop</button><button data-ck="pc:book" aria-pressed="false">Chromebook</button><button data-ck="pc:mac" aria-pressed="false">Mac</button></div></fieldset>
+      <fieldset id="ck2" hidden><legend>Does it have an NVIDIA graphics card?</legend><div class="op"><button data-ck="gpu:yes" aria-pressed="false">Yes</button><button data-ck="gpu:no" aria-pressed="false">No</button><button data-ck="gpu:idk" aria-pressed="false">Not sure</button></div></fieldset>
+      <div aria-live="polite"><div class="ckr" id="ckr" hidden><h3 id="ckT"></h3><p id="ckD"></p><button class="btn pri buy" id="ckB">Get 10 free tries</button></div></div>
     </div>
-    <div class="key rv" id="key"><h3>Get a ChatGPT key in three steps</h3>
+    <div class="facts">
+      <div class="rv"><h3>A Windows PC</h3><ul><li><b>Windows 10 or 11.</b> It doesn't run on a Mac, a Chromebook or a phone.</li><li><b>For jobs you text it,</b> the PC has to be on, unlocked and online.</li><li><b>The first time you open it,</b> Windows may show a warning, because the app isn't digitally signed yet and Windows can't check who made it. If you're unsure, don't run it.</li></ul></div>
+      <div class="rv"><h3>An AI to run it</h3><ul><li><b>Screen Buddy is the hands and eyes.</b> An AI does the thinking, and you pick which one.</li><li><b>ChatGPT Plus and Claude Pro don't cover it.</b> Those plans are only for their own apps. You need an API key, or a free AI on your own PC.</li><li><b>You can switch anytime</b> in settings.</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="ai">
+  <div class="wrap">
+    <h2 class="rv">Pick its brain.</h2>
+    <p class="sub rv">Same Screen Buddy, whichever AI you choose.</p>
+    <div class="ways">
+      <div class="panel way top rv"><span class="tag">Recommended</span><h3>A top AI, with your key</h3><p>ChatGPT, Claude, Gemini, Grok and more. Make a key on their site and paste it in.</p><dl><div><dt>How good</dt><dd>The best. Use it for long jobs.</dd></div><div><dt>What it costs</dt><dd>You pay that company for what you use.</dd></div><div><dt>Setup</dt><dd>A few minutes</dd></div></dl></div>
+      <div class="panel way rv"><span class="tag">Free</span><h3>On your own PC</h3><p>It looks at your PC and picks an AI that fits. Pictures of your screen stay on it, unless you text it jobs.</p><dl><div><dt>How good</dt><dd>OK for questions, simple clicks and typing. It makes mistakes on long or tricky jobs.</dd></div><div><dt>Setup</dt><dd>A 2 to 6 GB download. Needs an NVIDIA graphics card with at least 4 GB.</dd></div></dl></div>
+      <div class="panel way soon rv"><span class="tag">Coming soon</span><h3>An AI from us</h3><p>No key and nothing to set up. Sign in and it works. It will be a bigger monthly plan with a limit each month. You can't buy it yet.</p></div>
+    </div>
+    <div class="panel key rv" id="key"><h3>Get a ChatGPT key in three steps</h3>
       <ol><li>Make an account on <a href="https://platform.openai.com/api-keys" target="_blank" rel="noopener noreferrer">OpenAI's key page</a>. It's separate from ChatGPT Plus.</li><li>Add a little credit under Billing and set a spending limit.</li><li>Press Create new secret key, copy it, and paste it into Screen Buddy under Settings, AI. Never share it with anyone.</li></ol>
       <p><b>What it costs:</b> about a cent and a half a step at OpenAI's list price in December 2026. Four short practice assignments took 22 steps in our test with Claude, so that would be roughly 35 cents. It's an estimate, not a real bill, and hard jobs cost more.</p>
       <p><b>Under 18?</b> Ask a parent to make the account and set the limit. OpenAI only allows minors with a parent's OK.</p></div>
   </div>
 </section>
 
-<style>
-.ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:30px}
-.way{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;display:flex;flex-direction:column}
-.way.top{border:2px solid var(--vi);box-shadow:0 30px 60px -30px rgba(123,102,255,.6)}
-.way h3{font-size:22px;margin:14px 0 8px}.way p{color:var(--mute)}
-.way .tag{align-self:flex-start;border-radius:999px;padding:4px 12px;font-size:13px;font-weight:800;border:1px solid var(--line);color:var(--mute)}
-.way.top .tag{background:var(--vi);border-color:var(--vi);color:#fff}
-.way dl{margin:18px 0 0;display:grid;gap:10px}.way dt{font-size:13px;color:var(--mute);font-weight:700}.way dd{margin:0;font-weight:600}
-.key{margin-top:26px;background:var(--card);border:2px solid var(--vi);border-radius:20px;padding:26px}.key h3{font-size:22px;margin-bottom:10px}.key ol{margin:0 0 14px;padding-left:22px;display:grid;gap:8px}.key p{color:var(--mute);margin-top:10px}.key a{color:inherit;text-decoration:underline}
-.nopc{margin-top:18px;border:1px dashed var(--line);border-radius:20px;padding:22px 26px}
-.nopc h3{font-size:20px;margin-bottom:6px}.nopc p{color:var(--mute)}
-@media(max-width:860px){.ways{grid-template-columns:1fr}}
-</style>
-<section id="ai">
-  <div class="wrap">
-    <h2 class="rv">Pick its brain.</h2>
-    <p class="sub rv">Three ways to get an AI. Same Screen Buddy.</p>
-    <div class="ways">
-      <div class="way top rv"><span class="tag">Recommended</span><h3>A top AI</h3><p>ChatGPT, Claude, Gemini, Grok and more. Make a key on their site and paste it in.</p><dl><div><dt>How good</dt><dd>The best. Use it for long jobs.</dd></div><div><dt>What it costs</dt><dd>You pay that company for what you use.</dd></div><div><dt>Setup</dt><dd>A few minutes</dd></div></dl></div>
-      <div class="way rv"><span class="tag">Coming soon</span><h3>An AI from us</h3><p>We run the AI for you, so there is no key and nothing to set up. Sign in and it works.</p><dl><div><dt>How good</dt><dd>Close to the top ones on simple pages.</dd></div><div><dt>What it costs</dt><dd>A bigger monthly plan, with a limit each month</dd></div><div><dt>Setup</dt><dd>None</dd></div></dl></div>
-      <div class="way rv"><span class="tag">Free</span><h3>On your own PC</h3><p>Screen Buddy looks at your PC and picks an AI that fits. Pictures of your screen stay on it, unless you text it jobs.</p><dl><div><dt>How good</dt><dd>OK for questions, simple clicks and typing. It makes mistakes on long or tricky jobs.</dd></div><div><dt>What it costs</dt><dd>Nothing</dd></div><div><dt>Setup</dt><dd>A 2 to 6 GB download. Needs an NVIDIA graphics card with at least 4 GB.</dd></div></dl></div>
-    </div>
-    <div class="nopc rv"><h3>No Windows PC?</h3><p>Then it won't work for you yet. It runs on Windows 10 and 11 only.</p></div>
-  </div>
-</section>
-
-<style>
-.priv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:30px}
-.priv div{border-top:3px solid var(--vi);padding-top:16px}
-.priv h3{font-size:20px;margin-bottom:6px}.priv p{color:var(--mute)}
-@media(max-width:760px){.priv{grid-template-columns:1fr;gap:26px}}
-</style>
 <section id="privacy">
   <div class="wrap">
-    <h2 class="rv">What it can see.</h2>
-    <div class="priv">
-      <div class="rv"><h3>What you give it</h3><p>Pick a box and it only looks inside it. If you don't pick one, or you text it a job, it uses your whole main screen.</p></div>
-      <div class="rv"><h3>Where it goes</h3><p>Pictures go straight to the AI you picked, with your key. Chats, settings and your key are saved on your PC. We only keep your email, plan date and free tries left.</p></div>
-      <div class="rv"><h3>You're in control</h3><p>Ctrl Alt X stops it and gives you the mouse back. Watch it on anything that spends money, sends messages or deletes things.</p></div>
+    <h2 class="rv">You stay the boss.</h2>
+    <div class="boss">
+      <div class="rv"><h3>It sees what you show it</h3><p>Pick a box and it only looks inside it. If you don't pick one, or you text it a job, it uses your whole main screen.</p></div>
+      <div class="rv"><h3>Your stuff stays yours</h3><p>Pictures go straight to the AI you picked, with your key. Chats, settings and your key are saved on your PC. We only keep your email, plan date and free tries left.</p></div>
+      <div class="rv"><h3>One shortcut stops it</h3><p><kbd>Ctrl Alt X</kbd> gives you the mouse back. Watch it on anything that spends money, sends messages or deletes things.</p></div>
     </div>
   </div>
 </section>
 
-<style>
-#pricing{background:var(--bg2)}
-.pg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
-.price{background:var(--card);border-radius:28px;padding:32px;border:1px solid rgba(255,255,255,.18);transform:perspective(1200px) rotateY(-10deg) rotateX(6deg);transition:transform .8s;box-shadow:0 60px 80px -40px rgba(0,0,0,.9)}
-.price.in,.price:hover{transform:perspective(1200px) rotateY(0) rotateX(0)}
-.amt{font-size:64px;font-weight:800;line-height:1;margin:12px 0 6px}.amt small{font-size:20px;color:var(--mute);font-weight:600}
-.price ul{list-style:none;padding:0;margin:22px 0;display:grid;gap:10px}
-.price li{display:flex;gap:10px;align-items:flex-start}
-.price li::before{content:"✓";color:var(--ok);font-weight:800;flex:none;width:16px}
-.fine{color:var(--mute);font-size:14px;margin-top:14px}
-@media(max-width:860px){.pg{grid-template-columns:1fr;gap:28px}.price{transform:perspective(1200px) rotateX(10deg)}}
-</style>
 <section id="pricing">
   <div class="wrap pg">
     <div>
-      <h2 class="rv">Get your evenings back.</h2>
-      <p class="sub rv">Start with 10 free tries. One try is one answer about your screen, or one whole job, even a full list of missing work. After that, the monthly plan is $19.99 a month plus tax with no limit from us, and you can cancel anytime. The AI you connect is paid separately, unless you use a free one on your own PC.</p>
+      <h2 class="rv">Try it on your real list first.</h2>
+      <p class="sub rv">One try is one answer about your screen, or one whole job, even a full list of missing work. So 10 tries is plenty to see if it works on your school's site.</p>
+      <p class="sub rv">Like it? The plan is $19.99 a month plus tax, with no limit from us. The AI you connect is paid separately, unless you use a free one on your own PC.</p>
     </div>
-    <div class="price rv">
-      <b style="font-size:20px">Screen Buddy Pro</b>
-      <div class="amt">$19.99<small> / month</small></div>
-      <p style="color:var(--mute)">Plus tax. Your AI's cost is separate.</p>
-      <ul><li>As many jobs as you want, even a whole list at once</li><li>Take over: it clicks and types for you</li><li>Text it jobs from your phone</li><li>Points things out with circles on your screen</li><li>Step-by-step explanations</li><li>Claude, ChatGPT, Gemini, Grok and more, or a free AI on your PC</li></ul>
-      <button class="btn pri buy" style="width:100%">Get 10 free tries</button>
-      <p class="fine">Try it first, then buy it inside the app: Settings, About, Get the plan. It renews every month until you cancel. Cancel anytime at <a href="https://link.com" target="_blank" rel="noopener" style="color:inherit">link.com</a>, Stripe's page for your purchases. By starting you agree to the <button class="lk" data-doc="terms">terms</button>.</p>
+    <div class="panel price rv">
+      <div class="today"><h3>Today</h3><div class="amt">$0</div><p>10 free tries. No card. Nothing to cancel.</p><button class="btn buy">Get 10 free tries</button></div>
+      <div class="then"><h3>Then, only if you want it</h3><div class="amt">$19.99 <small>a month, plus tax</small></div>
+      <ul><li><svg width="20" height="20"><use href="#y"/></svg>As many jobs as you want, even a whole list at once</li><li><svg width="20" height="20"><use href="#y"/></svg>It clicks and types for you, and explains when you ask</li><li><svg width="20" height="20"><use href="#y"/></svg>Text it jobs from your phone</li><li><svg width="20" height="20"><use href="#y"/></svg>Claude, ChatGPT, Gemini, Grok and more, or a free AI on your PC</li></ul>
+      <p class="fine">Buy it inside the app: Settings, About, Get the plan. It renews every month until you cancel. Cancel anytime at <a href="https://link.com" target="_blank" rel="noopener">link.com</a>, Stripe's page for your purchases. Your AI's cost is separate. By starting you agree to the <button class="lk" data-doc="terms">terms</button>.</p></div>
     </div>
   </div>
 </section>
 
-<style>
-.faq{max-width:820px;margin-top:26px}
-.faq details{border-bottom:1px solid var(--line)}
-.faq summary{cursor:pointer;font-weight:700;font-size:18px;padding:18px 0;min-height:44px;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";color:var(--vi2);font-size:24px;line-height:1;flex:none}
-.faq details[open] summary::after{content:"–"}
-.faq p{color:var(--mute);padding-bottom:18px}
-</style>
 <section id="faq">
   <div class="wrap">
     <h2 class="rv">Questions, answered.</h2>
     <div class="faq">
-      <details><summary>Can it really do a whole job by itself?</summary><p>Yes, for many jobs on websites and apps. It works one step at a time, like a person would, so long jobs take a while. Some sites block it or confuse it, and then it tells you where it got stuck.</p></details>
-      <details><summary>How does texting it work?</summary><p>Through Telegram, a free chat app. You make your own private bot, which takes a few minutes, and the app shows you how. Only your phone can use it. Jobs run on your PC, so it has to be on and unlocked.</p></details>
-      <details><summary>Which AI does it use?</summary><p>The one you choose: Claude, ChatGPT, Gemini, Grok, Mistral, Groq, OpenRouter, or a free one on your own PC. Most companies let you set a spending limit. Each has its own age rule: Gemini, Grok, Groq and OpenRouter say you must be 18 or older.</p></details>
-      <details><summary>What will the AI cost me?</summary><p>It depends on the AI and the job. In our test in December 2026, one step (look, then click or type) used about 7,200 tokens. At list prices that's under a tenth of a cent with Claude Haiku 5.5, and about a cent and a half with Claude Sonnet 5.6. A small job takes a few steps, and a long one can take hundreds.</p></details>
-      <details><summary>Does it work on my school's site?</summary><p>It uses your screen the way you do, so it can work on most sites you can open, like Canvas, Google Classroom, Schoology and Blackboard. We're still testing it on these sites, so use your free tries to see if yours works. It won't run in a locked test browser.</p></details>
-      <details><summary>I'm on my phone. How do I get it?</summary><p>Press Get 10 free tries, then Send it to my PC, and open the link on your Windows PC. After that you can text it jobs from your phone.</p></details>
-      <details><summary>What if I don't have a Windows PC?</summary><p>Then it won't work for you yet. It doesn't run on a Mac, a Chromebook or a phone by itself.</p></details>
-      <details><summary>Will it work on my school laptop?</summary><p>Not on a Chromebook, and often not on a school PC that blocks new apps. Use your own Windows PC.</p></details>
-      <details><summary>Am I allowed to use it for school?</summary><p>That's up to your school and your teacher. Handing in its work as your own can break the rules and get you in trouble. Ask if you're not sure.</p></details>
-      <details><summary>Can it be wrong?</summary><p>Yes. AI makes mistakes, so check anything that matters.</p></details>
-      <details><summary>How do I cancel?</summary><p>Anytime at <a href="https://link.com" target="_blank" rel="noopener">link.com</a>, signed in with the email you paid with. You keep it until the end of the month you paid for. If you never pay, there's nothing to cancel.</p></details>
+      <details name="q"><summary>Can it really do a whole job by itself?</summary><p>Yes, for many jobs on websites and apps. It works one step at a time, like a person would, so long jobs take a while. Some sites block it or confuse it, and then it tells you where it got stuck.</p></details>
+      <details name="q"><summary>How does texting it work?</summary><p>Through Telegram, a free chat app. You make your own private bot, which takes a few minutes, and the app shows you how. Only your phone can use it. Jobs run on your PC, so it has to be on and unlocked.</p></details>
+      <details name="q"><summary>Which AI does it use?</summary><p>The one you choose: Claude, ChatGPT, Gemini, Grok, Mistral, Groq, OpenRouter, or a free one on your own PC. Most companies let you set a spending limit. Each has its own age rule: Gemini, Grok, Groq and OpenRouter say you must be 18 or older.</p></details>
+      <details name="q"><summary>What will the AI cost me?</summary><p>It depends on the AI and the job. In our test in December 2026, one step (look, then click or type) used about 7,200 tokens. At list prices that's under a tenth of a cent with Claude Haiku 5.5, and about a cent and a half with Claude Sonnet 5.6. A small job takes a few steps, and a long one can take hundreds.</p></details>
+      <details name="q"><summary>Does it work on my school's site?</summary><p>It uses your screen the way you do, so it can work on most sites you can open, like Canvas, Google Classroom, Schoology and Blackboard. We're still testing it on these sites, so use your free tries to see if yours works. It won't run in a locked test browser.</p></details>
+      <details name="q"><summary>I'm on my phone. How do I get it?</summary><p>Press Get 10 free tries, then Send it to my PC, and open the link on your Windows PC. After that you can text it jobs from your phone.</p></details>
+      <details name="q"><summary>What if I don't have a Windows PC?</summary><p>Then it won't work for you yet. It doesn't run on a Mac, a Chromebook or a phone by itself.</p></details>
+      <details name="q"><summary>Will it work on my school laptop?</summary><p>Not on a Chromebook, and often not on a school PC that blocks new apps. Use your own Windows PC.</p></details>
+      <details name="q"><summary>Am I allowed to use it for school?</summary><p>That's up to your school and your teacher. Handing in its work as your own can break the rules and get you in trouble. Ask if you're not sure.</p></details>
+      <details name="q"><summary>Can it be wrong?</summary><p>Yes. AI makes mistakes, so check anything that matters.</p></details>
+      <details name="q"><summary>How do I cancel?</summary><p>Anytime at <a href="https://link.com" target="_blank" rel="noopener">link.com</a>, signed in with the email you paid with. You keep it until the end of the month you paid for. If you never pay, there's nothing to cancel.</p></details>
     </div>
   </div>
 </section>
 
-<style>
-#nf{min-height:70vh;display:grid;place-items:center;text-align:center;padding:60px 20px}
-#nf .big{font-size:clamp(90px,22vw,180px);font-weight:800;line-height:1;color:var(--vi2);transform:perspective(600px) rotateX(20deg);display:inline-block}
-#nf .sub{margin:0 auto 24px}
-</style>
+<section class="dawn" id="start">
+  <div class="room" aria-hidden="true">
+    <picture><source media="(max-width:900px)" srcset="art-night-tall.webp" width="1080" height="1998"><img class="art n" src="art-night-wide.webp" width="2400" height="1350" alt="" loading="lazy" decoding="async"></picture>
+    <picture><source media="(max-width:900px)" srcset="art-morning-tall.webp" width="1080" height="1998"><img class="art d" src="art-morning-wide.webp" width="2400" height="1350" alt="" loading="lazy" decoding="async"></picture>
+    <div class="sleep"><img src="art-kid-sleep.webp" width="670" height="714" alt="" loading="lazy"></div>
+    <img class="kid" src="art-kid-wake.webp" width="690" height="1672" alt="" loading="lazy">
+  </div>
+  <div class="wrap">
+    <h2>Let it do the list tonight.</h2>
+    <p class="sub">10 free tries, no card. Give it your real list and see what's left in the morning.</p>
+    <button class="btn pri buy">Get 10 free tries</button>
+  </div>
+</section>
+
 <section id="nf" hidden>
   <div><div class="big">404</div><h2 style="margin:10px 0">This page doesn't exist.</h2><p class="sub">The link may be old or mistyped.</p><a class="btn pri" href="#top">Back to home</a></div>
 </section>
 
 </main>
 
-<style>
-footer{border-top:1px solid var(--line);padding:40px 0 calc(40px + env(safe-area-inset-bottom,0px))}
-.fg{display:flex;flex-wrap:wrap;gap:16px 28px;justify-content:space-between;align-items:center}
-footer nav{display:flex;flex-wrap:wrap;gap:4px 20px}
-footer nav a,.lk{background:none;border:0;padding:10px 0;color:var(--mute);text-decoration:underline;text-underline-offset:3px;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
-.fine .lk{padding:0;min-height:0;font-size:14px;display:inline}
-footer small{color:var(--mute)}
-@media(max-width:860px){.fg{flex-direction:column;align-items:flex-start}}
-.mw{position:fixed;inset:0;z-index:80;background:rgba(5,3,15,.7);display:grid;place-items:center;padding:16px}
-.md{background:var(--bg2);border:1px solid var(--line);border-radius:22px;padding:26px;max-width:560px;width:100%;max-height:85vh;overflow:auto;position:relative}
-.md h3{font-size:26px;margin:0 50px 12px 0}.md h4{margin:16px 0 4px}.md p{color:var(--mute)}
-.x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:none;font-size:18px}
-</style>
-<footer>
+<footer class="dark">
   <div class="wrap fg">
-    <a class="logo" href="#top" aria-label="Screen Buddy, back to top"><span class="ic"><svg width="18" height="18" viewBox="0 0 32 32"><circle cx="16" cy="16" r="3.5" fill="#fff"/><path d="M8 12V10a2 2 0 0 1 2-2h2M20 8h2a2 2 0 0 1 2 2v2M24 20v2a2 2 0 0 1-2 2h-2M12 24h-2a2 2 0 0 1-2-2v-2" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg></span>Screen Buddy</a>
-    <nav aria-label="Footer"><a href="#examples">Examples</a><a href="#how">How it works</a><a href="#need">What you need</a><a href="#ai">Which AI</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="https://discord.gg/3VaTpyP4G7" target="_blank" rel="noopener">Join our Discord</a><button class="lk" data-doc="priv">Privacy</button><button class="lk" data-doc="terms">Terms</button></nav>
+    <a class="logo" href="#top" aria-label="Screen Buddy, back to top"><span class="ic"><svg width="20" height="20" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="3.5" fill="#fff"/><path d="M8 12V10a2 2 0 0 1 2-2h2M20 8h2a2 2 0 0 1 2 2v2M24 20v2a2 2 0 0 1-2 2h-2M12 24h-2a2 2 0 0 1-2-2v-2" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg></span>Screen Buddy</a>
+    <nav aria-label="Footer"><a href="#video">See it work</a><a href="#how">How it works</a><a href="#need">What you need</a><a href="#ai">Which AI</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="https://discord.gg/3VaTpyP4G7" target="_blank" rel="noopener">Join our Discord</a><button class="lk" data-doc="priv">Privacy</button><button class="lk" data-doc="terms">Terms</button></nav>
     <small>© <span id="yr">2026</span> Screen Buddy</small>
   </div>
 </footer>
 
-<style>
-#wf{margin-top:18px}#wf label{font-weight:700}.wrow{display:flex;gap:8px;margin-top:6px}#wm{flex:1;min-height:48px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.08);color:var(--ink);font:inherit;padding:0 14px}#ws{margin-top:12px;font-weight:700;color:var(--ink)}
-.stick{display:none}
-@media(max-width:860px){.stick{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;gap:12px;align-items:center;justify-content:space-between;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(14,10,36,.95);border-top:1px solid var(--line);transform:translateY(110%);visibility:hidden;transition:transform .3s,visibility .3s}.stick.on{transform:none;visibility:visible}.stick b{line-height:1.2}.stick small{display:block;color:var(--mute);font-weight:600}footer{padding-bottom:110px}}
-</style>
-<div class="stick" id="stick"><b>10 free tries<small>For Windows</small></b><button class="btn pri buy">Get 10 free tries</button></div>
+<div class="stick" id="stick"><b>Free to try<small>For Windows, no card</small></b><button class="btn pri buy">Get 10 free tries</button></div>
 <div class="mw" id="m-buy" hidden><div class="md" role="dialog" aria-modal="true" aria-labelledby="bt"><button class="x" aria-label="Close">✕</button><h3 id="bt">Get 10 free tries</h3><p id="bp">Download it on your Windows PC, unzip it, open ScreenBuddy.exe and make an account. We'll email you a 6 digit code to type in, so check your spam folder too. Windows may show a blue warning the first time, because the app is new and it isn't digitally signed yet, so Windows can't check who made it. If you're unsure, don't run it. You also need an AI key, or an NVIDIA graphics card to run the free one. <a href="#key" id="kl" style="color:inherit;text-decoration:underline">How to get a key</a>.</p><form id="wf" novalidate hidden><label for="wm">Your email</label><div class="wrow"><input id="wm" type="email" name="email" autocomplete="email" placeholder="you@example.com" spellcheck="false" enterkeyhint="send"><button class="btn pri" id="wg" type="submit">Tell me</button></div><p class="fine">We only use it to tell you when the download is open. You need to be 13 or older.</p></form><p id="ws" role="status"></p><p id="bn" style="margin-top:12px;font-weight:700;color:var(--ink)"></p><a class="btn pri" id="bg" style="width:100%;margin-top:18px" target="_blank" rel="noopener noreferrer">Download for Windows</a><button class="btn sec" id="send" style="width:100%;margin-top:10px">Send it to my PC</button><p id="sent" role="status" style="margin-top:10px"></p></div></div>
 <div class="mw" id="m-priv" hidden><div class="md" role="dialog" aria-modal="true" aria-labelledby="pt"><button class="x" aria-label="Close">✕</button><h3 id="pt">Privacy policy</h3><p>Last updated December 24, 2026.</p>
 <h4>What stays on your PC</h4><p>Your settings, chats and AI key are saved in your Windows user folder. We can't see them.</p>
@@ -459,7 +536,7 @@ footer small{color:var(--mute)}
 <h4>What we keep about your account</h4><p>Your email address, the date your plan runs until, and how many free tries you have left. Your password is stored scrambled by our sign-in provider, Supabase, so we can't read it.</p>
 <h4>What is sent to do a job</h4><p>Your message and pictures of your screen go to the AI company you picked, using your own key. If you picked a box, only the box is sent. Otherwise it's your whole main screen. That company's privacy rules apply. If you use a free AI on your own PC, they stay on your PC.</p>
 <h4>If you connect your phone</h4><p>Your texts, and pictures of your main screen while it works, go through Telegram.</p>
-<h4>Who else is involved</h4><p>Our emails go through Gmail. Stripe sells the monthly plan and takes the payment through its Link service, so we never see your card number. It tells us that you paid and until when. Google serves this website's font and sees your IP address. We never sell your data.</p>
+<h4>Who else is involved</h4><p>Our emails go through Gmail. Stripe sells the monthly plan and takes the payment through its Link service, so we never see your card number. It tells us that you paid and until when. Cloudflare hosts this website, GitHub hosts the download, and like any host they see your IP address. We never sell your data.</p>
 <h4>Deleting your data</h4><p>Delete the app and its folder to remove what's on your PC. To delete your account, <span class="ct">write to screenbuddy220@gmail.com.</span></p>
 <h4>This website</h4><p>No ads and no cookies. We count how many times the page is opened, how often its buttons are used and which site people came from. We don't record who you are. The counts are kept with Supabase. Screen Buddy is not for children under 13.</p></div></div>
 <div class="mw" id="m-terms" hidden><div class="md" role="dialog" aria-modal="true" aria-labelledby="tt"><button class="x" aria-label="Close">✕</button><h3 id="tt">Terms of use</h3><p>Last updated December 24, 2026.</p>
@@ -488,24 +565,41 @@ mn.addEventListener('click', e => { if (e.target.closest('a')) closeMn(); });
 document.addEventListener('click', e => { if (!mn.hidden && !mn.contains(e.target)) closeMn(); });
 addEventListener('resize', () => { if (innerWidth > 860) closeMn(); });
 
-/* Hero 3D: gentle sway, follows the mouse */
-const rig = $('rig'), scene = $('scene');
-if (!reduce) {
-  let t = 0;
-  const idle = () => { t += .012; if (!scene.dataset.h) rig.style.transform = `rotateX(${10 + Math.sin(t) * 3}deg) rotateY(${-16 + Math.cos(t * .8) * 6}deg)`; requestAnimationFrame(idle); };
-  requestAnimationFrame(idle);
-  scene.addEventListener('pointermove', e => {
-    if (e.pointerType !== 'mouse') return;
-    const r = scene.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-    scene.dataset.h = 1; rig.style.transform = `rotateX(${8 - y * 14}deg) rotateY(${-12 + x * 24}deg)`;
-  });
-  scene.addEventListener('pointerleave', () => { delete scene.dataset.h; });
-}
+/* The laptop in the drawing works through the list while the kid sleeps */
+const left = $('left'), leftT = $('leftT'), hl = document.querySelector('.hero');
+const showLeft = n => { left.textContent = n || '✓'; leftT.textContent = n ? 'to do' : 'all done'; $('lap').classList.toggle('ok', !n); };
+let ln = 5, wait = 0; showLeft(reduce ? 0 : ln);
+if (!reduce) setInterval(() => { if (document.hidden || hl.hidden) return; if (!ln) { if (++wait > 3) { wait = 0; ln = 5; } } else ln--; showLeft(ln); }, 1500);
 
-/* The to-do list at the top ticks itself off */
-const todo = [...$('todo').children], tick = n => { todo.forEach((e, i) => { e.classList.toggle('g', i < n); e.classList.toggle('now', i === n); }); $('todoN').textContent = n ? (n < todo.length ? `${n} of ${todo.length} done` : 'All done. Go check it.') : 'On it.'; };
-let ticked = reduce ? 3 : 1; tick(ticked);
-if (!reduce) setInterval(() => { if (document.hidden) return; ticked = (ticked + 1) % (todo.length + 3); tick(Math.min(ticked, todo.length)); }, 1100);
+/* Will it work for you? */
+const ck = { pc: '', gpu: '' }, res = $('ckr');
+const ANS = {
+  mac: ['no', 'Not yet.', "It only runs on Windows 10 and 11, so a Mac won't work. If someone at home has a Windows PC, it can run there."],
+  book: ['no', 'Not on a Chromebook.', "It needs Windows 10 or 11, and it uses the PC it's installed on. A Windows PC at home would work, and you could text it jobs from anywhere."],
+  school: ['maybe', 'Probably not on that one.', 'School PCs often block new apps. Use your own Windows PC instead.'],
+  yes: ['yes', 'Yes. And the AI can be free.', "If that card has at least 4 GB, Screen Buddy can run a free AI on your PC. It's a 2 to 6 GB download. It's fine for simple jobs and gets things wrong on long or tricky ones. For those, use a key."],
+  no: ['yes', 'Yes, with an AI key.', 'You make a key on the site of an AI company, like OpenAI, and pay them for what you use. The steps are right below.'],
+  idk: ['yes', 'Yes, with an AI key.', 'Start with a key, since that works on any Windows PC. To check for the free option, press Ctrl Shift Esc, open Performance, and look for a GPU that says NVIDIA.']
+};
+const check = () => {
+  $('ck2').hidden = ck.pc !== 'win';
+  const a = ck.pc === 'win' ? ANS[ck.gpu] : ANS[ck.pc];
+  res.hidden = !a; if (!a) return;
+  res.className = 'ckr ' + a[0]; $('ckT').textContent = a[1]; $('ckD').textContent = a[2]; $('ckB').hidden = a[0] !== 'yes';
+};
+document.querySelectorAll('[data-ck]').forEach(b => b.addEventListener('click', () => {
+  const [k, v] = b.dataset.ck.split(':'); ck[k] = v; if (k === 'pc') { ck.gpu = ''; document.querySelectorAll('[data-ck^=gpu]').forEach(x => x.setAttribute('aria-pressed', 'false')); }
+  document.querySelectorAll(`[data-ck^=${k}]`).forEach(x => x.setAttribute('aria-pressed', String(x === b))); check();
+}));
+
+/* Only one video plays at a time */
+const vids = [...document.querySelectorAll('video')];
+vids.forEach(v => v.addEventListener('play', () => vids.forEach(x => { if (x !== v) x.pause(); })));
+
+/* Night turns into morning at the end of the page */
+const dawn = $('start');
+if ('IntersectionObserver' in window && !reduce) new IntersectionObserver((es, ob) => es.forEach(e => { if (e.isIntersecting) { dawn.classList.add('day'); ob.disconnect(); } }), { threshold: .45 }).observe(dawn);
+else dawn.classList.add('day');
 
 /* ---------- Live demos ---------- */
 const dev = $('dev'), app = $('app'), sm = $('sm'), si = $('si'), abox = $('abox'), cur = $('cur'), spill = $('spill');
@@ -559,6 +653,13 @@ const S = {
 };
 
 const EX = [
+  { k:'list', tab:'The whole list', t:'One sentence, the whole list', d:'Ask once. It opens each class, does what is missing and turns it in, then goes to the next one. Quizzes and tests stay yours.', w:'My school work · Practice site',
+    a:`<small>My classes</small><h4>Missing work</h4><div class="mis" id="m1"><span>Set 4</span><b>Missing</b></div><div class="mis" id="m2"><span>Planet question</span><b>Missing</b></div><div class="mis" id="m3"><span>Leaf log</span><b>Missing</b></div><div class="mis" id="m4"><span>Diary paragraph</span><b>Missing</b></div><div class="mis" id="m5"><span>Unit 2 quiz</span><b>Missing</b></div>`,
+    async go(){
+      await S.me('Do all my missing assignments');
+      S.status('Taking over · Ctrl Alt X to stop');
+      for (const [m, t] of [['#m1', 'Answering Set 4'], ['#m2', 'Answering the Planet question'], ['#m3', 'Writing the Leaf log'], ['#m4', 'Writing the Diary paragraph']]) { await S.move(m); await S.click(m); S.status(t); await W(900); const r = q(m); r.classList.add('ok'); r.lastChild.textContent = 'Turned in'; await W(350); }
+      const r = q('#m5'); r.classList.add('you'); r.lastChild.textContent = 'Yours'; S.status('Done'); await S.ai('I turned in **4 assignments**. I left the Unit 2 quiz for you, because quizzes are yours to do.'); }},
   { k:'take', tab:'Take over', t:'It does the job for you', d:'Tell it what you want. It moves its own cursor, clicks and types until the job is done. Press Ctrl Alt X to take the mouse back.', w:'Club sign-up · Chrome',
     a:`<div id="form"><small>Northside High</small><h4>Robotics club sign-up</h4><label class="fld"><span>Full name</span><div class="inp" id="f1"></div></label><label class="fld"><span>Grade</span><div class="inp" id="f2"></div></label><label class="fld"><span>Best day to meet</span><div class="inp" id="f3"></div></label><span class="go" id="fs">Submit</span></div>`,
     async go(){
@@ -683,14 +784,14 @@ $('send').addEventListener('click', async () => {
 });
 if ('IntersectionObserver' in window) {
   const vis = new Set(), so = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? vis.add(e.target) : vis.delete(e.target)); $('stick').classList.toggle('on', !vis.size); });
-  [document.querySelector('.hero'), $('pricing')].forEach(e => so.observe(e));
+  [document.querySelector('.hero'), $('pricing'), $('start')].forEach(e => so.observe(e));
 }
 document.querySelectorAll('[data-doc]').forEach(b => b.addEventListener('click', () => open('m-' + b.dataset.doc)));
 document.querySelectorAll('.mw').forEach(m => m.addEventListener('click', e => { if (e.target === m || e.target.closest('.x')) closeAll(); }));
 addEventListener('keydown', e => { if (e.key === 'Escape') { closeAll(); closeMn(); } });
 
 /* Custom 404 for unknown links */
-const known = ['top', 'sites', 'versus', 'examples', 'video', 'how', 'jobs', 'need', 'key', 'ai', 'privacy', 'pricing', 'faq'];
+const known = ['top', 'sites', 'versus', 'examples', 'video', 'how', 'jobs', 'need', 'key', 'ai', 'privacy', 'pricing', 'faq', 'start'];
 function route(){
   const h = decodeURIComponent(location.hash.slice(1)), bad = !!h && !known.includes(h);
   $('nf').hidden = !bad;
@@ -699,7 +800,7 @@ function route(){
 }
 addEventListener('hashchange', route); route();
 
-/* 3D reveal on scroll */
+/* Reveal on scroll */
 const els = document.querySelectorAll('.rv');
 if (!reduce && 'IntersectionObserver' in window) {
   const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), { threshold: .12 });
