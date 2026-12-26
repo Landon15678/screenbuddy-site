@@ -53,6 +53,7 @@ header{position:sticky;top:0;z-index:50;background:var(--night);border-bottom:3p
 nav.top{display:flex;gap:2px;margin-left:auto}
 nav.top a{text-decoration:none;color:var(--mute);font-weight:600;font-size:16px;padding:10px 12px;border-radius:10px}
 nav.top a:hover{color:#fff;background:rgba(255,255,255,.1)}
+@media(max-width:1080px){nav.top a{padding:10px 7px;font-size:15px;white-space:nowrap}}
 .bar .btn{min-height:44px;padding:0 18px;font-size:16px;border-radius:13px;box-shadow:0 3px 0 #0a0620;white-space:nowrap}
 .mb{display:none;margin-left:auto;width:46px;height:46px;border-radius:12px;border:2px solid var(--line);background:none}
 .mnav{display:none}
@@ -311,12 +312,12 @@ footer small{color:var(--mute);flex-basis:100%;font-size:14px}
 <header class="dark">
   <div class="wrap bar">
     <a class="logo" href="#top" aria-label="Screen Buddy, back to top"><span class="ic"><svg width="20" height="20" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="3.5" fill="#fff"/><path d="M8 12V10a2 2 0 0 1 2-2h2M20 8h2a2 2 0 0 1 2 2v2M24 20v2a2 2 0 0 1-2 2h-2M12 24h-2a2 2 0 0 1-2-2v-2" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg></span>Screen Buddy</a>
-    <nav class="top" aria-label="Main"><a href="#video">See it work</a><a href="#how">How it works</a><a href="#need">Will it work for me?</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav>
+    <nav class="top" aria-label="Main"><a href="#video">See it work</a><a href="#how">How it works</a><a href="#need">Will it work for me?</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="https://discord.gg/3VaTpyP4G7" target="_blank" rel="noopener">Discord</a></nav>
     <button class="btn pri buy">Get 10 free tries</button>
     <button class="mb" id="mb" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
   </div>
   <nav class="mnav" id="mnav" hidden aria-label="Menu">
-    <a href="#video">See it work</a><a href="#examples">Try the demos</a><a href="#how">How it works</a><a href="#need">Will it work for me?</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a>
+    <a href="#video">See it work</a><a href="#examples">Try the demos</a><a href="#how">How it works</a><a href="#need">Will it work for me?</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="https://discord.gg/3VaTpyP4G7" target="_blank" rel="noopener">Join our Discord</a>
     <button class="btn pri buy">Get 10 free tries</button>
   </nav>
 </header>
@@ -334,7 +335,7 @@ footer small{color:var(--mute);flex-basis:100%;font-size:14px}
     <h1><span>Your school</span> <span>to&#8209;do list.</span> <em>Done by itself.</em></h1>
     <p class="sub">Type one sentence and Screen Buddy goes through all your missing work on your Windows PC, one by one. Or point it at just one assignment.</p>
     <div class="row"><button class="btn pri buy">Get 10 free tries</button><a class="btn sec" href="#video">Watch the real app</a></div>
-    <p class="fact"><b>For Windows. No card needed.</b> It runs on an AI you pick, so you also need an AI key, or an NVIDIA graphics card for a free one. <a href="#need">Check if it works for you</a>.</p>
+    <p class="fact"><b>For Windows. No card needed.</b> It runs on an AI you pick, so you also need an AI key, or an NVIDIA graphics card for a free one. <a href="#need">Check if it works for you</a>, or <a href="https://discord.gg/3VaTpyP4G7" target="_blank" rel="noopener">join our Discord</a>.</p>
   </div>
 </section>
 
@@ -523,7 +524,7 @@ footer small{color:var(--mute);flex-basis:100%;font-size:14px}
 <footer class="dark">
   <div class="wrap fg">
     <a class="logo" href="#top" aria-label="Screen Buddy, back to top"><span class="ic"><svg width="20" height="20" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="3.5" fill="#fff"/><path d="M8 12V10a2 2 0 0 1 2-2h2M20 8h2a2 2 0 0 1 2 2v2M24 20v2a2 2 0 0 1-2 2h-2M12 24h-2a2 2 0 0 1-2-2v-2" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg></span>Screen Buddy</a>
-    <nav aria-label="Footer"><a href="#video">See it work</a><a href="#how">How it works</a><a href="#need">What you need</a><a href="#ai">Which AI</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="https://discord.gg/3VaTpyP4G7" target="_blank" rel="noopener">Join our Discord</a><button class="lk" data-doc="priv">Privacy</button><button class="lk" data-doc="terms">Terms</button></nav>
+    <nav aria-label="Footer"><a href="#video">See it work</a><a href="#how">How it works</a><a href="#need">What you need</a><a href="#ai">Which AI</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="https://discord.gg/3VaTpyP4G7" target="_blank" rel="noopener">Join our Discord</a><a href="free-day">Have a code?</a><button class="lk" data-doc="priv">Privacy</button><button class="lk" data-doc="terms">Terms</button></nav>
     <small>© <span id="yr">2026</span> Screen Buddy</small>
   </div>
 </footer>
@@ -533,14 +534,14 @@ footer small{color:var(--mute);flex-basis:100%;font-size:14px}
 <div class="mw" id="m-priv" hidden><div class="md" role="dialog" aria-modal="true" aria-labelledby="pt"><button class="x" aria-label="Close">✕</button><h3 id="pt">Privacy policy</h3><p>Last updated December 24, 2026.</p>
 <h4>What stays on your PC</h4><p>Your settings, chats and AI key are saved in your Windows user folder. We can't see them.</p>
 <h4>If you left your email here before it opened</h4><p>We use it only to tell you when Screen Buddy opens. It is saved with Supabase, the service that also keeps our accounts. To have it deleted, <span class="ct">write to screenbuddy220@gmail.com.</span></p>
-<h4>What we keep about your account</h4><p>Your email address, the date your plan runs until, and how many free tries you have left. Your password is stored scrambled by our sign-in provider, Supabase, so we can't read it.</p>
+<h4>What we keep about your account</h4><p>Your email address, the date your plan or free day runs until, whether you used a free day code, and how many free tries you have left. Your password is stored scrambled by our sign-in provider, Supabase, so we can't read it.</p>
 <h4>What is sent to do a job</h4><p>Your message and pictures of your screen go to the AI company you picked, using your own key. If you picked a box, only the box is sent. Otherwise it's your whole main screen. That company's privacy rules apply. If you use a free AI on your own PC, they stay on your PC.</p>
 <h4>If you connect your phone</h4><p>Your texts, and pictures of your main screen while it works, go through Telegram.</p>
 <h4>Who else is involved</h4><p>Our emails go through Gmail. Stripe sells the monthly plan and takes the payment through its Link service, so we never see your card number. It tells us that you paid and until when. Cloudflare hosts this website, GitHub hosts the download, and like any host they see your IP address. We never sell your data.</p>
 <h4>Deleting your data</h4><p>Delete the app and its folder to remove what's on your PC. To delete your account, <span class="ct">write to screenbuddy220@gmail.com.</span></p>
 <h4>This website</h4><p>No ads and no cookies. We count how many times the page is opened, how often its buttons are used and which site people came from. We don't record who you are. The counts are kept with Supabase. Screen Buddy is not for children under 13.</p></div></div>
 <div class="mw" id="m-terms" hidden><div class="md" role="dialog" aria-modal="true" aria-labelledby="tt"><button class="x" aria-label="Close">✕</button><h3 id="tt">Terms of use</h3><p>Last updated December 24, 2026.</p>
-<h4>Free tries and billing</h4><p>You get 10 free tries when you make an account. A try is used when Screen Buddy answers about your screen, or does something on it for a task, even if you stop it or it can't finish. You are not charged unless you choose to pay. The monthly plan is $19.99 plus tax and renews every month until you cancel. Payments are handled by Stripe and show up as LINK.COM on your card statement. Your AI company bills you separately.</p>
+<h4>Free tries and billing</h4><p>You get 10 free tries when you make an account. A try is used when Screen Buddy answers about your screen, or does something on it for a task, even if you stop it or it can't finish. A free day code gives one account 24 hours without that limit, once, with your own AI. It ends by itself, and we can turn a code off at any time. You are not charged unless you choose to pay. The monthly plan is $19.99 plus tax and renews every month until you cancel. Payments are handled by Stripe and show up as LINK.COM on your card statement. Your AI company bills you separately.</p>
 <h4>Canceling and refunds</h4><p>Cancel anytime at <a href="https://link.com" target="_blank" rel="noopener">link.com</a>, signed in with the email you paid with. You keep access until the end of the month you paid for. If something went wrong or you were charged by mistake, <span class="ct">write to screenbuddy220@gmail.com.</span> You can also ask Link's support for a refund, which Stripe can give within 60 days in some cases.</p>
 <h4>Under 18</h4><p>Ask a parent or guardian first. They need to be the one who pays.</p>
 <h4>Use it honestly</h4><p>Follow the rules of your school, your job and the websites you use it on. You're responsible for what you ask it to do and what you hand in.</p>
