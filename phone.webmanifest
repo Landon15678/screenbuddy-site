@@ -1,0 +1,28 @@
+{
+ "id": "phone",
+ "name": "Screen Buddy",
+ "short_name": "Screen Buddy",
+ "start_url": "phone",
+ "scope": "phone",
+ "display": "standalone",
+ "background_color": "#0b1440",
+ "theme_color": "#0b1440",
+ "icons": [
+  {
+   "src": "art-phone-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "art-phone-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "art-phone-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
