@@ -261,6 +261,7 @@ nav.top a:hover{color:#fff;background:rgba(255,255,255,.1)}
 .today p{color:#40371a}.today .btn{width:100%;margin-top:18px;background:var(--line-ink);color:#fff;box-shadow:none}.today .btn:hover{background:#2e2350}
 .then{padding:26px 32px 30px}.then .amt{font-size:clamp(36px,4vw,46px)}
 .price ul{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:9px}.price li{display:flex;gap:11px;align-items:flex-start}.price li svg{flex:none;margin-top:3px}
+.plan{padding:16px 0;border-bottom:2px solid rgba(23,16,43,.14)}.plan h4{font:900 21px var(--head);margin:0}.plan .amt{margin:2px 0 0}.plan ul{margin-top:12px}.both{margin-top:16px}
 .fine{color:var(--mute);font-size:15px;margin-top:16px}
 @media(max-width:900px){.pg{grid-template-columns:1fr;gap:34px}.today,.then{padding-inline:22px}}
 
@@ -460,7 +461,7 @@ footer small{color:var(--mute);flex-basis:100%;font-size:14px}
     <h2 class="rv">You stay the boss.</h2>
     <div class="boss">
       <div class="rv"><h3>It sees what you show it</h3><p>Pick a box and it only looks inside it. If you don't pick one, or you text it a job, it uses your whole main screen.</p></div>
-      <div class="rv"><h3>Your stuff stays yours</h3><p>Pictures go straight to the AI you picked, with your key. Chats, settings and your key are saved on your PC. We only keep your email, plan date and free tries left.</p></div>
+      <div class="rv"><h3>Your stuff stays yours</h3><p>Pictures go straight to the AI you picked, with your key. Chats, settings and your key are saved on your PC. We only keep your email, plan date and how many tries or jobs you have left.</p></div>
       <div class="rv"><h3>One shortcut stops it</h3><p><kbd>Ctrl Alt X</kbd> gives you the mouse back. Watch it on anything that spends money, sends messages or deletes things.</p></div>
     </div>
   </div>
@@ -471,13 +472,17 @@ footer small{color:var(--mute);flex-basis:100%;font-size:14px}
     <div>
       <h2 class="rv">Try it on your real list first.</h2>
       <p class="sub rv">One try is one answer about your screen, or one whole job, even a full list of missing work. So 10 tries is plenty to see if it works on your school's site.</p>
-      <p class="sub rv">Like it? The plan is $19.99 a month plus tax, with no limit from us. The AI you connect is paid separately, unless you use a free one on your own PC.</p>
+      <p class="sub rv">Like it? Lite is $7.99 a month and Plus is $16.99, plus tax. The AI you connect is paid separately, unless you use a free one on your own PC.</p>
     </div>
     <div class="panel price rv">
       <div class="today"><h3>Today</h3><div class="amt">$0</div><p>10 free tries. No card. Nothing to cancel.</p><button class="btn buy">Get 10 free tries</button></div>
-      <div class="then"><h3>Then, only if you want it</h3><div class="amt">$19.99 <small>a month, plus tax</small></div>
-      <ul><li><svg width="20" height="20"><use href="#y"/></svg>As many jobs as you want, even a whole list at once</li><li><svg width="20" height="20"><use href="#y"/></svg>It clicks and types for you, and explains when you ask</li><li><svg width="20" height="20"><use href="#y"/></svg>Text it jobs from your phone</li><li><svg width="20" height="20"><use href="#y"/></svg>Claude, ChatGPT, Gemini, Grok and more, or a free AI on your PC</li></ul>
-      <p class="fine">Buy it inside the app: Settings, About, Get the plan. It renews every month until you cancel. Cancel anytime at <a href="https://link.com" target="_blank" rel="noopener">link.com</a>, Stripe's page for your purchases. Your AI's cost is separate. By starting you agree to the <button class="lk" data-doc="terms">terms</button>.</p></div>
+      <div class="then"><h3>Then, only if you want it</h3>
+      <div class="plan"><h4>Plus</h4><div class="amt">$16.99 <small>a month, plus tax</small></div>
+      <ul><li><svg width="20" height="20"><use href="#y"/></svg>As many jobs as you want, even a whole list at once</li><li><svg width="20" height="20"><use href="#y"/></svg>Your school page, with a count of what's missing</li><li><svg width="20" height="20"><use href="#y"/></svg>Text it jobs from your phone</li></ul></div>
+      <div class="plan"><h4>Lite</h4><div class="amt">$7.99 <small>a month, plus tax</small></div>
+      <ul><li><svg width="20" height="20"><use href="#y"/></svg>Ask about anything on your screen, as much as you want</li><li><svg width="20" height="20"><use href="#y"/></svg>15 jobs a month where it clicks and types for you</li></ul></div>
+      <p class="both">Both work with Claude, ChatGPT, Gemini, Grok and more, or a free AI on your PC. You can switch between them in the app.</p>
+      <p class="fine">Buy it inside the app: Settings, About. It renews every month until you cancel. Cancel anytime at <a href="https://link.com" target="_blank" rel="noopener">link.com</a>, Stripe's page for your purchases. Your AI's cost is separate. By starting you agree to the <button class="lk" data-doc="terms">terms</button>.</p></div>
     </div>
   </div>
 </section>
@@ -534,14 +539,14 @@ footer small{color:var(--mute);flex-basis:100%;font-size:14px}
 <div class="mw" id="m-priv" hidden><div class="md" role="dialog" aria-modal="true" aria-labelledby="pt"><button class="x" aria-label="Close">✕</button><h3 id="pt">Privacy policy</h3><p>Last updated December 24, 2026.</p>
 <h4>What stays on your PC</h4><p>Your settings, chats and AI key are saved in your Windows user folder. We can't see them.</p>
 <h4>If you left your email here before it opened</h4><p>We use it only to tell you when Screen Buddy opens. It is saved with Supabase, the service that also keeps our accounts. To have it deleted, <span class="ct">write to screenbuddy220@gmail.com.</span></p>
-<h4>What we keep about your account</h4><p>Your email address, the date your plan or free day runs until, whether you used a free day code, and how many free tries you have left. Your password is stored scrambled by our sign-in provider, Supabase, so we can't read it.</p>
+<h4>What we keep about your account</h4><p>Your email address, the date your plan or free day runs until, whether you used a free day code, how many free tries you have left, and how many of Lite's jobs you used this month. Your password is stored scrambled by our sign-in provider, Supabase, so we can't read it.</p>
 <h4>What is sent to do a job</h4><p>Your message and pictures of your screen go to the AI company you picked, using your own key. If you picked a box, only the box is sent. Otherwise it's your whole main screen. That company's privacy rules apply. If you use a free AI on your own PC, they stay on your PC.</p>
 <h4>If you connect your phone</h4><p>Your texts, and pictures of your main screen while it works, go through Telegram.</p>
-<h4>Who else is involved</h4><p>Our emails go through Gmail. Stripe sells the monthly plan and takes the payment through its Link service, so we never see your card number. It tells us that you paid and until when. Cloudflare hosts this website, GitHub hosts the download, and like any host they see your IP address. We never sell your data.</p>
+<h4>Who else is involved</h4><p>Our emails go through Gmail. Stripe sells the monthly plans and takes the payment through its Link service, so we never see your card number. It tells us that you paid and until when. Cloudflare hosts this website, GitHub hosts the download, and like any host they see your IP address. We never sell your data.</p>
 <h4>Deleting your data</h4><p>Delete the app and its folder to remove what's on your PC. To delete your account, <span class="ct">write to screenbuddy220@gmail.com.</span></p>
 <h4>This website</h4><p>No ads and no cookies. We count how many times the page is opened, how often its buttons are used and which site people came from. We don't record who you are. The counts are kept with Supabase. Screen Buddy is not for children under 13.</p></div></div>
 <div class="mw" id="m-terms" hidden><div class="md" role="dialog" aria-modal="true" aria-labelledby="tt"><button class="x" aria-label="Close">✕</button><h3 id="tt">Terms of use</h3><p>Last updated December 24, 2026.</p>
-<h4>Free tries and billing</h4><p>You get 10 free tries when you make an account. A try is used when Screen Buddy answers about your screen, or does something on it for a task, even if you stop it or it can't finish. A free day code gives one account 24 hours without that limit, once, with your own AI. It ends by itself, and we can turn a code off at any time. You are not charged unless you choose to pay. The monthly plan is $19.99 plus tax and renews every month until you cancel. Payments are handled by Stripe and show up as LINK.COM on your card statement. Your AI company bills you separately.</p>
+<h4>Free tries and billing</h4><p>You get 10 free tries when you make an account. A try is used when Screen Buddy answers about your screen, or does something on it for a task, even if you stop it or it can't finish. A free day code gives one account 24 hours without that limit, once, with your own AI. It ends by itself, and we can turn a code off at any time. You are not charged unless you choose to pay. Lite is $7.99 a month plus tax, with no limit on asking about your screen and 15 jobs in each month you pay for. A job counts when Screen Buddy does something on your screen for it, even if you stop it or it can't finish, and unused jobs don't carry over. Plus is $16.99 a month plus tax with no job limit. Both renew every month until you cancel. You can switch in the app, and Stripe shows you what you'd pay before you agree. Payments are handled by Stripe and show up as LINK.COM on your card statement. Your AI company bills you separately.</p>
 <h4>Canceling and refunds</h4><p>Cancel anytime at <a href="https://link.com" target="_blank" rel="noopener">link.com</a>, signed in with the email you paid with. You keep access until the end of the month you paid for. If something went wrong or you were charged by mistake, <span class="ct">write to screenbuddy220@gmail.com.</span> You can also ask Link's support for a refund, which Stripe can give within 60 days in some cases.</p>
 <h4>Under 18</h4><p>Ask a parent or guardian first. They need to be the one who pays.</p>
 <h4>Use it honestly</h4><p>Follow the rules of your school, your job and the websites you use it on. You're responsible for what you ask it to do and what you hand in.</p>
