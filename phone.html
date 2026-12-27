@@ -56,6 +56,16 @@ button:disabled{opacity:.55;cursor:default}
 .round{width:48px;height:48px;border:0;border-radius:50%;background:var(--vi);display:grid;place-items:center;flex:none}.round.stop{background:#d42a44}
 .dots{display:flex;gap:5px;padding:12px 14px;align-items:center;min-height:42px}.dots span{font-size:15px;margin-left:5px}.dots span:empty{display:none}.dots i{width:8px;height:8px;border-radius:50%;background:#cfc5ff;animation:b 1s infinite alternate}.dots i:nth-child(2){animation-delay:.2s}.dots i:nth-child(3){animation-delay:.4s}
 @keyframes b{to{opacity:.25}}@media(prefers-reduced-motion:reduce){.dots i{animation:none}}
+#desk{flex:1;display:flex;flex-direction:column;gap:8px;margin:0 8px 8px;min-height:0}
+#d-bar{display:flex;gap:6px;flex:none}#d-url{flex:1;height:44px;border:0;border-radius:22px;background:var(--panel);padding:0 16px;font-size:16px}
+.sq{min-width:44px;height:44px;border:0;border-radius:22px;background:var(--frame);font-weight:600;padding:0 13px}
+#stage{flex:1;min-height:0;position:relative;overflow:hidden;border-radius:14px;background:#120c30;touch-action:none;display:grid;place-items:center;-webkit-user-select:none;user-select:none}
+#screen{position:absolute;left:0;top:0;transform-origin:0 0}#d-wait{padding:24px;text-align:center;color:var(--mute)}
+#ring{position:absolute;width:38px;height:38px;margin:-19px;border:4px solid var(--sun);border-radius:50%;pointer-events:none;box-shadow:0 0 0 2px #17102b}
+#d-say{flex:none;max-height:26vh;overflow-y:auto;background:var(--bub);border-radius:14px;padding:9px 13px;white-space:pre-wrap;overflow-wrap:anywhere}#d-say:empty{display:none}
+#d-yes,#d-keys{flex:none;display:flex;gap:8px}#d-yes button{flex:1}#d-keys button{flex:1;height:44px}
+#d-mode{flex:none;display:flex;gap:6px}#d-mode button{flex:1;height:44px;border:2px solid var(--line);border-radius:22px;background:none;font-weight:600}#d-mode button[aria-pressed=true]{background:var(--vi);border-color:var(--vi)}
+#d-form{flex:none;display:flex;gap:8px}#d-text{flex:1;height:48px;border:0;border-radius:15px;background:#3a2e78;padding:0 14px;font-size:17px}#d-text::placeholder{color:#b9b0e2}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @media(max-height:700px){#take{padding:10px 16px}#take b{font-size:20px}#take svg{width:64px;height:53px}#take span{font-size:15px}#practice,#add{font-size:14px}}
 @media(max-height:560px){#shot{height:120px}}
@@ -64,7 +74,7 @@ button:disabled{opacity:.55;cursor:default}
 <body>
 <div id="app">
 <header><div class="logo"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M4 9V6a2 2 0 0 1 2-2h3M15 4h3a2 2 0 0 1 2 2v3M20 15v3a2 2 0 0 1-2 2h-3M9 20H6a2 2 0 0 1-2-2v-3"/><circle cx="12" cy="12" r="2.4" fill="#fff" stroke="none"/></svg></div>
-<div><b>Screen Buddy</b><small id="left"></small></div><button class="pill" id="fresh" hidden>New</button><button class="pill" id="out" hidden>Sign out</button></header>
+<div><b>Screen Buddy</b><small id="left"></small></div><button class="pill" id="d-open" hidden>Computer</button><button class="pill" id="d-leave" hidden>Leave</button><button class="pill" id="fresh" hidden>New</button><button class="pill" id="out" hidden>Sign out</button></header>
 <div id="practice" hidden>Practice version. Your photo stays on your phone, and the answers are samples.</div>
 <div id="add" hidden><span id="add-t"></span><button class="pill" id="add-go" hidden>Add</button><button class="pill" id="add-no" aria-label="Close">✕</button></div>
 
@@ -92,6 +102,16 @@ button:disabled{opacity:.55;cursor:default}
 <div id="log" role="log" aria-label="Chat"></div>
 <form id="ask"><textarea id="text" rows="1" maxlength="4000" aria-label="Ask Screen Buddy" placeholder="Or type your question"></textarea><button class="round" id="send" aria-label="Send"></button></form>
 </main>
+
+<section id="desk" hidden aria-label="Your computer">
+<form id="d-bar"><button type="button" class="sq" id="d-back" aria-label="Back">←</button><input id="d-url" aria-label="Web address or search" placeholder="Search or type a web address" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go"></form>
+<div id="stage"><p id="d-wait"></p><canvas id="screen" aria-label="The computer's screen"></canvas><div id="ring" hidden></div></div>
+<div id="d-say" role="status"></div>
+<div id="d-yes" hidden><button class="main" id="d-ok">Yes</button><button class="pill" id="d-no" style="height:52px">No</button></div>
+<div id="d-keys" hidden><button class="sq" data-key="enter">Enter</button><button class="sq" data-key="backspace">⌫ Delete</button><button class="sq" data-key="tab">Next box</button></div>
+<div id="d-mode"><button id="d-buddy" aria-pressed="true">Tell Screen Buddy</button><button id="d-type" aria-pressed="false">Type on the page</button></div>
+<form id="d-form"><input id="d-text" maxlength="2000" autocomplete="off" aria-label="Message"><button class="round" id="d-send" aria-label="Send"></button></form>
+</section>
 </div>
 <script>
 {
@@ -104,7 +124,7 @@ const store = { get(k) { try { return JSON.parse(localStorage.getItem(k)); } cat
 if (location.search === '?real') store.set('sb-real', 1);
 if (location.search === '?practice') store.set('sb-real', null);
 const LIVE = window.SB_LIVE ?? !!store.get('sb-real');
-let me = store.get('sb-in'), photo = '', talk = [], busy = null, round = 0, mode = 'in', young = false;
+let me = store.get('sb-in'), photo = '', talk = [], busy = null, round = 0, mode = 'in', young = false, hasDesk = false;
 
 class Oops extends Error { constructor(text, code, status) { super(text); this.code = code; this.status = status; } }
 async function call(path, { method = 'POST', body, token, signal } = {}) {
@@ -139,8 +159,8 @@ async function token() {
 
 function show(v) {
   for (const x of ['age', 'young', 'in', 'plan']) $('v-' + x).hidden = x !== v;
-  $('talk').hidden = v !== 'talk'; $('fresh').hidden = v !== 'talk';
-  $('out').hidden = !me || v === 'talk'; if (v !== 'talk') $('left').textContent = '';
+  $('talk').hidden = v !== 'talk'; $('fresh').hidden = v !== 'talk'; $('desk').hidden = $('d-leave').hidden = v !== 'desk'; $('d-open').hidden = v !== 'talk' || !hasDesk;
+  $('out').hidden = !me || v === 'talk' || v === 'desk'; if (v !== 'talk') $('left').textContent = '';
 }
 const leftText = n => { $('left').textContent = `About ${n} answers left this month`; };
 async function start() {
@@ -151,6 +171,7 @@ async function start() {
   try {
     const d = await call('/functions/v1/phone', { method: 'GET', token: await token() });
     if (!d.plan) return show('plan');
+    hasDesk = !!d.desk;
     show('talk'); leftText(d.left); if (!d.open) { $('left').textContent = 'Offline right now'; bubble('Our AI is offline right now, so I may not be able to answer. Your answers are safe.', 'bad'); }
   } catch (e) {
     if (e.code === 'signin') return signOut(e.message);
@@ -229,7 +250,7 @@ const down = () => { $('log').scrollTop = $('log').scrollHeight; };
 function chips(list) { $('chips')?.remove(); if (!list.length) return; const d = document.createElement('div'); d.id = 'chips'; for (const [t, go] of list) { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.onclick = go; d.append(b); } $('log').append(d); down(); }
 const three = () => chips([['Explain it', () => ask('explain', 'Explain it')], ['Quiz me', () => ask('quiz', 'Quiz me')], ['Check my work', () => ask('check', 'Check my work')]]);
 const wait = t => { const w = $('log').querySelector('.dots span'); if (w) w.textContent = t; };
-function sending(on) { $('send').classList.toggle('stop', on); $('send').setAttribute('aria-label', on ? 'Stop' : 'Send'); $('send').innerHTML = `<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">${ICON[on ? 'stop' : 'send']}</svg>`; }
+function sending(on, id = 'send') { $(id).classList.toggle('stop', on); $(id).setAttribute('aria-label', on ? 'Stop' : 'Send'); $(id).innerHTML = `<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">${ICON[on ? 'stop' : 'send']}</svg>`; }
 function fresh() {
   round++; busy?.abort(); busy = null; talk = []; photo = ''; $('log').replaceChildren(); $('file').value = ''; $('text').value = ''; grow(); sending(false);
   $('pic').hidden = $('swap').hidden = true; $('pic').removeAttribute('src'); $('take').hidden = false; $('shot').className = '';
@@ -310,6 +331,90 @@ const grow = () => { const t = $('text'); t.style.height = '48px'; if (t.scrollH
 $('text').oninput = grow;
 $('text').onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && matchMedia('(pointer:fine)').matches) { e.preventDefault(); $('ask').requestSubmit(); } };
 $('ask').onsubmit = e => { e.preventDefault(); if (busy) return busy.abort(); const t = $('text').value.trim(); if (!t) return $('text').focus(); $('text').value = ''; grow(); ask('ask', t); };
+
+// The computer: its picture comes in over one connection, and taps, typing and orders go out on it. Closing the connection wipes the computer.
+let ws = null, asked = '', working = false, zoom = 1, px = 0, py = 0, pulse = 0, ringOff = 0;
+const g = $('screen').getContext('2d'), tell = o => { if (ws?.readyState === 1) ws.send(JSON.stringify(o)); };
+const dsay = t => { $('d-say').textContent = t; };
+function run(on) { working = on; sending(on, 'd-send'); }
+function asking(k) { asked = k; $('d-yes').hidden = k !== 'ok'; $('d-form').hidden = $('d-mode').hidden = k === 'ok'; if (k === 'ask') typing(false); }
+function typing(on, secret) {
+  $('d-type').setAttribute('aria-pressed', on); $('d-buddy').setAttribute('aria-pressed', !on); $('d-keys').hidden = !on;
+  const t = $('d-text'); t.type = on && secret ? 'password' : 'text'; t.placeholder = on ? 'Type here' : asked === 'ask' ? 'Your answer' : 'Tell me what to do'; place();
+}
+const isTyping = () => $('d-type').getAttribute('aria-pressed') === 'true';
+function fit() { const c = $('screen'), s = $('stage'); return c.width ? s.clientWidth / c.width : 1; } // as wide as the phone; what doesn't fit below is reached by dragging
+function place() {
+  const c = $('screen'), s = $('stage'), k = fit() * zoom, w = c.width * k, h = c.height * k;
+  px = w <= s.clientWidth ? (s.clientWidth - w) / 2 : Math.min(0, Math.max(s.clientWidth - w, px)); py = h <= s.clientHeight ? 0 : Math.min(0, Math.max(s.clientHeight - h, py));
+  c.style.transform = `translate(${px}px,${py}px) scale(${k})`;
+}
+new ResizeObserver(place).observe($('stage'));
+function leave(why) {
+  const w = ws; ws = null; clearInterval(pulse); w?.close(); asking(''); run(false); show('talk'); $('left').textContent = 'Ready'; if (why) bubble(why);
+}
+$('d-leave').onclick = () => leave('The computer is closed and wiped.');
+$('d-open').onclick = async () => {
+  show('desk'); $('left').textContent = 'Your computer'; $('screen').hidden = $('ring').hidden = true; $('d-wait').hidden = false; $('d-wait').textContent = 'Starting your computer…'; dsay(''); $('d-url').value = ''; zoom = 1; asking(''); typing(false); run(false);
+  let mine;
+  try {
+    const d = await call('/functions/v1/phone?desk', { token: await token() });
+    if ($('desk').hidden) return;
+    const s = $('stage'), w = Math.round(Math.min(1280, Math.max(600, s.clientWidth * 1.5))), h = Math.round(Math.min(1400, Math.max(400, w * s.clientHeight / s.clientWidth)));
+    mine = ws = new WebSocket((window.SB_DESK || d.url).replace(/^http/, 'ws') + '/desk'); mine.binaryType = 'blob';
+    mine.onopen = () => { tell({ ticket: d.ticket, w, h }); clearInterval(pulse); pulse = setInterval(() => tell({ k: 'ping' }), 20000); };
+    mine.onmessage = async e => {
+      if (typeof e.data !== 'string') { const b = await createImageBitmap(e.data); if (mine !== ws) return; const c = $('screen'); if (c.width !== b.width || c.height !== b.height) { c.width = b.width; c.height = b.height; } g.drawImage(b, 0, 0); b.close(); if (c.hidden) { c.hidden = false; $('d-wait').hidden = true; } place(); return; }
+      const m = JSON.parse(e.data);
+      if (m.k === 'ready') dsay(`Tap, drag and pinch the screen, or tell me what to do. You have ${m.minutes} minutes, then it's wiped. School sites don't open here.`);
+      else if (m.k === 'page') { if (document.activeElement !== $('d-url')) $('d-url').value = m.url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''); }
+      else if (m.k === 'focus') { typing(m.on, m.secret); if (m.on) $('d-text').focus(); }
+      else if (m.k === 'step') { dsay(m.t); if (m.x != null) { const k = fit() * zoom, r = $('ring'); py = $('stage').clientHeight / 2 - m.y * $('screen').height * k; px = $('stage').clientWidth / 2 - m.x * $('screen').width * k; place(); r.style.left = px + m.x * $('screen').width * k + 'px'; r.style.top = py + m.y * $('screen').height * k + 'px'; r.hidden = false; clearTimeout(ringOff); ringOff = setTimeout(() => { r.hidden = true; }, 1200); } }
+      else if (m.k === 'say') dsay(m.t);
+      else if (m.k === 'ok' || m.k === 'ask') { dsay(m.t); asking(m.k); if (m.k === 'ask') typing(false); }
+      else if (m.k === 'idle') { asking(''); run(false); typing(isTyping()); }
+      else if (m.k === 'end') leave(m.t);
+    };
+    mine.onclose = () => { if (mine === ws) leave('The computer lost its connection, so it was closed and wiped. Open it again to start a new one.'); };
+  } catch (e) { if (e.code === 'signin') { show('talk'); return signOut(e.message); } leave(e.message); }
+};
+$('d-bar').onsubmit = e => { e.preventDefault(); const t = $('d-url').value.trim(); if (t) { tell({ k: 'go', t }); $('d-url').blur(); } };
+$('d-url').onfocus = e => e.target.select();
+$('d-back').onclick = () => tell({ k: 'back' });
+$('d-buddy').onclick = () => typing(false); $('d-type').onclick = () => { typing(true); $('d-text').focus(); };
+for (const b of $('d-keys').children) b.onclick = () => tell({ k: 'key', t: b.dataset.key });
+$('d-ok').onclick = () => { asking(''); tell({ k: 'yes' }); }; $('d-no').onclick = () => { asking(''); tell({ k: 'no' }); };
+$('d-form').onsubmit = e => {
+  e.preventDefault(); const t = $('d-text').value;
+  if (asked === 'ask') { if (!t.trim()) return; asking(''); tell({ k: 'answer', t }); dsay('Thanks. Going on…'); }
+  else if (working) { tell({ k: 'stop' }); return dsay('Stopped.'); }
+  else if (isTyping()) { if (!t) return; tell({ k: 'text', t }); }
+  else { if (!t.trim()) return; tell({ k: 'tell', t: t.trim() }); run(true); dsay('Looking at the screen…'); $('d-text').blur(); }
+  $('d-text').value = '';
+};
+{ // One finger: tap, or drag to scroll (or to move around when zoomed in). Two fingers: zoom.
+  const on = new Map(), s = $('stage'); let from = null, moved = false, gap = 0;
+  const at = e => { const b = s.getBoundingClientRect(); return { x: e.clientX - b.left, y: e.clientY - b.top }; };
+  const spot = p => { const k = fit() * zoom, c = $('screen'); return { x: (p.x - px) / (c.width * k), y: (p.y - py) / (c.height * k) }; };
+  let owed = 0, last = 0;
+  const flush = p => { if (Math.abs(owed) > 0 && Date.now() - last > 60) { tell({ k: 'scroll', dy: owed / ($('screen').height * fit() * zoom), ...spot(p) }); owed = 0; last = Date.now(); } };
+  s.onpointerdown = e => { s.setPointerCapture(e.pointerId); on.set(e.pointerId, at(e)); if (on.size === 1) { from = at(e); moved = false; owed = 0; } else moved = true; gap = 0; };
+  s.onpointermove = e => {
+    if (!on.has(e.pointerId)) return;
+    const was = on.get(e.pointerId), now = at(e); on.set(e.pointerId, now);
+    if (on.size === 2) {
+      const [a, b] = [...on.values()], d = Math.hypot(a.x - b.x, a.y - b.y), mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+      if (gap) { const z = Math.min(4, Math.max(1, zoom * d / gap)), f = z / zoom; px = mx - (mx - px) * f; py = my - (my - py) * f; zoom = z; place(); }
+      gap = d; return;
+    }
+    if (!moved && Math.hypot(now.x - from.x, now.y - from.y) < 10) return;
+    moved = true;
+    const old = py; px += now.x - was.x; py += now.y - was.y; place(); owed -= (now.y - was.y) - (py - old); flush(now);
+  };
+  const up = e => { if (!on.delete(e.pointerId)) return; gap = 0; last = 0; if (e.type === 'pointerup' && !moved && !on.size) { const p = spot(at(e)); if (p.x >= 0 && p.x <= 1 && p.y >= 0 && p.y <= 1) tell({ k: 'tap', ...p }); } else flush(at(e)); };
+  s.onpointerup = s.onpointercancel = up;
+  s.onwheel = e => { e.preventDefault(); owed += e.deltaY; flush(at(e)); };
+}
 fresh(); start();
 }
 </script>
