@@ -7,12 +7,19 @@
 <meta name="referrer" content="no-referrer">
 <title>Screen Buddy account</title>
 <style>
-body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;box-sizing:border-box;background:#120d2b;color:#f6f4ff;font:17px/1.55 "Segoe UI",system-ui,sans-serif}
-main{max-width:440px;background:#221a52;border:1px solid rgba(255,255,255,.14);border-radius:22px;padding:32px}
-h1{margin:0 0 10px;font-size:30px;line-height:1.15}p{margin:0;color:#b9b2dd}a{display:inline-block;margin-top:20px;color:#a796ff}
-form{margin-top:20px;display:grid;gap:12px}form[hidden]{display:none}label{display:grid;gap:6px;color:#f6f4ff}
-input,button{font:inherit;border-radius:12px;padding:12px 14px;box-sizing:border-box;width:100%}input{background:#120d2b;color:#f6f4ff;border:1px solid rgba(255,255,255,.3)}
-button{background:#6f55f2;color:#fff;border:0;font-weight:600;cursor:pointer}button:disabled{opacity:.6}
+@font-face{font-family:Figtree;src:url(art-figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:40px 24px;background:#fff;color:#121214;font:400 17px/1.5 Figtree,-apple-system,"Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+main{width:100%;max-width:460px}
+h1{font-weight:600;font-size:clamp(36px,8vw,46px);line-height:1.05;letter-spacing:-.04em;margin:0 0 14px;text-wrap:balance}h1:focus{outline:0}
+p{margin:0;color:#5f5f66}a{color:#121214;text-underline-offset:3px}b{color:#121214;font-weight:600}
+form{display:grid;gap:16px}label{display:grid;gap:6px;font-weight:600;font-size:16px;color:#121214}
+input,button{font:inherit;width:100%;min-height:50px}
+input{font-weight:400;font-size:17px;background:#fff;color:#121214;border:1px solid #8d8d95;border-radius:12px;padding:0 14px}
+button{background:#121214;color:#fff;border:0;border-radius:99px;font-weight:600;cursor:pointer}button:hover{background:#3a3a40}button:disabled{opacity:.5;cursor:default}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid #6a55f5;outline-offset:2px}
+#m{color:#c4263c}#m:empty{display:none}
+main>a{display:inline-block;margin-top:24px}form{margin-top:24px}
 </style>
 </head>
 <body>
