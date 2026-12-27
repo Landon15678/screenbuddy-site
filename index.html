@@ -159,7 +159,7 @@ nav.top a{font-size:15px;color:#3c3c42;text-decoration:none;padding:10px 12px;bo
 .plan h3{font-size:24px;letter-spacing:-.03em}.who{color:var(--mute);margin-top:4px;min-height:51px}
 .amt{font-size:42px;font-weight:600;letter-spacing:-.045em;line-height:1;margin-top:24px;min-height:42px}.amt small{font-size:16px;font-weight:400;letter-spacing:0;color:var(--mute)}.amt.soon{font-size:22px;letter-spacing:-.02em;line-height:52px;color:var(--mute)}
 .plan ul{list-style:none;padding:0;margin:26px 0;display:grid;gap:12px;font-size:16px;line-height:1.4}.plan li{display:flex;gap:10px}.plan li svg{flex:none;margin-top:3px}
-.plan .btn{margin-top:auto}
+.plan .btn{margin-top:auto}.wh{background:#fff;color:var(--app)}.wh:hover{background:#e0e0e4}
 #pricing .fine{margin-top:30px;max-width:90ch}
 @media(max-width:1060px){.plans{grid-template-columns:1fr 1fr}.who{min-height:0}}
 
@@ -325,13 +325,13 @@ section{padding:80px 0}#sites{padding-bottom:80px}.three,.two,.facts,.ways,.boss
       <div class="plan"><h3>Free</h3><p class="who">See if it works on your school's site</p><div class="amt">$0</div>
       <ul><li><svg width="20" height="20"><use href="#y"/></svg>10 free tries</li><li><svg width="20" height="20"><use href="#y"/></svg>One try is one answer, or one whole job, even a full list</li><li><svg width="20" height="20"><use href="#y"/></svg>No card, nothing to cancel</li></ul><button class="btn pri buy">Get 10 free tries</button></div>
       <div class="plan"><h3>Lite</h3><p class="who">For questions, and a job now and then</p><div class="amt">$4.99 <small>a month</small></div>
-      <ul><li><svg width="20" height="20"><use href="#y"/></svg>Ask about anything on your screen, as much as you want</li><li><svg width="20" height="20"><use href="#y"/></svg>It circles the spot you need</li><li><svg width="20" height="20"><use href="#y"/></svg>15 jobs a month where it clicks and types for you</li></ul></div>
+      <ul><li><svg width="20" height="20"><use href="#y"/></svg>Ask about anything on your screen, as much as you want</li><li><svg width="20" height="20"><use href="#y"/></svg>It circles the spot you need</li><li><svg width="20" height="20"><use href="#y"/></svg>15 jobs a month where it clicks and types for you</li></ul><a class="btn sec" href="buy?plan=lite">Buy Lite</a></div>
       <div class="plan top"><h3>Plus</h3><p class="who">For catching up on a whole list</p><div class="amt">$12.99 <small>a month</small></div>
-      <ul><li><svg width="20" height="20"><use href="#y"/></svg>Everything in Lite, with as many jobs as you want</li><li><svg width="20" height="20"><use href="#y"/></svg>Your school page, with a count of what's missing</li><li><svg width="20" height="20"><use href="#y"/></svg>Checks for new work by itself</li><li><svg width="20" height="20"><use href="#y"/></svg>Text it jobs from your phone</li></ul></div>
+      <ul><li><svg width="20" height="20"><use href="#y"/></svg>Everything in Lite, with as many jobs as you want</li><li><svg width="20" height="20"><use href="#y"/></svg>Your school page, with a count of what's missing</li><li><svg width="20" height="20"><use href="#y"/></svg>Checks for new work by itself</li><li><svg width="20" height="20"><use href="#y"/></svg>Text it jobs from your phone</li></ul><a class="btn wh" href="buy?plan=plus">Buy Plus</a></div>
       <div class="plan"><h3>Mobile</h3><p class="who">For your phone, no PC needed</p><div class="amt soon">Coming soon</div>
       <ul><li><svg width="20" height="20"><use href="#y"/></svg>Use one of our computers from your phone</li><li><svg width="20" height="20"><use href="#y"/></svg>Tap and type on it yourself, with Screen Buddy's chat beside it</li><li><svg width="20" height="20"><use href="#y"/></svg>Tell Screen Buddy to do something there when you want. Our AI is included</li></ul></div>
     </div>
-    <p class="fine">Prices are plus tax. Buy Lite or Plus inside the app: Settings, About, and switch between them there. It renews every month until you cancel. Cancel anytime at <a href="https://link.com" target="_blank" rel="noopener">link.com</a>, Stripe's page for your purchases. By starting you agree to the <button class="lk" data-doc="terms">terms</button>.</p>
+    <p class="fine">Prices are plus tax. Buy Lite or Plus here, or in the app under Settings, About. Your plan goes with your account, so sign in to the app with the same email. It renews every month until you cancel. Cancel anytime at <a href="https://link.com" target="_blank" rel="noopener">link.com</a>, Stripe's page for your purchases. By starting you agree to the <button class="lk" data-doc="terms">terms</button>.</p>
   </div>
 </section>
 
@@ -350,6 +350,7 @@ section{padding:80px 0}#sites{padding-bottom:80px}.three,.two,.facts,.ways,.boss
       <details name="q"><summary>Will it work on my school laptop?</summary><p>Not on a Chromebook, and often not on a school PC that blocks new apps. Use your own Windows PC.</p></details>
       <details name="q"><summary>Am I allowed to use it for school?</summary><p>That's up to your school and your teacher. Handing in its work as your own can break the rules and get you in trouble. Ask if you're not sure.</p></details>
       <details name="q"><summary>Can it be wrong?</summary><p>Yes. AI makes mistakes, so check anything that matters.</p></details>
+      <details name="q"><summary>How do I buy it?</summary><p>Pick <a href="buy?plan=lite">Lite</a> or <a href="buy?plan=plus">Plus</a> here, make an account and pay on Stripe's page. Then open Screen Buddy on your Windows PC and sign in with the same email and password. You can also buy it in the app under Settings, About. We suggest using your free tries first.</p></details>
       <details name="q"><summary>How do I cancel?</summary><p>Anytime at <a href="https://link.com" target="_blank" rel="noopener">link.com</a>, signed in with the email you paid with. You keep it until the end of the month you paid for. If you never pay, there's nothing to cancel.</p></details>
     </div>
   </div>
@@ -384,7 +385,7 @@ section{padding:80px 0}#sites{padding-bottom:80px}.three,.two,.facts,.ways,.boss
 <h4>Deleting your data</h4><p>Delete the app and its folder to remove what's on your PC. To delete your account, <span class="ct">write to screenbuddy220@gmail.com.</span></p>
 <h4>This website</h4><p>No ads and no cookies. We count how many times the page is opened, how often its buttons are used and which site people came from. We don't record who you are. The counts are kept with Supabase. Screen Buddy is not for children under 13.</p></div></div>
 <div class="mw" id="m-terms" hidden><div class="md" role="dialog" aria-modal="true" aria-labelledby="tt"><button class="x" aria-label="Close">✕</button><h3 id="tt">Terms of use</h3><p>Last updated December 24, 2026.</p>
-<h4>Free tries and billing</h4><p>You get 10 free tries when you make an account. A try is used when Screen Buddy answers about your screen, or does something on it for a task, even if you stop it or it can't finish. A free day code gives one account 24 hours without that limit, once, with your own AI. It ends by itself, and we can turn a code off at any time. You are not charged unless you choose to pay. Lite is $4.99 a month plus tax, with no limit on asking about your screen and 15 jobs in each month you pay for. A job counts when Screen Buddy does something on your screen for it, even if you stop it or it can't finish, and unused jobs don't carry over. Plus is $12.99 a month plus tax with no job limit. Both renew every month until you cancel. You can switch in the app, and Stripe shows you what you'd pay before you agree. Payments are handled by Stripe and show up as LINK.COM on your card statement. Your AI company bills you separately.</p>
+<h4>Free tries and billing</h4><p>You get 10 free tries when you make an account. A try is used when Screen Buddy answers about your screen, or does something on it for a task, even if you stop it or it can't finish. A free day code gives one account 24 hours without that limit, once, with your own AI. It ends by itself, and we can turn a code off at any time. You are not charged unless you choose to pay. Lite is $4.99 a month plus tax, with no limit on asking about your screen and 15 jobs in each month you pay for. A job counts when Screen Buddy does something on your screen for it, even if you stop it or it can't finish, and unused jobs don't carry over. Plus is $12.99 a month plus tax with no job limit. Both renew every month until you cancel. You can switch in the app or on this website, and Stripe shows you what you'd pay before you agree. Payments are handled by Stripe and show up as LINK.COM on your card statement. Your AI company bills you separately.</p>
 <h4>Canceling and refunds</h4><p>Cancel anytime at <a href="https://link.com" target="_blank" rel="noopener">link.com</a>, signed in with the email you paid with. You keep access until the end of the month you paid for. If something went wrong or you were charged by mistake, <span class="ct">write to screenbuddy220@gmail.com.</span> You can also ask Link's support for a refund, which Stripe can give within 60 days in some cases.</p>
 <h4>Under 18</h4><p>Ask a parent or guardian first. They need to be the one who pays.</p>
 <h4>Use it honestly</h4><p>Follow the rules of your school, your job and the websites you use it on. You're responsible for what you ask it to do and what you hand in.</p>
@@ -564,7 +565,7 @@ if ('IntersectionObserver' in window) {
 } else { stage.classList.add('in'); run(0); }
 
 /* Modals */
-const DOWNLOAD = 'https://landon15678.github.io/screenbuddy-site/ScreenBuddy.zip'; // The https link to the app's zip file. Paying happens inside the app, so the payment finds the right account.
+const DOWNLOAD = 'https://landon15678.github.io/screenbuddy-site/ScreenBuddy.zip'; // The https link to the app's zip file. Paying happens in the app or on buy.html, both signed in, so the payment finds the right account.
 const SITE = 'https://screenbuddy.pages.dev/';     // This page's public address, for the Send it to my PC button. Empty: the address it's opened at.
 const CONTACT = 'screenbuddy220@gmail.com';  // A support email address that isn't anyone's personal one.
 const safe = u => { try { return new URL(u).protocol === 'https:' ? u : ''; } catch (e) { return ''; } };
@@ -631,7 +632,10 @@ addEventListener('keydown', e => { if (e.key === 'Escape') { closeAll(); closeMn
 /* Custom 404 for unknown links */
 const known = ['top', 'sites', 'versus', 'examples', 'video', 'how', 'jobs', 'need', 'key', 'ai', 'privacy', 'pricing', 'faq', 'start'];
 function route(){
-  const h = decodeURIComponent(location.hash.slice(1)), bad = !!h && !known.includes(h);
+  const h = decodeURIComponent(location.hash.slice(1));
+  if (h === 'download') { document.querySelector('.buy').click(); return; } // from the page after paying
+  if (h === 'terms') { open('m-terms'); return; }                          // from the buy page
+  const bad = !!h && !known.includes(h);
   $('nf').hidden = !bad;
   document.querySelectorAll('main > section:not(#nf)').forEach(s => s.hidden = bad);
   if (bad) scrollTo(0, 0);
