@@ -7,6 +7,8 @@
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#0b1440">
 <title>Screen Buddy phone</title>
+<link rel="manifest" href="phone.webmanifest">
+<link rel="icon" href="art-phone-192.png"><link rel="apple-touch-icon" href="art-phone-180.png">
 <meta name="claude:search" content="A phone page for study help. A person takes a photo of a question or types one, then taps Explain it, Quiz me or Check my work and chats about it. Dark navy and purple, with a photo on top and a chat below, like a homework helper app.">
 <style>
 @font-face{font-family:Figtree;src:url(art-figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
@@ -25,6 +27,8 @@ header b{display:block;font-size:18px;line-height:1.2}header small{font-size:14p
 header div:nth-child(2){flex:1}
 .pill{height:44px;padding:0 16px;border-radius:22px;border:2px solid var(--line);background:none;font-weight:600}
 #practice{flex:none;margin:0 14px 10px;padding:9px 13px;border-radius:12px;background:var(--sun);color:var(--ink);font-size:15px;font-weight:600}
+#add{display:flex;align-items:center;gap:8px;margin:0 14px 8px;font-size:15px}#add span{flex:1}
+details{margin-top:14px;font-size:15px}summary{min-height:44px;display:flex;align-items:center;text-decoration:underline;cursor:pointer;color:#c9beff}
 .page{flex:1;overflow-y:auto;padding:6px 18px 24px}
 h1{font:900 32px/1.08 Montserrat,sans-serif;margin:6px 0 10px;text-wrap:balance}
 .page p{margin:0 0 16px;color:var(--mute)}
@@ -36,7 +40,7 @@ form.box{display:grid;gap:13px}label{display:grid;gap:5px;font-weight:600}
 button:disabled{opacity:.55;cursor:default}
 #talk{flex:1;display:flex;flex-direction:column;gap:8px;margin:0 10px 10px;padding:8px;background:var(--frame);border-radius:22px;min-height:0}
 #shot{flex:none;height:min(30vh,250px);border-radius:15px;overflow:hidden;position:relative;background:var(--sun);color:var(--ink)}
-#shot.full{background:#120c30}
+#shot.full{background:#120c30;height:min(24vh,200px)}
 #swap{color:#fff}
 #shot img{width:100%;height:100%;object-fit:contain;display:block}
 #take{position:absolute;inset:0;border:0;background:none;color:inherit;display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px;text-align:left;padding:18px 20px;width:100%}
@@ -53,6 +57,7 @@ button:disabled{opacity:.55;cursor:default}
 .dots{display:flex;gap:5px;padding:12px 14px;align-items:center;min-height:42px}.dots span{font-size:15px;margin-left:5px}.dots span:empty{display:none}.dots i{width:8px;height:8px;border-radius:50%;background:#cfc5ff;animation:b 1s infinite alternate}.dots i:nth-child(2){animation-delay:.2s}.dots i:nth-child(3){animation-delay:.4s}
 @keyframes b{to{opacity:.25}}@media(prefers-reduced-motion:reduce){.dots i{animation:none}}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-height:700px){#take{padding:10px 16px}#take b{font-size:20px}#take svg{width:64px;height:53px}#take span{font-size:15px}#practice,#add{font-size:14px}}
 @media(max-height:560px){#shot{height:120px}}
 </style>
 </head>
@@ -61,6 +66,7 @@ button:disabled{opacity:.55;cursor:default}
 <header><div class="logo"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M4 9V6a2 2 0 0 1 2-2h3M15 4h3a2 2 0 0 1 2 2v3M20 15v3a2 2 0 0 1-2 2h-3M9 20H6a2 2 0 0 1-2-2v-3"/><circle cx="12" cy="12" r="2.4" fill="#fff" stroke="none"/></svg></div>
 <div><b>Screen Buddy</b><small id="left"></small></div><button class="pill" id="fresh" hidden>New</button><button class="pill" id="out" hidden>Sign out</button></header>
 <div id="practice" hidden>Practice version. Your photo stays on your phone, and the answers are samples.</div>
+<div id="add" hidden><span id="add-t"></span><button class="pill" id="add-go" hidden>Add</button><button class="pill" id="add-no" aria-label="Close">✕</button></div>
 
 <section class="page" id="v-age" hidden><h1>When were you born?</h1><p>We ask everyone. We don't save the date.</p>
 <form class="box" id="f-age"><label>Birth month and year<input id="born" inputmode="numeric" placeholder="MM / YYYY" autocomplete="off" required></label><p class="err" role="alert"></p><button class="main">Next</button></form></section>
@@ -70,9 +76,14 @@ button:disabled{opacity:.55;cursor:default}
 <section class="page" id="v-in" hidden><h1 id="in-h"></h1><p id="in-p"></p>
 <form class="box" id="f-in"><label id="l-email">Email<input id="email" type="email" autocomplete="username" required></label><label id="l-code">Code from the email<input id="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9 ]{6,8}" title="6 numbers"></label><label id="l-pass"><span id="pass-t"></span><input id="pass" type="password" minlength="8"></label><p class="err" role="alert"></p><button class="main" id="in-go"></button></form>
 <button class="link" id="to-new">Make an account</button> <button class="link" id="to-in">I have an account</button> <button class="link" id="to-forgot">Forgot password</button> <button class="link" id="again">Send a new code</button>
-<p style="margin-top:14px;font-size:15px">It's the same account as the Windows app. Your questions are answered by an AI on our own computers. Photos and chats are wiped within minutes.</p></section>
+<p style="margin-top:14px;font-size:15px">It's the same account as the Windows app. Your questions are answered by an AI on our own computers. Photos and chats are wiped within minutes.</p>
+<details><summary>What happens to my photos and questions?</summary>
+<p>They go to our online service, then to a computer we run ourselves, where the AI answers. No other AI company gets them. They are wiped from our service when the answer comes back, or after a few minutes if nothing does. The answer is wiped a few minutes later too. We don't keep them or train an AI on them.</p>
+<p>We keep your email, when your plan ends, and how many answers you used this month.</p>
+<p>Leave out names, faces, addresses and passwords. This isn't for children under 13. The AI can be wrong, so check anything important.</p>
+<p>To delete your account, write to screenbuddy220@gmail.com.</p></details></section>
 
-<section class="page" id="v-plan" hidden><h1>You need the phone plan</h1><p>It's $29.99 a month and comes with our own AI, so there's no key to set up.</p><p><b style="color:#fff">It isn't open yet.</b></p><button class="main" id="recheck">Check my account again</button></section>
+<section class="page" id="v-plan" hidden><h1>You need the phone plan</h1><p>It's $29.99 a month and comes with our own AI, so there's no key to set up. Under 18? A parent or guardian has to be the one who pays.</p><p><b style="color:#fff">It isn't open yet.</b></p><button class="main" id="recheck">Check my account again</button></section>
 
 <main id="talk" hidden>
 <h1 class="vh">Ask Screen Buddy</h1>
@@ -84,12 +95,15 @@ button:disabled{opacity:.55;cursor:default}
 </div>
 <script>
 {
-// LIVE stays false until the server part, the plan and the AI on our own PCs are switched on. False = no sign-in, nothing leaves the phone.
-const LIVE = window.SB_LIVE ?? false;
 const URL_ = window.SB_URL || 'https://pfcvionimfqwdruajvom.supabase.co', KEY = 'sb_publishable_HnLHk8xqq3Ugrbf_AQo-gw_TnMOVmfH';
 const $ = id => document.getElementById(id);
 const ICON = { send: '<path d="M12 20V5M5 11l7-7 7 7"/>', stop: '<rect x="7" y="7" width="10" height="10" fill="#fff"/>' };
 const store = { get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }, set(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
+// LIVE false = practice: no sign-in, nothing leaves the phone. Opening phone?real once switches this phone to the real AI, for testing; phone?practice
+// switches back. Only accounts with the phone plan get an answer, so finding the link gives nobody anything.
+if (location.search === '?real') store.set('sb-real', 1);
+if (location.search === '?practice') store.set('sb-real', null);
+const LIVE = window.SB_LIVE ?? !!store.get('sb-real');
 let me = store.get('sb-in'), photo = '', talk = [], busy = null, round = 0, mode = 'in', young = false;
 
 class Oops extends Error { constructor(text, code, status) { super(text); this.code = code; this.status = status; } }
@@ -200,6 +214,14 @@ $('f-in').onsubmit = async e => {
   } catch (x) { if (mode === 'in' && /code/.test(x.message)) form('code'); err('f-in', x.message); }
   $('in-go').disabled = false;
 };
+// Android can offer to install. An iPhone can't, so there we say where the button is.
+let install = null;
+function offer(text) { if (store.get('sb-add') || matchMedia('(display-mode: standalone)').matches) return; $('add-t').textContent = text; $('add-go').hidden = !install; $('add').hidden = false; }
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); install = e; offer('Put Screen Buddy on your home screen.'); });
+addEventListener('appinstalled', () => { $('add').hidden = true; });
+if (/iPhone|iPad/.test(navigator.userAgent)) offer('To get this as an app: tap Share, then Add to Home Screen.');
+$('add-go').onclick = () => { install.prompt(); $('add').hidden = true; };
+$('add-no').onclick = () => { store.set('sb-add', 1); $('add').hidden = true; };
 $('recheck').onclick = start; $('out').onclick = () => { if (me) call('/auth/v1/logout', { token: me.a, body: {} }).catch(() => {}); signOut(); };
 
 function bubble(t, who = '') { const d = document.createElement('div'); d.className = 'm ' + who; d.textContent = t; $('log').append(d); down(); return d; }
@@ -265,15 +287,19 @@ async function ask(kind, words) {
   const mine = round, stop = busy = new AbortController();
   chips([]); const b = bubble(words, 'me'); talk.push({ me: true, t: words }); sending(true);
   const dots = document.createElement('div'); dots.className = 'm dots'; dots.innerHTML = '<i></i><i></i><i></i><span></span>'; $('log').append(dots); down();
-  let failed = null;
+  let failed = null, said;
   try {
     const d = await answer(kind, stop.signal);
     if (mine !== round) return;
-    talk.push({ me: false, t: d.text }); dots.remove(); bubble(d.text);
+    talk.push({ me: false, t: d.text }); dots.remove(); said = bubble(d.text);
     if (d.left != null) leftText(d.left);
   } catch (e) { if (mine !== round) return; failed = e; talk.pop(); dots.remove(); }
   busy = null; sending(false);
-  if (!failed) return photo && kind !== 'quiz' ? three() : undefined;
+  if (!failed) {
+    if (photo && kind !== 'quiz') three();
+    $('log').scrollTop += said.getBoundingClientRect().top - $('log').getBoundingClientRect().top - 12; // a long answer is read from its first line
+    return;
+  }
   if (failed.name === 'AbortError') { b.remove(); if (kind === 'ask' && !$('text').value) { $('text').value = words; grow(); } return photo ? three() : undefined; }
   if (failed.code === 'signin') return signOut(failed.message);
   if (failed.code === 'plan') return show('plan');
