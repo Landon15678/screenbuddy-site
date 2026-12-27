@@ -9,7 +9,7 @@
 <title>Screen Buddy phone</title>
 <link rel="manifest" href="phone.webmanifest">
 <link rel="icon" href="art-phone-192.png"><link rel="apple-touch-icon" href="art-phone-180.png">
-<meta name="claude:search" content="A phone page for study help. A person takes a photo of a question or types one, then taps Explain it, Quiz me or Check my work and chats about it. Dark navy and purple, with a photo on top and a chat below, like a homework helper app.">
+<meta name="claude:search" content="Control a computer from a phone: the computer's screen on top, which the person taps, types on and scrolls, and a Screen Buddy chat below it that does things on that computer when told. A photo can be sent in the chat too. Dark navy and purple.">
 <style>
 @font-face{font-family:Figtree;src:url(art-figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
 @font-face{font-family:Montserrat;src:url(art-montserrat.woff2) format("woff2");font-weight:100 900;font-display:swap}
@@ -38,45 +38,38 @@ form.box{display:grid;gap:13px}label{display:grid;gap:5px;font-weight:600}
 .link{min-height:44px;border:0;background:none;color:#c9beff;text-decoration:underline;padding:0 4px;text-align:left}
 .err{color:#ffb3bd;font-weight:600;margin:0!important}.err:empty{display:none}
 button:disabled{opacity:.55;cursor:default}
-#talk{flex:1;display:flex;flex-direction:column;gap:8px;margin:0 10px 10px;padding:8px;background:var(--frame);border-radius:22px;min-height:0}
-#shot{flex:none;height:min(30vh,250px);border-radius:15px;overflow:hidden;position:relative;background:var(--sun);color:var(--ink)}
-#shot.full{background:#120c30;height:min(24vh,200px)}
-#swap{color:#fff}
-#shot img{width:100%;height:100%;object-fit:contain;display:block}
-#take{position:absolute;inset:0;border:0;background:none;color:inherit;display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px;text-align:left;padding:18px 20px;width:100%}
-#take b{display:block;font-size:24px;line-height:1.15;margin-bottom:5px}
-#swap{position:absolute;right:9px;bottom:9px;min-height:44px;border:0;border-radius:22px;background:var(--night);padding:0 16px;font-weight:600}
+#talk{flex:1;display:flex;flex-direction:column;gap:8px;margin:0 8px 8px;min-height:0}
+#pc{flex:1.35;display:flex;flex-direction:column;gap:6px;min-height:0}#chat{flex:1;display:flex;flex-direction:column;gap:8px;min-height:0}
+.typing #chat,.short header,.short #practice,.short #add,.asking #d-bar{display:none}.asking #pc{flex:.6}
 #log{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;background:var(--panel);border-radius:15px;padding:12px;display:flex;flex-direction:column;gap:8px}
 .m{max-width:88%;align-self:flex-start;background:var(--bub);border-radius:16px;padding:9px 13px;white-space:pre-wrap;overflow-wrap:anywhere}
 .m.me{align-self:flex-end;background:var(--vi)}.m.bad{background:#5b1d3c}
-#chips{display:flex;flex-wrap:wrap;gap:8px}#chips button{min-height:44px;border:2px solid var(--line);border-radius:22px;background:none;font-weight:600;padding:0 15px}
+#chips{display:flex;flex-wrap:wrap;gap:8px}#chips button{min-height:44px;border:2px solid var(--line);border-radius:22px;background:none;font-weight:600;font-size:15px;padding:0 12px}
 #ask{flex:none;display:flex;gap:8px;align-items:flex-end}
 #text{flex:1;resize:none;height:48px;max-height:130px;border:0;border-radius:15px;background:#3a2e78;padding:11px 14px;font-size:17px;line-height:1.5}
 #text::placeholder{color:#b9b0e2}
 .round{width:48px;height:48px;border:0;border-radius:50%;background:var(--vi);display:grid;place-items:center;flex:none}.round.stop{background:#d42a44}
 .dots{display:flex;gap:5px;padding:12px 14px;align-items:center;min-height:42px}.dots span{font-size:15px;margin-left:5px}.dots span:empty{display:none}.dots i{width:8px;height:8px;border-radius:50%;background:#cfc5ff;animation:b 1s infinite alternate}.dots i:nth-child(2){animation-delay:.2s}.dots i:nth-child(3){animation-delay:.4s}
 @keyframes b{to{opacity:.25}}@media(prefers-reduced-motion:reduce){.dots i{animation:none}}
-#desk{flex:1;display:flex;flex-direction:column;gap:8px;margin:0 8px 8px;min-height:0}
 #d-bar{display:flex;gap:6px;flex:none}#d-url{flex:1;height:44px;border:0;border-radius:22px;background:var(--panel);padding:0 16px;font-size:16px}
 .sq{min-width:44px;height:44px;border:0;border-radius:22px;background:var(--frame);font-weight:600;padding:0 13px}
 #stage{flex:1;min-height:0;position:relative;overflow:hidden;border-radius:14px;background:#120c30;touch-action:none;display:grid;place-items:center;-webkit-user-select:none;user-select:none}
-#screen{position:absolute;left:0;top:0;transform-origin:0 0}#d-wait{padding:24px;text-align:center;color:var(--mute)}
+#screen{position:absolute;left:0;top:0;transform-origin:0 0}#d-wait{padding:16px 24px;text-align:center;color:var(--mute)}#d-wait p{margin:0 0 12px}
 #ring{position:absolute;width:38px;height:38px;margin:-19px;border:4px solid var(--sun);border-radius:50%;pointer-events:none;box-shadow:0 0 0 2px #17102b}
-#d-say{flex:none;max-height:26vh;overflow-y:auto;background:var(--bub);border-radius:14px;padding:9px 13px;white-space:pre-wrap;overflow-wrap:anywhere}#d-say:empty{display:none}
-#d-yes,#d-keys{flex:none;display:flex;gap:8px}#d-yes button{flex:1}#d-keys button{flex:1;height:44px}
-#d-mode{flex:none;display:flex;gap:6px}#d-mode button{flex:1;height:44px;border:2px solid var(--line);border-radius:22px;background:none;font-weight:600}#d-mode button[aria-pressed=true]{background:var(--vi);border-color:var(--vi)}
-#d-form{flex:none;display:flex;gap:8px}#d-text{flex:1;height:48px;border:0;border-radius:15px;background:#3a2e78;padding:0 14px;font-size:17px}#d-text::placeholder{color:#b9b0e2}
+#d-type,#d-keys{flex:none;display:flex;gap:8px}#d-keys button{flex:1}#d-text{flex:1;height:48px;border:0;border-radius:15px;background:#3a2e78;padding:0 14px;font-size:17px}#d-text::placeholder{color:#b9b0e2}
+.step{border:2px solid var(--line);background:none}
+#photo{flex:none;display:flex;align-items:center;gap:10px;font-size:15px;color:var(--mute)}#photo img{width:52px;height:44px;object-fit:cover;border-radius:9px}#photo span{flex:1}
+#cam{background:var(--frame)}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-@media(max-height:700px){#take{padding:10px 16px}#take b{font-size:20px}#take svg{width:64px;height:53px}#take span{font-size:15px}#practice,#add{font-size:14px}}
-@media(max-height:560px){#shot{height:120px}}
-@media(max-width:350px){.logo{display:none}.pill{padding:0 12px}#d-mode button{font-size:16px}}
+@media(orientation:landscape) and (max-height:560px){#app{max-width:none}#talk{flex-direction:row}#pc{flex:1.6}}
+@media(max-width:350px){.logo{display:none}.pill{padding:0 12px}}
 </style>
 </head>
 <body>
 <div id="app">
 <header><div class="logo"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M4 9V6a2 2 0 0 1 2-2h3M15 4h3a2 2 0 0 1 2 2v3M20 15v3a2 2 0 0 1-2 2h-3M9 20H6a2 2 0 0 1-2-2v-3"/><circle cx="12" cy="12" r="2.4" fill="#fff" stroke="none"/></svg></div>
-<div><b>Screen Buddy</b><small id="left"></small></div><button class="pill" id="d-open" hidden>Computer</button><button class="pill" id="d-leave" hidden>Leave</button><button class="pill" id="fresh" hidden>New</button><button class="pill" id="out" hidden>Sign out</button></header>
-<div id="practice" hidden>Practice version. Your photo stays on your phone, and the answers are samples.</div>
+<div><b>Screen Buddy</b><small id="left"></small></div><button class="pill" id="d-leave" hidden>Leave</button><button class="pill" id="out" hidden>Sign out</button></header>
+<div id="practice" hidden>Practice version. The computer isn't open yet, and the answers are samples.</div>
 <div id="add" hidden><span id="add-t"></span><button class="pill" id="add-go" hidden>Add</button><button class="pill" id="add-no" aria-label="Close">✕</button></div>
 
 <section class="page" id="v-age" hidden><h1>When were you born?</h1><p>We ask everyone. We don't save the date.</p>
@@ -90,30 +83,28 @@ button:disabled{opacity:.55;cursor:default}
 <p style="margin-top:14px;font-size:15px">It's the same account as the Windows app. Your questions are answered by an AI on our own computers. Photos and chats are wiped within minutes.</p>
 <details><summary>What happens to my photos and questions?</summary>
 <p>They go to our online service, then to a computer we run ourselves, where the AI answers. No other AI company gets them. They are wiped from our service when the answer comes back, or after a few minutes if nothing does. The answer is wiped a few minutes later too. We don't keep them or train an AI on them.</p>
-<p>If you use the computer: it runs on a PC of ours, so the pages you open and everything you type there, passwords too, pass through it. Websites see our internet address, not yours. We don't record it, and it's wiped when you leave. Don't use it for banking or anything you wouldn't do on a borrowed computer.</p>
+<p>The computer you control runs on a PC of ours, so the pages you open and everything you type there, passwords too, pass through it. Websites see our internet address, not yours. We don't record it, and it's wiped when you leave. Don't use it for banking or anything you wouldn't do on a borrowed computer.</p>
 <p>We keep your email, when your plan ends, and how many answers you used this month.</p>
 <p>Leave out names, faces, addresses and passwords. This isn't for children under 13. The AI can be wrong, so check anything important.</p>
 <p>To delete your account, write to screenbuddy220@gmail.com.</p></details></section>
 
-<section class="page" id="v-plan" hidden><h1>You need the Mobile plan</h1><p>It comes with our own AI, so there's no key to set up. Under 18? A parent or guardian has to be the one who pays.</p><p><b style="color:#fff">It isn't open yet.</b></p><button class="main" id="recheck">Check my account again</button></section>
+<section class="page" id="v-plan" hidden><h1>You need the Mobile plan</h1><p>You get a computer of ours to control from your phone, and Screen Buddy to do things on it when you ask. Under 18? A parent or guardian has to be the one who pays.</p><p><b style="color:#fff">It isn't open yet.</b></p><button class="main" id="recheck">Check my account again</button></section>
 
 <main id="talk" hidden>
-<h1 class="vh">Ask Screen Buddy</h1>
-<div id="shot"><button id="take"><span><b>Take a photo</b>Get it explained, get quizzed, or have your work checked.</span><svg aria-hidden="true" width="92" height="76" viewBox="0 0 92 76"><path d="M30 12l7-10h18l7 10h18a10 10 0 0 1 10 10v42a10 10 0 0 1-10 10H12A10 10 0 0 1 2 64V22a10 10 0 0 1 10-10z" fill="#17102b"/><circle cx="46" cy="43" r="20" fill="#fff"/><circle cx="46" cy="43" r="13" fill="#6a55f5"/><circle cx="41" cy="38" r="4" fill="#fff"/><circle cx="78" cy="24" r="4" fill="#ffd84d"/></svg></button><img id="pic" alt="Your photo" hidden><button id="swap" hidden>Change photo</button></div>
-<input id="file" type="file" accept="image/*" hidden>
-<div id="log" role="log" aria-label="Chat"></div>
-<form id="ask"><textarea id="text" rows="1" maxlength="4000" aria-label="Ask Screen Buddy" placeholder="Or type your question"></textarea><button class="round" id="send" aria-label="Send"></button></form>
-</main>
-
-<section id="desk" hidden aria-label="Your computer">
-<form id="d-bar"><button type="button" class="sq" id="d-back" aria-label="Back">←</button><input id="d-url" aria-label="Web address or search" placeholder="Search or type a web address" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go"></form>
-<div id="stage"><p id="d-wait"></p><canvas id="screen" aria-label="The computer's screen"></canvas><div id="ring" hidden></div></div>
-<div id="d-say" role="status"></div>
-<div id="d-yes" hidden><button class="main" id="d-ok">Yes</button><button class="pill" id="d-no" style="height:52px">No</button></div>
-<div id="d-keys" hidden><button class="sq" data-key="enter">Enter</button><button class="sq" data-key="backspace">Delete</button><button class="sq" data-key="tab">Next</button></div>
-<div id="d-mode"><button id="d-buddy" aria-pressed="true">Screen Buddy</button><button id="d-type" aria-pressed="false">Keyboard</button></div>
-<form id="d-form"><input id="d-text" maxlength="2000" autocomplete="off" aria-label="Message"><button class="round" id="d-send" aria-label="Send"></button></form>
+<h1 class="vh">Your computer and Screen Buddy</h1>
+<section id="pc" aria-label="Your computer">
+<form id="d-bar"><button type="button" class="sq" id="d-back" aria-label="Back">←</button><input id="d-url" aria-label="Web address or search" placeholder="Search or type a web address" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go"><button type="button" class="sq" id="d-kb" aria-pressed="false" aria-label="Keyboard"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" style="display:block"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M6 9.5h.01M10 9.5h.01M14 9.5h.01M18 9.5h.01M7.5 15h9"/></svg></button></form>
+<div id="stage"><div id="d-wait"><p id="d-why" role="status"></p><button class="main" id="d-open" hidden>Start my computer</button></div><canvas id="screen" aria-label="The computer's screen" hidden></canvas><div id="ring" hidden></div></div>
+<form id="d-type" hidden><input id="d-text" maxlength="2000" autocomplete="off" aria-label="Type on the computer" placeholder="Type on the computer"><button class="round" id="d-send" aria-label="Type it"></button></form>
+<div id="d-keys" hidden><button class="sq" data-key="enter">Enter</button><button class="sq" data-key="backspace">Delete</button><button class="sq" data-key="tab">Next</button><button class="sq" id="d-done">Chat</button></div>
 </section>
+<section id="chat" aria-label="Screen Buddy">
+<div id="log" role="log" aria-label="Chat"></div>
+<div id="photo" hidden><img id="pic" alt="Your photo"><span>We're talking about this photo</span><button class="sq" id="unpic">Done with it</button></div>
+<input id="file" type="file" accept="image/*" hidden>
+<form id="ask"><button type="button" class="round" id="cam" aria-label="Send a photo"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M8.5 5l1.5-2h4l1.5 2H20a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><circle cx="12" cy="12.5" r="4"/></svg></button><textarea id="text" rows="1" maxlength="2000" aria-label="Tell Screen Buddy" placeholder="Tell me what to do"></textarea><button class="round" id="send" aria-label="Send"></button></form>
+</section>
+</main>
 </div>
 <script>
 {
@@ -126,7 +117,7 @@ const store = { get(k) { try { return JSON.parse(localStorage.getItem(k)); } cat
 if (location.search === '?real') store.set('sb-real', 1);
 if (location.search === '?practice') store.set('sb-real', null);
 const LIVE = window.SB_LIVE ?? !!store.get('sb-real');
-let me = store.get('sb-in'), photo = '', talk = [], busy = null, round = 0, mode = 'in', young = false, hasDesk = false;
+let me = store.get('sb-in'), photo = '', talk = [], busy = null, round = 0, mode = 'in', young = false;
 
 class Oops extends Error { constructor(text, code, status) { super(text); this.code = code; this.status = status; } }
 async function call(path, { method = 'POST', body, token, signal } = {}) {
@@ -161,26 +152,29 @@ async function token() {
 
 function show(v) {
   for (const x of ['age', 'young', 'in', 'plan']) $('v-' + x).hidden = x !== v;
-  $('talk').hidden = v !== 'talk'; $('fresh').hidden = v !== 'talk'; $('desk').hidden = $('d-leave').hidden = v !== 'desk'; $('d-open').hidden = v !== 'talk' || !hasDesk;
-  $('out').hidden = !me || v === 'talk' || v === 'desk'; if (v !== 'talk') $('left').textContent = '';
+  $('talk').hidden = v !== 'talk'; top_();
+  if (v !== 'talk') $('left').textContent = '';
 }
-const leftText = n => { $('left').textContent = `About ${n} answers left this month`; };
+// Leave while a computer is on, Sign out when none is.
+const top_ = () => { $('d-leave').hidden = !ws; $('out').hidden = !me || !!ws; };
+const leftText = n => { $('left').textContent = `${n} answers left`; };
 async function start() {
-  if (!LIVE) { $('practice').hidden = false; show('talk'); $('left').textContent = 'Ready'; return; }
+  if (!LIVE) { $('practice').hidden = false; show('talk'); $('left').textContent = 'Ready'; return off("This is where you see the computer. You tap it, type on it and open websites, like a real one.", false); }
   if (young) return show('young');
   if (!me && !store.get('sb-age')) return show('age');
   if (!me) return form('in');
   try {
     const d = await call('/functions/v1/phone', { method: 'GET', token: await token() });
     if (!d.plan) return show('plan');
-    hasDesk = !!d.desk;
-    show('talk'); leftText(d.left); if (!d.open) { $('left').textContent = 'Offline right now'; bubble('Our AI is offline right now, so I may not be able to answer. Your answers are safe.', 'bad'); }
+    show('talk'); leftText(d.left);
+    if (d.desk) return open_();
+    off("Your computer is offline right now. The PC it runs on may be off."); if (!d.open) $('left').textContent = 'Offline right now';
   } catch (e) {
     if (e.code === 'signin') return signOut(e.message);
-    show('talk'); $('left').textContent = 'Not connected'; bubble(e.message, 'bad');
+    show('talk'); $('left').textContent = 'Not connected'; off(e.message);
   }
 }
-function signOut(why) { me = null; store.set('sb-in', null); fresh(); form('in'); err('f-in', why || ''); }
+function signOut(why) { me = null; store.set('sb-in', null); close_(); fresh(); form('in'); err('f-in', why || ''); }
 const err = (f, t) => { $(f).querySelector('.err').textContent = t; };
 
 $('f-age').onsubmit = e => {
@@ -196,7 +190,7 @@ $('born').oninput = e => { const d = e.target.value.replace(/\D/g, '').slice(0, 
 try { young = sessionStorage.getItem('sb-young') === '1'; } catch {}
 
 const FORMS = { // title, line under it, fields, password label, button
-  in: ['Sign in', 'Get help with a question from your phone.', 'ep', 'Password', 'Sign in'],
+  in: ['Sign in', 'Use a computer from your phone, with Screen Buddy next to it.', 'ep', 'Password', 'Sign in'],
   new: ['Make an account', "We'll email you a code to check it's you.", 'ep', 'Pick a password, 8 or more', 'Make my account'],
   code: ['Check your email', 'Type the 6 numbers we sent you.', 'c', '', 'Done'],
   forgot: ['Forgot your password?', "We'll email you a code.", 'e', '', 'Email me a code'],
@@ -252,13 +246,10 @@ const down = () => { $('log').scrollTop = $('log').scrollHeight; };
 function chips(list) { $('chips')?.remove(); if (!list.length) return; const d = document.createElement('div'); d.id = 'chips'; for (const [t, go] of list) { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.onclick = go; d.append(b); } $('log').append(d); down(); }
 const three = () => chips([['Explain it', () => ask('explain', 'Explain it')], ['Quiz me', () => ask('quiz', 'Quiz me')], ['Check my work', () => ask('check', 'Check my work')]]);
 const wait = t => { const w = $('log').querySelector('.dots span'); if (w) w.textContent = t; };
-function sending(on, id = 'send') { $(id).classList.toggle('stop', on); $(id).setAttribute('aria-label', on ? 'Stop' : 'Send'); $(id).innerHTML = `<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">${ICON[on ? 'stop' : 'send']}</svg>`; }
-function fresh() {
-  round++; busy?.abort(); busy = null; talk = []; photo = ''; $('log').replaceChildren(); $('file').value = ''; $('text').value = ''; grow(); sending(false);
-  $('pic').hidden = $('swap').hidden = true; $('pic').removeAttribute('src'); $('take').hidden = false; $('shot').className = '';
-  bubble('Hi! Send me a photo of what you are stuck on, or type it.');
-}
-$('fresh').onclick = fresh;
+function sending(on) { $('send').classList.toggle('stop', on); $('send').setAttribute('aria-label', on ? 'Stop' : 'Send'); $('send').innerHTML = `<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">${ICON[on ? 'stop' : 'send']}</svg>`; }
+function unphoto() { round++; busy?.abort(); busy = null; talk = []; photo = ''; chips([]); $('log').querySelector('.dots')?.remove(); $('file').value = ''; $('photo').hidden = true; sending(working); }
+function fresh() { unphoto(); $('log').replaceChildren(); $('text').value = ''; grow(); }
+$('unpic').onclick = unphoto;
 
 async function shrink(file) { // a phone photo is about 4 MB; the AI needs far less, and the server takes about 1.2 MB
   const img = new Image(), url = URL.createObjectURL(file);
@@ -271,21 +262,20 @@ async function shrink(file) { // a phone photo is about 4 MB; the AI needs far l
     return out;
   } finally { URL.revokeObjectURL(url); }
 }
-$('take').onclick = $('swap').onclick = () => $('file').click();
+$('cam').onclick = () => $('file').click();
 $('file').onchange = async () => {
   const f = $('file').files[0]; if (!f) return;
-  const typed = $('text').value; let small;
+  let small;
   try { small = await shrink(f); } catch { $('file').value = ''; return bubble("That photo didn't open. Try taking it again.", 'bad'); }
-  fresh(); $('text').value = typed; grow(); photo = small;
-  $('pic').src = small; $('pic').hidden = $('swap').hidden = false; $('take').hidden = true; $('shot').className = 'full';
-  $('log').replaceChildren(); bubble('Got it. What would help?'); three();
+  if (working) { tell({ k: 'stop' }); idle(); }
+  unphoto(); photo = small; $('pic').src = small; $('photo').hidden = false; bubble('Got your photo. What would help?'); three();
 };
 
 const PRETEND = {
   explain: 'Practice answer. The real one explains the idea with an example like yours, then gives you the first step to try.',
   quiz: 'Practice answer. The real one asks you one question at a time about the same idea.',
   check: 'Practice answer. The real one says what you got right, then points to the first mistake so you can fix it.',
-  ask: 'Practice answer. The real AI is not switched on yet, so I can not read what you typed.',
+  ask: 'Practice answer. The real one does what you ask on the computer while you watch.',
 };
 async function answer(kind, signal) {
   if (!LIVE) { await new Promise((ok, no) => { const t = setTimeout(ok, 900); signal.onabort = () => { clearTimeout(t); no(new DOMException('', 'AbortError')); }; }); return { text: PRETEND[kind] }; }
@@ -307,6 +297,7 @@ async function answer(kind, signal) {
 }
 async function ask(kind, words) {
   if (busy) return;
+  if (working) { tell({ k: 'stop' }); idle(); }
   const mine = round, stop = busy = new AbortController();
   chips([]); const b = bubble(words, 'me'); talk.push({ me: true, t: words }); sending(true);
   const dots = document.createElement('div'); dots.className = 'm dots'; dots.innerHTML = '<i></i><i></i><i></i><span></span>'; $('log').append(dots); down();
@@ -332,19 +323,28 @@ async function ask(kind, words) {
 const grow = () => { const t = $('text'); t.style.height = '48px'; if (t.scrollHeight > 50) t.style.height = Math.min(130, t.scrollHeight) + 'px'; };
 $('text').oninput = grow;
 $('text').onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && matchMedia('(pointer:fine)').matches) { e.preventDefault(); $('ask').requestSubmit(); } };
-$('ask').onsubmit = e => { e.preventDefault(); if (busy) return busy.abort(); const t = $('text').value.trim(); if (!t) return $('text').focus(); $('text').value = ''; grow(); ask('ask', t); };
+$('ask').onsubmit = e => {
+  e.preventDefault();
+  if (busy) return busy.abort();
+  if (working && !asked) { tell({ k: 'stop' }); idle(); return bubble('Stopped.'); }
+  const t = $('text').value.trim(); if (!t) return $('text').focus();
+  $('text').value = ''; grow();
+  if (photo || !ws) return ask('ask', t); // about the photo, or a plain question when no computer is on
+  bubble(t, 'me');
+  if (asked) { asked = ''; chips([]); sending(true); tell({ k: 'answer', t }); return step('Going on…'); }
+  working = true; sending(true); tell({ k: 'tell', t }); step('Looking at the screen…');
+};
 
 // The computer: its picture comes in over one connection, and taps, typing and orders go out on it. Closing the connection wipes the computer.
 let ws = null, asked = '', working = false, zoom = 1, px = 0, py = 0, pulse = 0, ringOff = 0;
 const g = $('screen').getContext('2d'), tell = o => { if (ws?.readyState === 1) ws.send(JSON.stringify(o)); };
-const dsay = t => { $('d-say').textContent = t; };
-function run(on) { working = on; sending(on, 'd-send'); }
-function asking(k) { asked = k; $('d-yes').hidden = k !== 'ok'; $('d-form').hidden = $('d-mode').hidden = k === 'ok'; if (k === 'ask') typing(false); }
+function step(t) { $('log').querySelector('.step')?.remove(); if (t) bubble(t, 'step'); } // what Screen Buddy is doing right now: one bubble that keeps changing
+function idle() { working = false; asked = ''; step(''); if (!photo) chips([]); sending(!!busy); }
+function off(why, again = true) { $('screen').hidden = $('ring').hidden = true; $('d-wait').hidden = false; $('d-why').textContent = why; $('d-url').value = ''; $('d-open').hidden = !again; typing(false); top_(); }
 function typing(on, secret) {
-  $('d-type').setAttribute('aria-pressed', on); $('d-buddy').setAttribute('aria-pressed', !on); $('d-keys').hidden = !on;
-  const t = $('d-text'); t.type = on && secret ? 'password' : 'text'; t.placeholder = on ? 'Type here' : asked === 'ask' ? 'Your answer' : 'Tell me what to do'; place();
+  $('talk').classList.toggle('typing', on); $('d-kb').setAttribute('aria-pressed', on); $('d-type').hidden = $('d-keys').hidden = !on;
+  $('d-text').type = on && secret ? 'password' : 'text'; $('d-text').value = ''; place();
 }
-const isTyping = () => $('d-type').getAttribute('aria-pressed') === 'true';
 function fit() { const c = $('screen'), s = $('stage'); return c.width ? s.clientWidth / c.width : 1; } // as wide as the phone; what doesn't fit below is reached by dragging
 function place() {
   const c = $('screen'), s = $('stage'), k = fit() * zoom, w = c.width * k, h = c.height * k;
@@ -352,48 +352,49 @@ function place() {
   c.style.transform = `translate(${px}px,${py}px) scale(${k})`;
 }
 new ResizeObserver(place).observe($('stage'));
-function leave(why) {
-  const w = ws; ws = null; clearInterval(pulse); w?.close(); asking(''); run(false); show('talk'); $('left').textContent = 'Ready'; if (why) bubble(why);
-}
-$('d-leave').onclick = () => leave('The computer is closed and wiped.');
-$('d-open').onclick = async () => {
-  show('desk'); $('left').textContent = 'Your computer'; $('screen').hidden = $('ring').hidden = true; $('d-wait').hidden = false; $('d-wait').textContent = 'Starting your computer…'; dsay(''); $('d-url').value = ''; zoom = 1; asking(''); typing(false); run(false);
+function close_() { const w = ws; ws = null; clearInterval(pulse); w?.close(); idle(); }
+function leave(why) { close_(); off(why); }
+$('d-leave').onclick = () => { fresh(); leave('The computer is closed and wiped.'); };
+$('d-open').onclick = () => start();
+async function open_() {
+  close_(); off('Starting your computer…', false); zoom = 1; if (!photo) talk = [];
   let mine;
   try {
     const d = await call('/functions/v1/phone?desk', { token: await token() });
-    if ($('desk').hidden) return;
+    if ($('talk').hidden || ws) return;
     const s = $('stage'), w = Math.round(Math.min(1280, Math.max(600, s.clientWidth * 1.5))), h = Math.round(Math.min(1400, Math.max(400, w * s.clientHeight / s.clientWidth)));
-    mine = ws = new WebSocket((window.SB_DESK || d.url).replace(/^http/, 'ws') + '/desk'); mine.binaryType = 'blob';
+    mine = ws = new WebSocket((window.SB_DESK || d.url).replace(/^http/, 'ws') + '/desk'); mine.binaryType = 'blob'; top_();
     mine.onopen = () => { tell({ ticket: d.ticket, w, h }); clearInterval(pulse); pulse = setInterval(() => tell({ k: 'ping' }), 20000); };
     mine.onmessage = async e => {
+      if (mine !== ws) return;
       if (typeof e.data !== 'string') { const b = await createImageBitmap(e.data); if (mine !== ws) return; const c = $('screen'); if (c.width !== b.width || c.height !== b.height) { c.width = b.width; c.height = b.height; } g.drawImage(b, 0, 0); b.close(); if (c.hidden) { c.hidden = false; $('d-wait').hidden = true; } place(); return; }
       const m = JSON.parse(e.data);
-      if (m.k === 'ready') dsay(`Tap, drag and pinch the screen, or tell me what to do. You have ${m.minutes} minutes, then it's wiped. School sites don't open here.`);
+      if (m.k === 'ready') bubble(`This computer is yours for ${m.minutes} minutes, then it's wiped. Tap, drag and pinch its screen, or tell me what to do on it. School sites don't open here.`);
       else if (m.k === 'page') { if (document.activeElement !== $('d-url')) $('d-url').value = m.url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''); }
       else if (m.k === 'focus') { typing(m.on, m.secret); if (m.on) $('d-text').focus(); }
-      else if (m.k === 'step') { dsay(m.t); if (m.x != null) { const k = fit() * zoom, r = $('ring'); py = $('stage').clientHeight / 2 - m.y * $('screen').height * k; px = $('stage').clientWidth / 2 - m.x * $('screen').width * k; place(); r.style.left = px + m.x * $('screen').width * k + 'px'; r.style.top = py + m.y * $('screen').height * k + 'px'; r.hidden = false; clearTimeout(ringOff); ringOff = setTimeout(() => { r.hidden = true; }, 1200); } }
-      else if (m.k === 'say') dsay(m.t);
-      else if (m.k === 'ok' || m.k === 'ask') { dsay(m.t); asking(m.k); if (m.k === 'ask') typing(false); }
-      else if (m.k === 'idle') { asking(''); run(false); typing(isTyping()); }
+      else if (m.k === 'step') { if (!working) return; step(m.t); if (m.x != null) { const k = fit() * zoom, r = $('ring'); py = $('stage').clientHeight / 2 - m.y * $('screen').height * k; px = $('stage').clientWidth / 2 - m.x * $('screen').width * k; place(); r.style.left = px + m.x * $('screen').width * k + 'px'; r.style.top = py + m.y * $('screen').height * k + 'px'; r.hidden = false; clearTimeout(ringOff); ringOff = setTimeout(() => { r.hidden = true; }, 1200); } }
+      else if (m.k === 'say') { step(''); bubble(m.t); }
+      else if (m.k === 'ok' || m.k === 'ask') {
+        if (!working) return; // they pressed Stop just before this came
+        step(''); typing(false); asked = m.k; sending(false); bubble(m.t);
+        if (m.k === 'ok') chips([['Yes', 'yes'], ['No', 'no']].map(([t, k]) => [t, () => { asked = ''; chips([]); bubble(t, 'me'); tell({ k }); sending(true); step('Going on…'); }]));
+      }
+      else if (m.k === 'idle') idle();
       else if (m.k === 'end') leave(m.t);
     };
-    mine.onclose = () => { if (mine === ws) leave('The computer lost its connection, so it was closed and wiped. Open it again to start a new one.'); };
-  } catch (e) { if (e.code === 'signin') { show('talk'); return signOut(e.message); } leave(e.message); }
-};
+    mine.onclose = () => { if (mine === ws) leave('The computer lost its connection, so it was closed and wiped.'); };
+  } catch (e) { if (e.code === 'signin') return signOut(e.message); leave(e.message); }
+}
 $('d-bar').onsubmit = e => { e.preventDefault(); const t = $('d-url').value.trim(); if (t) { tell({ k: 'go', t }); $('d-url').blur(); } };
 $('d-url').onfocus = e => e.target.select();
 $('d-back').onclick = () => tell({ k: 'back' });
-$('d-buddy').onclick = () => typing(false); $('d-type').onclick = () => { typing(true); $('d-text').focus(); };
-for (const b of $('d-keys').children) b.onclick = () => tell({ k: 'key', t: b.dataset.key });
-$('d-ok').onclick = () => { asking(''); tell({ k: 'yes' }); }; $('d-no').onclick = () => { asking(''); tell({ k: 'no' }); };
-$('d-form').onsubmit = e => {
-  e.preventDefault(); const t = $('d-text').value;
-  if (asked === 'ask') { if (!t.trim()) return; asking(''); tell({ k: 'answer', t }); dsay('Thanks. Going on…'); }
-  else if (working) { tell({ k: 'stop' }); return dsay('Stopped.'); }
-  else if (isTyping()) { if (!t) return; tell({ k: 'text', t }); }
-  else { if (!t.trim()) return; tell({ k: 'tell', t: t.trim() }); run(true); dsay('Looking at the screen…'); $('d-text').blur(); }
-  $('d-text').value = '';
-};
+$('d-kb').onclick = () => { const on = !$('talk').classList.contains('typing') && !!ws; typing(on); if (on) $('d-text').focus(); }; $('d-done').onclick = () => typing(false);
+for (const b of $('d-keys').querySelectorAll('[data-key]')) b.onclick = () => tell({ k: 'key', t: b.dataset.key });
+$('d-type').onsubmit = e => { e.preventDefault(); const t = $('d-text').value; if (t) tell({ k: 'text', t }); $('d-text').value = ''; };
+$('d-send').innerHTML = '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">' + ICON.send + '</svg>';
+// The phone's keyboard covers the page on an iPhone, so fit everything into what is left above it.
+const room = () => { const v = window.visualViewport; if (!v || v.scale > 1.01) return; $('app').style.height = v.height + 'px'; $('app').classList.toggle('short', v.height < 480); $('talk').classList.toggle('asking', v.height < 480 && document.activeElement === $('text')); scrollTo(0, 0); down(); };
+window.visualViewport?.addEventListener('resize', room); $('text').addEventListener('focus', room); $('text').addEventListener('blur', room);
 { // One finger: tap, or drag to scroll (or to move around when zoomed in). Two fingers: zoom.
   const on = new Map(), s = $('stage'); let from = null, moved = false, gap = 0;
   const at = e => { const b = s.getBoundingClientRect(); return { x: e.clientX - b.left, y: e.clientY - b.top }; };
@@ -422,3 +423,4 @@ fresh(); start();
 </script>
 </body>
 </html>
+
