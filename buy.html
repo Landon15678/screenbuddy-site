@@ -66,6 +66,13 @@ const STEPS = {
 };
 let step, token = '', reset = ''; // reset: the sign-in from a new-password code
 const email = () => $('e').value.trim();
+// One anonymous daily count, like the home page: that Stripe's page opened and where the visit came from. Not ours: see dont-count-me.html.
+const cameFrom = new URLSearchParams(location.search).get('from') || 'direct';
+const uncounted = () => { try { return !!localStorage.getItem('sb-uncounted'); } catch (e) { return false; } }; // set by dont-count-me.html
+const count = n => {
+  if (!['screenbuddy.pages.dev', 'landon15678.github.io'].includes(location.hostname) || navigator.webdriver || cameFrom === 'us' || uncounted()) return;
+  fetch(DB + '/rest/v1/rpc/count_hit', { method: 'POST', keepalive: true, headers: { apikey: 'sb_publishable_HnLHk8xqq3Ugrbf_AQo-gw_TnMOVmfH', 'content-type': 'application/json' }, body: JSON.stringify({ p_name: n, p_src: cameFrom }) }).catch(() => {});
+};
 function to(name, note = '') {
   step = name; const s = STEPS[name];
   for (const id of ['le', 'lc', 'lw', 'lost', 'again']) $(id).hidden = !s.show.includes(id);
@@ -128,6 +135,7 @@ async function next() {
   if (r.status === 409 || r.status === 503) return r.d.error || sorry(r); // already has this plan, or it isn't open
   if (!r.ok || !String(r.d.url).startsWith('https://')) return 'The payment page could not open. Nothing was charged. Try again.';
   ask('/auth/v1/logout?scope=local', {}, token).catch(() => {}); // signs out this page only, not the app
+  count('pay_open');
   token = ''; location.assign(r.d.url);
   return 'Opening the payment page...';
 }

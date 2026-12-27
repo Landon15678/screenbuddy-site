@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Not counted: Screen Buddy</title>
+<style>
+@font-face{font-family:Figtree;src:url(art-figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:40px 24px;background:#fff;color:#121214;font:400 17px/1.5 Figtree,-apple-system,"Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+main{width:100%;max-width:460px}
+h1{font-weight:600;font-size:clamp(36px,8vw,46px);line-height:1.05;letter-spacing:-.04em;margin:0 0 14px;text-wrap:balance}
+p{margin:0 0 24px;color:#5f5f66}a{color:#121214;text-underline-offset:3px}
+button{font:inherit;min-height:50px;padding:0 26px;background:#121214;color:#fff;border:0;border-radius:99px;font-weight:600;cursor:pointer;display:block;margin-bottom:24px}button:hover{background:#3a3a40}
+button:focus-visible,a:focus-visible{outline:2px solid #6a55f5;outline-offset:2px}
+</style>
+</head>
+<body>
+<main><div aria-live="polite"><h1 id="t">Turn on JavaScript</h1><p id="p">This page needs it to remember this browser.</p></div>
+<button id="b" type="button" hidden></button>
+<a href="./">Screen Buddy home</a></main>
+<script>
+// For the people who run Screen Buddy. Opening this page leaves a note in this browser, and count() on the other pages skips it.
+const $ = id => document.getElementById(id), KEY = 'sb-uncounted';
+function show(skip) {
+  let saved = false;
+  try { skip ? localStorage.setItem(KEY, '1') : localStorage.removeItem(KEY); saved = !!localStorage.getItem(KEY) === skip; } catch (e) {}
+  $('t').textContent = !saved ? "This browser can't remember it" : skip ? "You're not counted" : "You're counted again";
+  $('p').textContent = !saved ? 'It may be in private mode, or blocking saved data. Open this page in a normal window.'
+    : skip ? "Visits and button presses from this browser stay out of the stats. It's saved in this browser only, so open this page once in each browser you use." : 'Visits from this browser show up in the stats like anyone else\'s.';
+  $('b').hidden = !saved; $('b').textContent = skip ? 'Count me again' : "Don't count me"; $('b').onclick = () => show(!skip);
+}
+show(true);
+</script>
+</body>
+</html>

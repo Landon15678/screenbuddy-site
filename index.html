@@ -582,12 +582,19 @@ const cameFrom = (() => {
   for (const s of ['instagram', 'tiktok', 'youtube', 'facebook', 'google']) if (h.includes(s)) return s;
   return h ? 'other' : 'direct';
 })();
+/* Our own visits aren't counted: a browser that opened dont-count-me.html, or an address with ?from=us for one test visit. */
+const uncounted = () => { try { return !!localStorage.getItem('sb-uncounted'); } catch (e) { return false; } }; // set by dont-count-me.html
 const count = n => {
-  if (!['screenbuddy.pages.dev', 'landon15678.github.io'].includes(location.hostname) || navigator.webdriver) return;
+  if (!['screenbuddy.pages.dev', 'landon15678.github.io'].includes(location.hostname) || navigator.webdriver || cameFrom === 'us' || uncounted()) return;
   fetch('https://pfcvionimfqwdruajvom.supabase.co/rest/v1/rpc/count_hit', { method: 'POST', keepalive: true, headers: { apikey: 'sb_publishable_HnLHk8xqq3Ugrbf_AQo-gw_TnMOVmfH', 'Content-Type': 'application/json' }, body: JSON.stringify({ p_name: n, p_src: cameFrom }) }).catch(() => {});
 };
 count('visit');
 $('bg').addEventListener('click', () => count('download_click'));
+document.querySelectorAll('a[href^="buy?plan="]').forEach(a => {
+  const plan = new URL(a.href).searchParams.get('plan');
+  a.setAttribute('href', 'buy?' + new URLSearchParams({ plan, from: cameFrom })); // so the buy page knows where they first came from
+  a.addEventListener('click', () => count('buy_' + plan));
+});
 document.querySelectorAll('.buy').forEach(b => b.addEventListener('click', () => {
   count('buy_click');
   closeMn(); $('sent').textContent = ''; $('ws').textContent = '';
