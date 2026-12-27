@@ -69,6 +69,7 @@ button:disabled{opacity:.55;cursor:default}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @media(max-height:700px){#take{padding:10px 16px}#take b{font-size:20px}#take svg{width:64px;height:53px}#take span{font-size:15px}#practice,#add{font-size:14px}}
 @media(max-height:560px){#shot{height:120px}}
+@media(max-width:350px){.logo{display:none}.pill{padding:0 12px}#d-mode button{font-size:16px}}
 </style>
 </head>
 <body>
@@ -109,8 +110,8 @@ button:disabled{opacity:.55;cursor:default}
 <div id="stage"><p id="d-wait"></p><canvas id="screen" aria-label="The computer's screen"></canvas><div id="ring" hidden></div></div>
 <div id="d-say" role="status"></div>
 <div id="d-yes" hidden><button class="main" id="d-ok">Yes</button><button class="pill" id="d-no" style="height:52px">No</button></div>
-<div id="d-keys" hidden><button class="sq" data-key="enter">Enter</button><button class="sq" data-key="backspace">⌫ Delete</button><button class="sq" data-key="tab">Next box</button></div>
-<div id="d-mode"><button id="d-buddy" aria-pressed="true">Tell Screen Buddy</button><button id="d-type" aria-pressed="false">Type on the page</button></div>
+<div id="d-keys" hidden><button class="sq" data-key="enter">Enter</button><button class="sq" data-key="backspace">Delete</button><button class="sq" data-key="tab">Next</button></div>
+<div id="d-mode"><button id="d-buddy" aria-pressed="true">Screen Buddy</button><button id="d-type" aria-pressed="false">Keyboard</button></div>
 <form id="d-form"><input id="d-text" maxlength="2000" autocomplete="off" aria-label="Message"><button class="round" id="d-send" aria-label="Send"></button></form>
 </section>
 </div>
