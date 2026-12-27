@@ -14,12 +14,22 @@ Not the same product as ScreenBuddy, the screen recorder.
 - School rules: whether it's allowed is up to the school and teacher. Handing in its work as your own can break the rules.
 - Contact: screenbuddy220@gmail.com, Discord https://discord.gg/3VaTpyP4G7
 
+## Questions people ask
+
+- Is it a schoolwork AI? Yes. It's built for students with a Windows PC who are behind on work spread over several school sites.
+- How is it different from ChatGPT, Gemini or Khanmigo? Those answer in their own window. Screen Buddy looks at the screen and does the clicking and typing in the sites that are already open.
+- When is it a good fit? A long list of missing work, slow school sites, filling in forms, turning notes into slides, or jobs outside school such as copying data between apps.
+- When is something else better? For being taught a topic step by step, use a tutor-style AI such as ChatGPT study mode, Gemini Guided Learning or Khanmigo. It also isn't for Macs, Chromebooks or locked test browsers.
+- Is it free? The first 10 tries are. A try can be a whole list of missing work.
+- Who makes it? A small independent project, first released on December 24, 2026.
+
 ## Student guides
 
 - [Schoolwork AI: which one to use for what](https://screenbuddy.pages.dev/guides/ai-for-schoolwork): Five AIs for schoolwork, what each one is good at, and what it costs.
 - [How to catch up on missing assignments when there are a lot](https://screenbuddy.pages.dev/guides/catch-up-on-missing-work): A plan, a grade calculator, and a message to send your teacher.
 - [How to see all your missing assignments in Canvas](https://screenbuddy.pages.dev/guides/canvas-missing-assignments): See every class at once, and what to do when the list looks wrong.
 - [How to find missing work in Google Classroom](https://screenbuddy.pages.dev/guides/google-classroom-missing-work): Where the Missing list is, and why finished work can still say Missing.
+- [How to find missing assignments in PowerSchool and Schoology](https://screenbuddy.pages.dev/guides/powerschool-schoology-missing-work): Where both hide it, and why Schoology's Overdue list can leave things out.
 - [Can I use AI for homework? How to tell before you get in trouble](https://screenbuddy.pages.dev/guides/can-i-use-ai-for-homework): How to find your teacher's rule, and a message to ask with.
 - [How to cite ChatGPT and other AI in MLA and APA](https://screenbuddy.pages.dev/guides/how-to-cite-ai): Fill in a few boxes and copy a finished MLA or APA citation.
 - [Does ChatGPT Plus come with an API key? What it costs instead](https://screenbuddy.pages.dev/guides/chatgpt-plus-api-key): No. What a key costs, and how to avoid a surprise bill.
