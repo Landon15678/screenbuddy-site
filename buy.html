@@ -136,7 +136,8 @@ async function next() {
   if (!r.ok || !String(r.d.url).startsWith('https://')) return 'The payment page could not open. Nothing was charged. Try again.';
   ask('/auth/v1/logout?scope=local', {}, token).catch(() => {}); // signs out this page only, not the app
   count('pay_open');
-  token = ''; location.assign(r.d.url);
+  token = ''; try { sessionStorage.setItem('sb-email', email()); } catch {} // for coming back from Stripe's page: the account exists by then
+  location.assign(r.d.url);
   return 'Opening the payment page...';
 }
 const busy = on => { for (const b of document.querySelectorAll('button, input')) b.disabled = on; };
@@ -150,10 +151,12 @@ $('again').onclick = () => work(async () => {
   const r = step === 'reset' ? await ask('/auth/v1/recover', { email: email() }) : await ask('/auth/v1/resend', { type: 'signup', email: email() });
   reset = ''; return r.ok ? 'A new code is on its way.' : sorry(r);
 });
-addEventListener('pageshow', e => { if (e.persisted) to('have'); }); // came back from Stripe's page
+addEventListener('pageshow', e => { if (e.persisted) back(); });
 if (new URLSearchParams(location.search).get('plan') === 'lite') document.querySelector('[value=lite]').checked = true;
 $('wn').hidden = /Windows/.test(navigator.userAgent);
-to('new');
+// Came back from Stripe's page without paying: the account is made already, so ask for a sign-in and not for a new account.
+function back() { let mail = ''; try { mail = sessionStorage.getItem('sb-email') || ''; } catch {} if (!mail) return to('new'); $('e').value = mail; to('have', 'You went back before paying, so nothing was charged. Sign in to try again.'); }
+back();
 </script>
 </body>
 </html>
