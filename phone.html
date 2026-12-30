@@ -472,6 +472,7 @@ function join(url, hello) {
     }
     const m = JSON.parse(e.data); heard = true;
     if (m.k === 'ready') {
+      missed = 0;
       clearTimeout(slow); $('talk').classList.remove('nopc'); again = m.again; until = Date.now() + m.minutes * 60000; $('d-wait').hidden = true; $('home').hidden = false; sites();
       const tick = () => { $('left').textContent = `${Math.max(0, Math.ceil((until - Date.now()) / 60000))} min left`; }; tick(); left_ = setInterval(tick, 5000);
       bubble("This computer is yours until you leave. Use it yourself, or tell me what to do:"); tryThese(); hint();
@@ -499,14 +500,19 @@ function join(url, hello) {
     if (mine !== ws) return;
     if (again) away(true);
     idle();
-    if (!again) return leave('The computer lost its connection, so it was closed and wiped.', 'Connection lost', 'Start again');
+    if (!again && heard) return leave('The computer lost its connection, so it was closed and wiped.', 'Connection lost', 'Start again');
+    if (!again) { // it never started, so nothing was open. A new ticket also gets the computer's newest address
+      if (++missed > 3) { missed = 0; return leave("That's on our side, or this internet blocks it. Try again in a minute, or turn off Wi-Fi and try once more.", "Can't reach the computer", 'Try again'); }
+      $('d-why').textContent = 'It didn\'t answer. Trying again…';
+      return setTimeout(() => { if (mine === ws) open_(); }, missed * 2000);
+    }
     if (heard) lost = Date.now();
     if (Date.now() - lost > 125000) return leave('You were away for a while, so the computer was closed and wiped.');
     $('left').textContent = 'Reconnecting…';
     setTimeout(() => { if (mine === ws && again) join(url, { again }); }, heard ? 200 : 2000);
   };
 }
-let lost = 0;
+let lost = 0, missed = 0;
 function ringOn(ms) { $('ring').hidden = false; clearTimeout(ringOff); ringOff = setTimeout(() => { $('ring').hidden = true; }, ms); }
 function tabs(list) {
   $('tabs').replaceChildren(...list.map((t, n) => {
