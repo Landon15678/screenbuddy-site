@@ -20,7 +20,7 @@ input{font-weight:400;font-size:17px;background:#fff;color:#121214;border:1px so
 button{background:#121214;color:#fff;border:0;border-radius:99px;font-weight:600;cursor:pointer}button:hover{background:#3a3a40}button:disabled{opacity:.5;cursor:default}
 input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid #6a55f5;outline-offset:2px}
 #m{color:#c4263c}#m:empty{display:none}
-main>div p{margin-bottom:16px}ol{color:#5f5f66;margin:0 0 28px;padding-left:22px}li{margin:7px 0}form{background:#f5f5f6;border-radius:24px;padding:26px;margin-top:26px}.fine{font-size:15px;margin:20px 0 0}
+main>div p{margin-bottom:16px}ul{color:#5f5f66;margin:6px 0 0;padding-left:22px}li{margin:7px 0}form{background:#f5f5f6;border-radius:24px;padding:26px;margin-top:26px}.fine{font-size:15px;margin:20px 0 0}
 .pick{display:grid;grid-template-columns:1fr 1fr;gap:12px;border:0;padding:0;margin:0 0 16px}.pick legend{padding:0;margin-bottom:10px;font-weight:600;color:#121214}
 .pick label{display:block;border:1px solid #c9c9cf;border-radius:18px;padding:16px;cursor:pointer;font-weight:400;font-size:15px;line-height:1.4;color:#5f5f66;position:relative}.pick label:has(:checked){border-color:#121214;box-shadow:inset 0 0 0 1px #121214}.pick label:has(:focus-visible){outline:2px solid #6a55f5;outline-offset:2px}
 .pick input{position:absolute;opacity:0;width:1px;min-height:0;height:1px}.pick b{display:block;font-size:20px}.pick span{display:block;color:#121214;font-weight:600;margin-bottom:6px}
@@ -32,8 +32,14 @@ main>div p{margin-bottom:16px}ol{color:#5f5f66;margin:0 0 28px;padding-left:22px
 <main>
 <h1 id="t">Buy Screen Buddy</h1>
 <p id="pc">It runs on a <b>Windows 10 or 11 PC</b>, not on a Mac, Chromebook or phone. You also need an AI to run it: about $5 to start, paid to a company like OpenAI, or free on some gaming PCs. Not sure? <a href="./#get">Answer two quick questions</a>, or <a href="./#download">try it free first</a>.</p>
-<p id="ph" hidden><b>Mobile works in your phone's browser.</b> No computer needed, and our AI is included. You use one of our computers, up to 20 hours a month. It can't open school sites like Canvas or Google Classroom, or sign in to Google or Microsoft.</p>
-<p id="mx" hidden><b>Max is Plus and Mobile together.</b> The app needs a Windows 10 or 11 PC and an AI you connect yourself, about $5 to start. On your phone you use one of our computers with our AI, up to 20 hours a month. That one can't open school sites like Canvas or Google Classroom, or sign in to Google or Microsoft.</p>
+<p id="ph" hidden><b>Mobile works in your phone's browser.</b> No computer needed, and our AI is included. You use one of our computers from your phone.</p>
+<p id="mx" hidden><b>Max is Plus and Mobile together.</b> The app needs a Windows 10 or 11 PC and an AI you connect yourself, about $5 to start. On your phone you use one of our computers, with our AI.</p>
+<div id="lim" hidden><p style="margin:16px 0 0"><b>Good to know about the phone version</b></p><ul>
+<li>Up to 30 minutes a visit and 20 hours a month.</li>
+<li>Our computer isn't always free. If someone is using it or it's off, you wait.</li>
+<li>Every visit starts clean, and everything on it is wiped when you leave.</li>
+<li>It can't open school sites like Canvas or Google Classroom, or sign in to Google or Microsoft.</li>
+<li>No sound yet, and no uploading or downloading files.</li></ul></div>
 <p id="no" role="status" hidden></p>
 <p id="wn" hidden>You can pay on this device, but you'll need a Windows PC to use Screen Buddy.</p>
 <form id="f" novalidate>
@@ -161,7 +167,7 @@ addEventListener('pageshow', e => { if (e.persisted) back(); });
 // What the page says has to fit the plan: Mobile needs no PC and no AI key.
 function fit() {
   const p = picked();
-  $('pc').hidden = p === 'mobile' || p === 'ai'; $('ph').hidden = p !== 'mobile'; $('mx').hidden = p !== 'ai'; $('key').hidden = p === 'mobile';
+  $('pc').hidden = p === 'mobile' || p === 'ai'; $('ph').hidden = p !== 'mobile'; $('mx').hidden = p !== 'ai'; $('lim').hidden = p !== 'mobile' && p !== 'ai'; $('key').hidden = p === 'mobile';
   $('wn').hidden = p === 'mobile' || /Windows/.test(navigator.userAgent);
   if ((step === 'new' || step === 'have') && !token && Object.values(STEPS[step]).includes($('h').textContent)) $('h').textContent = (p === 'mobile' && STEPS[step].phone) || STEPS[step].h;
 }
