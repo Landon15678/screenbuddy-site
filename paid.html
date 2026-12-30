@@ -19,11 +19,23 @@ input{font-weight:400;font-size:17px;background:#fff;color:#121214;border:1px so
 button{background:#121214;color:#fff;border:0;border-radius:99px;font-weight:600;cursor:pointer}button:hover{background:#3a3a40}button:disabled{opacity:.5;cursor:default}
 input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid #6a55f5;outline-offset:2px}
 #m{color:#c4263c}#m:empty{display:none}
+.b{display:inline-block;margin-top:20px;background:#121214;color:#fff;border-radius:99px;padding:13px 26px;font-weight:600;text-decoration:none}.b:hover{background:#3a3a40}
 main>a{display:inline-block;margin-top:24px}
 </style>
 </head>
 <body>
-<main><h1 id="t">Thanks, you're in</h1><p id="p">Open Screen Buddy on your Windows PC and sign in with the email and password of the account you just used. Your plan can take a minute to show up. If it doesn't, sign out and back in.</p>
-<p style="margin-top:16px"><b>Don't have the app yet?</b> <a href="./#download">Download it on your Windows PC</a>. Stripe emails you the receipt.</p><a href="./">Screen Buddy home</a></main>
+<main><h1 id="t">Thanks, you're in</h1><div id="ph" hidden><p><b>On your phone:</b> open the phone version and sign in with the same email and password you just used. Your plan can take a minute to show up. If it doesn't, sign out and back in.</p><p><a class="b" id="go">Open the phone version</a></p><p id="rc" style="margin-top:20px">Stripe emails you the receipt.</p></div>
+<div id="pc"><p id="p">Open Screen Buddy on your Windows PC and sign in with the email and password of the account you just used. Your plan can take a minute to show up. If it doesn't, sign out and back in.</p>
+<p style="margin-top:16px"><b>Don't have the app yet?</b> <a href="./#download">Download it on your Windows PC</a>. Stripe emails you the receipt.</p></div><a href="./">Screen Buddy home</a></main>
+<script>
+// The phone version's own website. This is the only place on this site with its address.
+const PHONE_SITE = 'https://screenbuddy-phone.pages.dev/';
+// The payment page adds ?plan=mobile or ?plan=ai (Max, which has the phone and the PC). Everyone else sees the PC steps only.
+const plan = new URLSearchParams(location.search).get('plan'), $ = id => document.getElementById(id);
+$('go').href = PHONE_SITE;
+$('ph').hidden = plan !== 'mobile' && plan !== 'ai';
+$('pc').hidden = plan === 'mobile';
+if (plan === 'ai') { $('rc').hidden = true; $('pc').style.marginTop = '28px'; $('p').prepend(Object.assign(document.createElement('b'), { textContent: 'On your PC: ' })); }
+</script>
 </body>
 </html>
