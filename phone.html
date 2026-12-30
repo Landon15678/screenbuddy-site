@@ -5,82 +5,100 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#0b1440">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#121214" media="(prefers-color-scheme:dark)">
 <title>Screen Buddy phone</title>
+<link rel="preload" href="art-figtree.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="manifest" href="phone.webmanifest">
 <link rel="icon" href="art-phone-192.png"><link rel="apple-touch-icon" href="art-phone-180.png">
-<meta name="claude:search" content="Control a computer from a phone: the computer's screen on top, which the person taps, types on and scrolls, and a Screen Buddy chat below it that does things on that computer when told. A photo can be sent in the chat too. Dark navy and purple.">
+<meta name="claude:search" content="Control a computer from a phone: the computer's screen on top, which the person taps, types on and scrolls, and a Screen Buddy chat below it that does things on that computer when told. A photo can be sent in the chat too. Plain white with black buttons and a violet logo; dark at night.">
 <style>
 @font-face{font-family:Figtree;src:url(art-figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
-@font-face{font-family:Montserrat;src:url(art-montserrat.woff2) format("woff2");font-weight:100 900;font-display:swap}
-:root{color-scheme:dark;--night:#0b1440;--night2:#152266;--frame:#2b1f63;--panel:#20174f;--bub:#362a70;--vi:#6a55f5;--line:#a796ff;--sun:#ffd84d;--ink:#17102b;--mute:#c3c8f0}
+:root{color-scheme:light dark;--bg:#fff;--soft:#f5f5f6;--soft2:#ececef;--line:#e2e2e6;--ink:#121214;--mute:#5f5f66;--on:#fff;--vi:#6a55f5;--focus:#6a55f5;--bad:#b3203a;--badbg:#fdeef0}
+@media(prefers-color-scheme:dark){:root{--bg:#121214;--soft:#1f1f24;--soft2:#2c2c33;--line:#34343b;--ink:#f3f3f5;--mute:#a9a9b3;--on:#121214;--focus:#a796ff;--bad:#ffb0bb;--badbg:#3a1a22}}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 html,body{height:100%}
-body{margin:0;background:var(--night);color:#fff;font:17px/1.45 Figtree,system-ui,sans-serif;-webkit-text-size-adjust:100%}
-button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation}
-:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
-a{color:#c9beff}
-#app{height:100%;max-width:560px;margin:auto;display:flex;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
-header{display:flex;align-items:center;gap:11px;padding:8px 14px;flex:none}
-.logo{width:38px;height:38px;border-radius:11px;background:var(--vi);display:grid;place-items:center;flex:none}
-header b{display:block;font-size:18px;line-height:1.2}header small{font-size:14px;color:var(--mute)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.45 Figtree,-apple-system,system-ui,sans-serif;-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation;transition:opacity .15s,transform .15s}button:active{opacity:.6;transform:scale(.97)}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+button:disabled{opacity:.4;cursor:default;transform:none}
+#app{position:relative;height:100%;max-width:560px;margin:auto;display:flex;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+header{display:flex;align-items:center;gap:10px;height:56px;padding:0 10px 0 14px;flex:none}
+.logo{width:32px;height:32px;border-radius:9px;background:var(--vi);display:grid;place-items:center;flex:none}
+header b{display:block;font-size:16px;font-weight:600;line-height:1.2;letter-spacing:-.01em;white-space:nowrap}header small{display:block;font-size:14px;line-height:1.25;color:var(--mute);white-space:nowrap}
 header div:nth-child(2){flex:1}
-.pill{height:44px;padding:0 16px;border-radius:22px;border:2px solid var(--line);background:none;font-weight:600}
-#practice{flex:none;margin:0 14px 10px;padding:9px 13px;border-radius:12px;background:var(--sun);color:var(--ink);font-size:15px;font-weight:600}
-#add{display:flex;align-items:center;gap:8px;margin:0 14px 8px;font-size:15px}#add span{flex:1}
-details{margin-top:14px;font-size:15px}summary{min-height:44px;display:flex;align-items:center;text-decoration:underline;cursor:pointer;color:#c9beff}
-.page{flex:1;overflow-y:auto;padding:6px 18px 24px}
-h1{font:900 32px/1.08 Montserrat,sans-serif;margin:6px 0 10px;text-wrap:balance}
-.page p{margin:0 0 16px;color:var(--mute)}
-form.box{display:grid;gap:13px}label{display:grid;gap:5px;font-weight:600}
-.box input{height:50px;border-radius:13px;border:2px solid #4a3b96;background:var(--panel);padding:0 14px;width:100%;font-size:17px}
-.main{height:52px;border:0;border-radius:15px;background:var(--sun);color:var(--ink);font-weight:700;width:100%}
-.link{min-height:44px;border:0;background:none;color:#c9beff;text-decoration:underline;padding:0 4px;text-align:left}
-.err{color:#ffb3bd;font-weight:600;margin:0!important}.err:empty{display:none}
-button:disabled{opacity:.55;cursor:default}
-#talk{flex:1;display:flex;flex-direction:column;gap:8px;margin:0 8px 8px;min-height:0}
-#pc{flex:1.5;display:flex;flex-direction:column;min-height:0;background:#dde3ec;color:#1f2430;border-radius:14px;overflow:hidden}#chat{flex:1;display:flex;flex-direction:column;gap:8px;min-height:0}
-.big #chat,.typing #chat,.short header,.short #practice,.short #add,.asking #d-bar{display:none}.asking #pc{flex:.6}
-#log{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;background:var(--panel);border-radius:15px;padding:12px;display:flex;flex-direction:column;gap:8px}
-.m{max-width:88%;align-self:flex-start;background:var(--bub);border-radius:16px;padding:9px 13px;white-space:pre-wrap;overflow-wrap:anywhere}
-.m.me{align-self:flex-end;background:var(--vi)}.m.bad{background:#5b1d3c}
-#chips{display:flex;flex-wrap:wrap;gap:8px}#chips button{min-height:44px;border:2px solid var(--line);border-radius:22px;background:none;font-weight:600;font-size:15px;padding:0 12px}
-#ask{flex:none;display:flex;gap:8px;align-items:flex-end}
-#text{flex:1;resize:none;height:48px;max-height:130px;border:0;border-radius:15px;background:#3a2e78;padding:11px 14px;font-size:17px;line-height:1.5}
-#text::placeholder{color:#b9b0e2;white-space:nowrap}
-.round{width:48px;height:48px;border:0;border-radius:50%;background:var(--vi);display:grid;place-items:center;flex:none}.round.stop{background:#d42a44}
-.dots{display:flex;gap:5px;padding:12px 14px;align-items:center;min-height:42px}.dots span{font-size:15px;margin-left:5px}.dots span:empty{display:none}.dots i{width:8px;height:8px;border-radius:50%;background:#cfc5ff;animation:b 1s infinite alternate}.dots i:nth-child(2){animation-delay:.2s}.dots i:nth-child(3){animation-delay:.4s}
-@keyframes b{to{opacity:.25}}@media(prefers-reduced-motion:reduce){.dots i{animation:none}}
-#tabs{flex:none;display:flex;gap:2px;padding:5px 5px 0;overflow-x:auto;scrollbar-width:none}#tabs::-webkit-scrollbar{display:none}
-.tab{flex:0 1 170px;min-width:96px;height:36px;display:flex;align-items:center;border-radius:10px 10px 0 0;font-size:13px}.tab.on{background:#fff}
-.tab button{border:0;background:none;height:100%;padding:0}.tab button:first-child{flex:1;text-align:left;padding-left:11px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.tab button:last-child{width:32px;flex:none;color:#566074}
-#newtab{flex:none;width:40px;height:36px;border:0;background:none;font-size:22px;line-height:1;color:#3d4657}
-#d-bar{display:flex;align-items:center;gap:1px;flex:none;background:#fff;padding:3px 3px 5px;position:relative}#d-url{flex:1;height:38px;border:0;border-radius:19px;background:#eef1f6;color:#1f2430;padding:0 14px;font-size:16px;margin:0 3px}#d-url::placeholder{color:#5b6476}
-.ic{width:38px;height:44px;border:0;background:none;display:grid;place-items:center;border-radius:12px;flex:none}.ic svg{width:21px;height:21px;fill:none;stroke:#3d4657;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.ic[aria-pressed=true]{background:#dcd7ff}
-#load{position:absolute;left:0;bottom:0;height:3px;width:100%;background:#6a55f5;transform-origin:0 0;transform:scaleX(0);opacity:0}#load.on{opacity:1;transform:scaleX(.85);transition:transform 6s cubic-bezier(.1,.8,.2,1)}
-#home{position:absolute;inset:0;overflow-y:auto;background:#fff;padding:18px 14px;touch-action:pan-y;-webkit-user-select:none;user-select:none}
-#h-go{width:100%;height:48px;border:1px solid #d3d9e4;border-radius:24px;background:#fff;box-shadow:0 1px 5px #1f243022;text-align:left;padding:0 18px;color:#5b6476;font-size:16px}
-#h-sites{display:grid;grid-template-columns:repeat(4,1fr);gap:12px 4px;margin:18px 0 6px}#h-sites button{border:0;background:none;display:grid;justify-items:center;gap:5px;font-size:13px;padding:4px 0}#h-sites i{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;color:#fff;font:800 20px Montserrat,sans-serif}#h-sites span{max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-#h-clear{color:#5a45e0;font-size:14px}
-.sq{min-width:44px;height:44px;border:0;border-radius:22px;background:var(--frame);font-weight:600;padding:0 13px}
-#stage{flex:1;min-height:0;position:relative;overflow:hidden;background:#fff;touch-action:none;display:grid;place-items:center;-webkit-user-select:none;user-select:none}
-#screen{position:absolute;left:0;top:0;transform-origin:0 0}#d-wait{padding:16px 24px;text-align:center;color:#465066}#d-wait p{margin:0 0 12px}
-#ring{position:absolute;width:38px;height:38px;margin:-19px;border:4px solid var(--sun);border-radius:50%;pointer-events:none;box-shadow:0 0 0 2px #17102b}
-#d-type,#d-keys{flex:none;display:flex;gap:7px;padding:7px 7px 0;color:#fff}#d-keys{padding-bottom:7px}#d-keys button{flex:1}#d-text{flex:1;height:48px;border:0;border-radius:15px;background:#3a2e78;padding:0 14px;font-size:17px}#d-text::placeholder{color:#b9b0e2}
-.step{border:2px solid var(--line);background:none}
-#photo{flex:none;display:flex;align-items:center;gap:10px;font-size:15px;color:var(--mute)}#photo img{width:52px;height:44px;object-fit:cover;border-radius:9px}#photo span{flex:1}
-#cam{background:var(--frame)}
+.pill,.sq{min-width:44px;height:44px;padding:0 16px;border-radius:22px;border:0;background:var(--soft2);font-weight:600;font-size:15px;white-space:nowrap;flex:none}
+.q{width:44px;height:44px;border:0;background:none;display:grid;place-items:center;flex:none;border-radius:50%}
+.q svg,.ic svg{width:22px;height:22px;fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#practice{flex:none;margin:0 14px;padding:7px 0 0;font-size:14px;color:var(--mute)}#practice b{color:var(--ink);font-weight:600}
+#add{display:flex;align-items:center;gap:8px;padding:6px 10px 6px 14px;font-size:14px;color:var(--mute);border-top:1px solid var(--line)}#add span{flex:1}.visit #add{display:none}
+details{margin-top:14px;font-size:15px}summary{min-height:44px;display:flex;align-items:center;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.page{flex:1;overflow-y:auto;padding:20px 22px 28px}
+h1,h2{font-weight:600;letter-spacing:-.03em;line-height:1.1;margin:6px 0 10px;text-wrap:balance}h1{font-size:32px}h2{font-size:24px}
+.page p,dialog p{margin:0 0 18px;color:var(--mute);text-wrap:pretty}.page p b{color:var(--ink);font-weight:600}
+form.box{display:grid;gap:14px}label{display:grid;gap:6px;font-weight:500;font-size:16px}
+.box input{height:52px;border-radius:14px;border:1px solid var(--line);background:var(--soft);padding:0 16px;width:100%;font-size:17px}
+.main{height:52px;border:0;border-radius:26px;background:var(--ink);color:var(--on);font-weight:600;width:100%;padding:0 24px}
+.link{min-height:44px;border:0;background:none;text-decoration:underline;text-underline-offset:3px;padding:0 4px;margin-right:12px;text-align:left}
+.err{color:var(--bad)!important;font-weight:500;margin:0!important}.err:empty{display:none}
+#talk{position:relative;flex:1;display:flex;flex-direction:column;min-height:0}
+#pc{flex:1.5;display:flex;flex-direction:column;min-height:0;background:var(--soft2);overflow:hidden}
+#chat{flex:1;display:flex;flex-direction:column;min-height:0;border-top:1px solid var(--line)}
+.big #chat,.typing #chat,.short header,.short #practice,.short #add,.asking #d-bar,.asking #tabs,#now{display:none}.nopc #tabs,.nopc #d-bar{visibility:hidden}.nopc #pc{background:var(--bg)}#talk:not(.nopc) #tabs:empty{display:none}.asking #pc{flex:.6}
+#log{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+#log:empty::before{content:"You can also ask me a question here, or send a photo with the camera button.";color:var(--mute);font-size:15px;margin:auto;max-width:30ch;text-align:center}
+.m{max-width:88%;align-self:flex-start;background:var(--soft);border-radius:18px;padding:9px 14px;font-size:16px;white-space:pre-wrap;overflow-wrap:anywhere;flex:none}
+.m.me{align-self:flex-end;background:var(--vi);color:#fff}.m.bad{background:var(--badbg);color:var(--bad)}
+.step{display:flex;align-items:center;gap:10px;background:none;color:var(--mute);padding:9px 2px}
+.step::before,.spin{content:"";width:16px;height:16px;border-radius:50%;border:2px solid var(--line);border-top-color:var(--vi);animation:sp .8s linear infinite;flex:none}
+#chips{display:flex;gap:8px;flex:none;flex-wrap:wrap}#chips button{min-height:44px;border:1px solid var(--line);border-radius:22px;background:var(--bg);font-weight:500;font-size:15px;padding:0 15px;flex:none}
+#chips.row{flex-wrap:nowrap;overflow-x:auto;margin:0 -14px;padding:0 14px;scrollbar-width:none}#chips.row::-webkit-scrollbar{display:none}
+#chips.yn button{flex:1;min-height:48px;border-radius:24px;border:0;background:var(--soft2);font-weight:600;font-size:16px;padding:0 6px}#chips.yn button:first-child{background:var(--ink);color:var(--on)}
+#ask{flex:none;display:flex;gap:4px;align-items:flex-end;margin:0 10px 10px;padding:3px;border:1px solid var(--line);border-radius:27px;background:var(--bg)}#ask:focus-within,#d-text:focus{outline:0;border-color:var(--focus);box-shadow:0 0 0 1px var(--focus)}
+#text{flex:1;resize:none;height:44px;max-height:130px;border:0;outline:0;background:none;padding:10px 4px;font-size:16px;line-height:24px}
+#text::placeholder,#d-text::placeholder,#d-url::placeholder{color:var(--mute);opacity:1;white-space:nowrap}
+.round{width:44px;height:44px;border:0;border-radius:50%;background:var(--ink);color:var(--on);display:flex;align-items:center;justify-content:center;gap:7px;flex:none}.round.stop{width:auto;border-radius:22px;padding:0 16px;font-weight:600;font-size:15px}
+#cam{background:none;color:var(--ink)}
+.dots{display:flex;gap:5px;align-items:center;min-height:42px}.dots span{font-size:15px;margin-left:5px;color:var(--mute)}.dots span:empty{display:none}.dots i{width:7px;height:7px;border-radius:50%;background:var(--mute);animation:b 1s infinite alternate}.dots i:nth-child(2){animation-delay:.2s}.dots i:nth-child(3){animation-delay:.4s}
+@keyframes b{to{opacity:.25}}@keyframes sp{to{transform:rotate(1turn)}}@keyframes fade{from{opacity:0}}@keyframes up{from{opacity:0;transform:translateY(24px)}}@keyframes hit{from{transform:scale(.5)}}
+#tabs{flex:none;min-height:48px;display:flex;gap:2px;padding:4px 4px 0;overflow-x:auto;scrollbar-width:none}#tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 1 180px;min-width:118px;height:44px;display:flex;align-items:center;border-radius:12px 12px 0 0;font-size:14px;color:var(--mute)}.tab.on{background:var(--bg);color:var(--ink)}
+.tab button{border:0;background:none;height:100%;padding:0}.tab button:first-child{flex:1;text-align:left;padding-left:14px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.tab button:last-child{width:44px;flex:none;color:var(--mute)}
+#newtab{flex:none;width:44px;height:44px;border:0;background:none;font-size:24px;font-weight:300;line-height:1}
+#d-bar{display:flex;align-items:center;flex:none;background:var(--bg);padding:3px 2px 5px;position:relative;border-bottom:1px solid var(--line)}#d-url{flex:1;height:44px;border:0;border-radius:22px;background:var(--soft);padding:0 15px;font-size:16px;margin:0 2px;text-overflow:ellipsis}
+.ic{width:44px;height:44px;border:0;background:none;display:grid;place-items:center;border-radius:14px;flex:none}.ic[aria-pressed=true]{background:var(--soft2)}
+#load{position:absolute;left:0;bottom:-1px;height:3px;width:100%;background:var(--vi);transform-origin:0 0;transform:scaleX(0);opacity:0;z-index:1}#load.on{opacity:1;transform:scaleX(.85);transition:transform 6s cubic-bezier(.1,.8,.2,1)}
+#stage{flex:1;min-height:0;position:relative;overflow:hidden;background:var(--bg);touch-action:none;display:grid;place-items:center;-webkit-user-select:none;user-select:none}
+#screen{position:absolute;left:0;top:0;transform-origin:0 0}
+.note{display:grid;justify-items:center;gap:6px;padding:16px 28px;text-align:center;max-width:380px}.note b{font-size:22px;font-weight:600;letter-spacing:-.025em;line-height:1.15}.note p{margin:0 0 12px;color:var(--mute);font-size:16px;text-wrap:balance}.note .main{width:auto;min-width:200px}.note .spin{width:26px;height:26px;margin-bottom:8px}
+#away{position:absolute;inset:0;z-index:2;display:grid;place-items:center;background:var(--bg);background:color-mix(in srgb,var(--bg) 92%,transparent);animation:fade .3s .5s backwards}
+#home{position:absolute;inset:0;overflow-y:auto;background:var(--bg);padding:18px 16px;touch-action:pan-y}
+#h-go{width:100%;height:50px;border:1px solid var(--line);border-radius:25px;background:var(--bg);text-align:left;padding:0 20px;color:var(--mute);font-size:16px}
+#h-sites{display:grid;grid-template-columns:repeat(4,1fr);gap:8px 4px;margin:16px 0 6px}#h-sites button{border:0;background:none;display:grid;justify-items:center;gap:6px;font-size:13px;padding:4px 0}#h-sites i{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:#fff;font:600 20px Figtree,sans-serif}#h-sites span{max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#h-clear{font-size:14px;color:var(--mute)}
+#ring{position:absolute;width:40px;height:40px;margin:-20px;border:3px solid var(--vi);background:#6a55f533;border-radius:50%;pointer-events:none;box-shadow:0 0 0 1.5px #fff;animation:hit .15s}
+#d-fit{position:absolute;right:10px;bottom:10px;background:#121214;color:#fff;box-shadow:0 0 0 1px #fff4}
+#d-type,#d-keys{flex:none;display:flex;gap:7px;padding:8px 8px 2px;background:var(--bg)}#d-type{border-top:1px solid var(--line)}#d-keys{padding:6px 8px 8px}#d-keys button{flex:1;padding:0 4px}#d-text{flex:1;height:46px;border:1px solid var(--line);border-radius:23px;background:var(--bg);padding:0 17px;font-size:17px}
+.big #now{flex:none;display:flex;align-items:center;gap:8px;padding:8px 10px;background:var(--bg);border-top:1px solid var(--line)}#now-t{flex:1;font-size:15px;line-height:1.3;color:var(--mute);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#photo{flex:none;display:flex;align-items:center;gap:10px;font-size:15px;color:var(--mute);padding:0 12px 8px}#photo img{width:44px;height:44px;object-fit:cover;border-radius:10px}#photo span{flex:1;line-height:1.3}
+dialog{border:0;padding:0;color:var(--ink);background:var(--bg);width:100%;max-width:560px;max-height:none;margin:auto auto 0;border-radius:24px 24px 0 0}dialog::backdrop{background:#0008}dialog[open]{animation:up .22s}
+#bye>div{padding:26px 22px calc(22px + env(safe-area-inset-bottom));display:grid;gap:10px}#bye p{margin:0 0 8px}.main.soft{background:var(--soft2);color:var(--ink)}
+#how{height:calc(100% - 24px - env(safe-area-inset-top))}#how>div{height:100%;overflow-y:auto;overscroll-behavior:contain;padding:0 22px calc(28px + env(safe-area-inset-bottom))}#how .hd{position:sticky;top:0;background:var(--bg);display:flex;align-items:center;justify-content:space-between;padding:14px 0 8px}#how .hd h2{margin:0}
+#how h3{font-size:17px;font-weight:600;margin:22px 0 4px}#how p,#how li{color:var(--mute);margin:0 0 8px;font-size:16px}#how ul{margin:0;padding-left:20px}
+#hint{position:absolute;inset:0;z-index:5;display:flex;flex-direction:inherit;background:#0009;animation:fade .25s}#hint>div{flex:1;display:grid;place-items:center;padding:12px}#hint>div:first-child{flex:1.5}#hint p{margin:0;width:100%;max-width:310px;display:grid;justify-items:center;gap:4px;padding:18px;border-radius:22px;border:1px solid var(--line);background:var(--bg);text-align:center;color:var(--mute);font-size:16px;line-height:1.35;text-wrap:balance}#hint b{font-size:20px;font-weight:600;letter-spacing:-.02em;color:var(--ink)}#hint .main{margin-top:10px;height:46px;width:auto;min-width:150px}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-@media(max-width:400px){#d-fwd{display:none}}
-@media(orientation:landscape) and (max-height:560px){#app{max-width:none}#talk{flex-direction:row}#pc{flex:1.6}}
-@media(max-width:350px){.logo{display:none}.pill{padding:0 12px}}
+@media(max-width:430px){#d-fwd{display:none}}
+@media(max-width:350px){.logo{display:none}}
+@media(orientation:landscape) and (min-width:520px) and (max-height:560px){#app{max-width:none}#talk{flex-direction:row}#pc{flex:64}#chat{flex:36;border:0;border-left:1px solid var(--line)}
+.talking header{position:absolute;z-index:3;top:env(safe-area-inset-top);right:env(safe-area-inset-right);width:calc((100% - env(safe-area-inset-left) - env(safe-area-inset-right))*.36);padding:0 6px 0 12px;gap:4px}.talking .logo,.talking #add,.talking header b{display:none}.talking #chat{padding-top:56px}
+.talking:has(.big,.typing) header,.tiny header{display:none}.tiny #chat{padding:0}.talking .pill{padding:0 13px}#hint>div{flex:36}#hint>div:first-child{flex:64}
+.big #pc{display:grid;grid-template:auto 1fr auto/minmax(0,2fr) minmax(0,3fr)}.big #stage,.big #now{grid-column:1/-1}.big #tabs{align-items:end}}
+@media(prefers-reduced-motion:reduce){*,::before,::backdrop{animation-duration:.01ms!important;transition:none!important}.dots i,.spin,.step::before{animation:none!important}}
 </style>
 </head>
 <body>
 <div id="app">
-<header><div class="logo"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M4 9V6a2 2 0 0 1 2-2h3M15 4h3a2 2 0 0 1 2 2v3M20 15v3a2 2 0 0 1-2 2h-3M9 20H6a2 2 0 0 1-2-2v-3"/><circle cx="12" cy="12" r="2.4" fill="#fff" stroke="none"/></svg></div>
-<div><b>Screen Buddy</b><small id="left"></small></div><button class="pill" id="d-leave" hidden>Leave</button><button class="pill" id="out" hidden>Sign out</button></header>
-<div id="practice" hidden>Practice version. The computer isn't open yet, and the answers are samples.</div>
+<header><div class="logo"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 32 32"><circle cx="16" cy="16" r="3.8" fill="#fff"/><path d="M7 12V10a3 3 0 0 1 3-3h2M20 7h2a3 3 0 0 1 3 3v2M25 20v2a3 3 0 0 1-3 3h-2M12 25h-2a3 3 0 0 1-3-3v-2" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/></svg></div>
+<div><b>Screen Buddy</b><small id="left"></small></div><button class="q" id="help" aria-label="How this works"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.6 2.6c-.8.4-1.2.9-1.2 1.7M12 16.6h.01"/></svg></button><button class="pill" id="d-leave" hidden>Leave</button><button class="pill" id="out" hidden>Sign out</button></header>
 <div id="add" hidden><span id="add-t"></span><button class="pill" id="add-go" hidden>Add</button><button class="pill" id="add-no" aria-label="Close">✕</button></div>
 
 <section class="page" id="v-age" hidden><h1>When were you born?</h1><p>We ask everyone. We don't save the date.</p>
@@ -99,30 +117,44 @@ button:disabled{opacity:.55;cursor:default}
 <p>Leave out names, faces, addresses and passwords. This isn't for children under 13. The AI can be wrong, so check anything important.</p>
 <p>To delete your account, write to screenbuddy220@gmail.com.</p></details></section>
 
-<section class="page" id="v-plan" hidden><h1>You need the Mobile plan</h1><p>You get a computer of ours to control from your phone, and Screen Buddy to do things on it when you ask. Under 18? A parent or guardian has to be the one who pays.</p><p><b style="color:#fff">It isn't open yet.</b></p><button class="main" id="recheck">Check my account again</button></section>
+<section class="page" id="v-plan" hidden><h1>The Mobile plan isn't open yet</h1><p>This page is part of that plan. When it opens, you get a computer of ours to control from your phone, and Screen Buddy to do things on it when you ask. Under 18? A parent or guardian has to be the one who pays.</p><button class="main" id="recheck">Check my account again</button></section>
 
 <main id="talk" hidden>
 <h1 class="vh">Your computer and Screen Buddy</h1>
 <section id="pc" aria-label="Your computer">
 <div id="tabs"></div>
 <form id="d-bar"><button type="button" class="ic" id="d-back" aria-label="Back"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button type="button" class="ic" id="d-fwd" aria-label="Forward"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><button type="button" class="ic" id="d-re" aria-label="Reload"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 6.3M20 5v6h-6"/></svg></button><input id="d-url" aria-label="Web address or Google search" placeholder="Search Google" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" enterkeyhint="go"><button type="button" class="ic" id="d-kb" aria-pressed="false" aria-label="Keyboard"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M6 9.5h.01M10 9.5h.01M14 9.5h.01M18 9.5h.01M7.5 15h9"/></svg></button><button type="button" class="ic" id="d-big" aria-pressed="false" aria-label="Bigger screen"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg></button><div id="load"></div></form>
-<div id="stage"><div id="d-wait"><p id="d-why" role="status"></p><button class="main" id="d-open" hidden>Start my computer</button></div><canvas id="screen" aria-label="The computer's screen" hidden></canvas><div id="ring" hidden></div><div id="home" hidden><button id="h-go">Search Google or type a URL</button><div id="h-sites"></div><button class="link" id="h-clear" hidden>Clear the sites I use</button></div></div>
-<form id="d-type" hidden><input id="d-text" maxlength="2000" autocomplete="off" aria-label="Type on the computer" placeholder="Type on the computer"><button class="round" id="d-send" aria-label="Type it"></button></form>
-<div id="d-keys" hidden><button class="sq" data-key="enter">Enter</button><button class="sq" data-key="backspace">Delete</button><button class="sq" data-key="tab">Next</button><button class="sq" id="d-done">Chat</button></div>
+<div id="stage"><div id="d-wait" class="note"><span class="spin" id="d-spin"></span><div role="status"><b id="d-head"></b><p id="d-why"></p></div><button class="main" id="d-open" hidden></button></div><canvas id="screen" aria-label="The computer's screen" hidden></canvas><div id="ring" hidden></div><div id="home" hidden><button id="h-go">Search or type a website</button><div id="h-sites"></div><button class="link" id="h-clear" hidden>Clear the sites I use</button></div><button class="sq" id="d-fit" hidden>Zoom out</button><div id="away" hidden><div class="note"><span class="spin"></span><div role="status"><b>Connection lost</b><p>It comes back by itself, so just wait. Your open pages are kept for 2 minutes.</p></div><button class="sq" id="away-end">End the visit instead</button></div></div></div>
+<form id="d-type" hidden><input id="d-text" maxlength="2000" autocomplete="off" aria-label="Type on the computer" placeholder="Type here, then press the arrow" enterkeyhint="send" autocapitalize="off"><button class="round" id="d-send" aria-label="Type it"></button></form>
+<div id="d-keys" hidden><button class="sq" data-key="enter">Enter</button><button class="sq" data-key="backspace">Delete</button><button class="sq" data-key="tab">Next box</button><button class="sq" id="d-done">Done</button></div>
+<div id="now"><span id="now-t"></span><button class="sq" id="now-stop" hidden>Stop</button><button class="sq" id="now-chat">Open chat</button></div>
 </section>
 <section id="chat" aria-label="Screen Buddy">
+<div id="practice" hidden><b>Practice version.</b> The computer isn't open yet, and answers are samples.</div>
 <div id="log" role="log" aria-label="Chat"></div>
 <div id="photo" hidden><img id="pic" alt="Your photo"><span>We're talking about this photo</span><button class="sq" id="unpic">Done with it</button></div>
 <input id="file" type="file" accept="image/*" hidden>
-<form id="ask"><button type="button" class="round" id="cam" aria-label="Send a photo"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M8.5 5l1.5-2h4l1.5 2H20a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><circle cx="12" cy="12.5" r="4"/></svg></button><textarea id="text" rows="1" maxlength="2000" aria-label="Tell Screen Buddy" placeholder="Tell me what to do"></textarea><button class="round" id="send" aria-label="Send"></button></form>
+<form id="ask"><button type="button" class="round" id="cam" aria-label="Send a photo"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M8.5 5l1.5-2h4l1.5 2H20a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><circle cx="12" cy="12.5" r="4"/></svg></button><textarea id="text" rows="1" maxlength="2000" aria-label="Tell Screen Buddy" placeholder="Tell me what to do"></textarea><button class="round" id="send" aria-label="Send"></button></form>
 </section>
+<div id="hint" role="dialog" aria-label="Two things to know" hidden><div><p><b>This is a computer</b><span>Tap it, type on it and open websites yourself.</span></p></div><div><p><b>This is Screen Buddy</b><span>Tell it what you want, and it does it on the computer.</span><button class="main" id="hint-ok">Got it</button></p></div></div>
 </main>
 </div>
+<dialog id="bye" aria-labelledby="bye-h"><div><h2 id="bye-h">End this visit?</h2><p>Everything on the computer gets wiped: open pages, anything you signed in to, and this chat.</p><button class="main" id="bye-yes">End and wipe it</button><button class="main soft" id="bye-no">Stay</button></div></dialog>
+<dialog id="how" aria-labelledby="how-h"><div><div class="hd"><h2 id="how-h">How this works</h2><button class="pill" id="how-ok">Close</button></div>
+<h3>The computer</h3><p>The top part of your phone shows one of our own computers. Tap it like a phone page, type on it, and pinch to zoom. A visit lasts up to 30 minutes, and it ends after 5 minutes with nothing happening.</p>
+<h3>Screen Buddy</h3><p>Tell it what you want in normal words, like "find an easy pancake recipe". It does it on the computer while you watch, and you can press Stop any time. It's an AI and it can be wrong, so check anything important.</p>
+<p>It asks you before it presses things like Buy, Send or Delete. It never types passwords. You type those yourself.</p>
+<h3>For school</h3><p>Send a photo with the camera button. It can explain it, quiz you, or check work you did. It won't do or hand in your homework.</p>
+<h3>What gets wiped</h3><p>When you leave, everything on the computer is wiped: pages, sign-ins and what you typed. The same happens 2 minutes after your phone loses the connection. Photos, and what you ask about them, are wiped within minutes.</p>
+<h3>What can be seen</h3><ul><li>What you open and type, passwords too, passes through our computer. We don't record it.</li><li>Websites see what you do on them, as usual, and they see our internet address, not yours.</li><li>The company that carries the connection between your phone and our computer could see it too.</li><li>Don't use it for banking, or anything you wouldn't do on a borrowed computer.</li></ul>
+<h3>What doesn't work</h3><ul><li>School websites, and signing in to Google or Microsoft</li><li>Sound. Videos play without it for now.</li><li>Downloading or uploading files</li></ul>
+</div></dialog>
 <script>
 {
 const URL_ = window.SB_URL || 'https://pfcvionimfqwdruajvom.supabase.co', KEY = 'sb_publishable_HnLHk8xqq3Ugrbf_AQo-gw_TnMOVmfH';
 const $ = id => document.getElementById(id);
-const ICON = { send: '<path d="M12 20V5M5 11l7-7 7 7"/>', stop: '<rect x="7" y="7" width="10" height="10" fill="#fff"/>' };
+const ICON = { send: '<path d="M12 20V5M5 11l7-7 7 7"/>', stop: '<rect x="7" y="7" width="10" height="10" fill="currentColor"/>' };
+const TRY = ['Find an easy pancake recipe', 'Show me funny dog videos', 'Find a birthday gift under $20', 'Compare prices for running shoes'];
 const POPULAR = [['YouTube','youtube.com','#e0342b'],['Google','google.com','#3b78e7'],['Amazon','amazon.com','#1f2a3a'],['Wikipedia','wikipedia.org','#4d5566'],['Reddit','reddit.com','#e2501f'],['Maps','google.com/maps','#23884a'],['ESPN','espn.com','#b3172b'],['eBay','ebay.com','#7a3fc4']];
 const store = { get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }, set(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
 // LIVE false = practice: no sign-in, nothing leaves the phone. Opening phone?real once switches this phone to the real AI, for testing; phone?practice
@@ -165,26 +197,27 @@ async function token() {
 
 function show(v) {
   for (const x of ['age', 'young', 'in', 'plan']) $('v-' + x).hidden = x !== v;
-  $('talk').hidden = v !== 'talk'; top_();
+  $('talk').hidden = v !== 'talk'; $('app').classList.toggle('talking', v === 'talk'); top_();
   if (v !== 'talk') $('left').textContent = '';
 }
 // Leave while a computer is on, Sign out when none is.
-const top_ = () => { $('d-leave').hidden = !ws; $('out').hidden = !me || !!ws; };
+const top_ = () => { $('d-leave').hidden = !ws; $('out').hidden = !me || !!ws; $('app').classList.toggle('visit', !!ws || !$('d-spin').hidden); };
 const leftText = n => { $('left').textContent = `${n} answers left`; };
 async function start() {
-  if (!LIVE) { $('practice').hidden = false; show('talk'); $('left').textContent = 'Ready'; return off("This is where you see the computer. You tap it, type on it and open websites, like a real one.", false); }
+  if (!LIVE) { $('practice').hidden = false; show('talk'); off(''); $('left').textContent = 'Practice'; $('talk').classList.remove('nopc'); $('d-wait').hidden = true; $('home').hidden = false; sites(); for (const b of ['d-back', 'd-fwd', 'd-re', 'd-kb']) $(b).disabled = true; tryThese(); return hint(); }
   if (young) return show('young');
   if (!me && !store.get('sb-age')) return show('age');
   if (!me) return form('in');
+  if ($('v-plan').hidden) { show('talk'); off('Checking your account…', false, 'One moment'); }
   try {
     const d = await call('/functions/v1/phone', { method: 'GET', token: await token() });
     if (!d.plan) return show('plan');
     show('talk'); leftText(d.left);
     if (d.desk) return open_();
-    off("Your computer is offline right now. The PC it runs on may be off."); if (!d.open) $('left').textContent = 'Offline right now';
+    off("It runs on a PC of ours, and that PC may be off. Try again later.", true, "The computer is off right now", 'Check again'); if (!d.open) $('left').textContent = 'Offline right now';
   } catch (e) {
     if (e.code === 'signin') return signOut(e.message);
-    show('talk'); $('left').textContent = 'Not connected'; off(e.message);
+    show('talk'); sorry(e); $('left').textContent = 'Not connected';
   }
 }
 function signOut(why) { me = null; store.set('sb-top', null); store.set('sb-in', null); close_(); fresh(); form('in'); err('f-in', why || ''); }
@@ -254,12 +287,13 @@ $('add-go').onclick = () => { install.prompt(); $('add').hidden = true; };
 $('add-no').onclick = () => { store.set('sb-add', 1); $('add').hidden = true; };
 $('recheck').onclick = start; $('out').onclick = () => { if (me) call('/auth/v1/logout', { token: me.a, body: {} }).catch(() => {}); signOut(); };
 
-function bubble(t, who = '') { const d = document.createElement('div'); d.className = 'm ' + who; d.textContent = t; $('log').append(d); down(); return d; }
+function bubble(t, who = '') { const d = document.createElement('div'); d.className = 'm ' + who; d.textContent = t; $('log').append(d); down(); if (who !== 'me') $('now-t').textContent = t; return d; }
 const down = () => { $('log').scrollTop = $('log').scrollHeight; };
-function chips(list) { $('chips')?.remove(); if (!list.length) return; const d = document.createElement('div'); d.id = 'chips'; for (const [t, go] of list) { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.onclick = go; d.append(b); } $('log').append(d); down(); }
+function chips(list, look = '') { $('chips')?.remove(); if (!list.length) return; const d = document.createElement('div'); d.id = 'chips'; d.className = look; for (const [t, go] of list) { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.onclick = go; d.append(b); } $('log').append(d); down(); }
 const three = () => chips([['Explain it', () => ask('explain', 'Explain it')], ['Quiz me', () => ask('quiz', 'Quiz me')], ['Check my work', () => ask('check', 'Check my work')]]);
+const tryThese = () => chips(TRY.map(t => [t, () => { $('text').value = t; $('send').click(); }]), 'row');
 const wait = t => { const w = $('log').querySelector('.dots span'); if (w) w.textContent = t; };
-function sending(on) { $('send').classList.toggle('stop', on); $('send').setAttribute('aria-label', on ? 'Stop' : 'Send'); $('send').innerHTML = `<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">${ICON[on ? 'stop' : 'send']}</svg>`; }
+function sending(on) { $('send').classList.toggle('stop', on); $('send').setAttribute('aria-label', on ? 'Stop' : 'Send'); $('send').innerHTML = `<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">${ICON[on ? 'stop' : 'send']}</svg>${on ? 'Stop' : ''}`; $('now-stop').hidden = !on; $('text').placeholder = asked === 'ask' ? 'Type your answer' : 'Tell me what to do'; }
 function unphoto() { round++; busy?.abort(); busy = null; talk = []; photo = ''; chips([]); $('log').querySelector('.dots')?.remove(); $('file').value = ''; $('photo').hidden = true; sending(working); }
 function fresh() { unphoto(); $('log').replaceChildren(); $('text').value = ''; grow(); }
 $('unpic').onclick = unphoto;
@@ -323,7 +357,7 @@ async function ask(kind, words) {
   } catch (e) { if (mine !== round) return; failed = e; talk.pop(); dots.remove(); }
   busy = null; sending(false);
   if (!failed) {
-    if (photo && kind !== 'quiz') three();
+    if (photo && kind !== 'quiz') three(); else if (!LIVE) tryThese();
     $('log').scrollTop += said.getBoundingClientRect().top - $('log').getBoundingClientRect().top - 12; // a long answer is read from its first line
     return;
   }
@@ -333,7 +367,7 @@ async function ask(kind, words) {
   bubble(failed.message, 'bad');
   if (failed.code !== 'limit') chips([['Try again', () => { b.remove(); $('log').querySelectorAll('.bad').forEach(x => x.remove()); ask(kind, words); }]]);
 }
-const grow = () => { const t = $('text'); t.style.height = '48px'; if (t.scrollHeight > 50) t.style.height = Math.min(130, t.scrollHeight) + 'px'; };
+const grow = () => { const t = $('text'); t.style.height = '44px'; if (t.scrollHeight > 46) t.style.height = Math.min(130, t.scrollHeight) + 'px'; };
 $('text').oninput = grow;
 $('text').onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && matchMedia('(pointer:fine)').matches) { e.preventDefault(); $('ask').requestSubmit(); } };
 $('ask').onsubmit = e => {
@@ -342,10 +376,11 @@ $('ask').onsubmit = e => {
   if (working && !asked) { tell({ k: 'stop' }); idle(); return bubble('Stopped.'); }
   const t = $('text').value.trim(); if (!t) return $('text').focus();
   $('text').value = ''; grow();
+  if (!photo && again && ws?.readyState !== 1) { $('text').value = t; return bubble("The computer is still coming back. Send that again in a moment.", 'bad'); }
   if (photo || !again) return ask('ask', t); // about the photo, or a plain question when no computer is on
   bubble(t, 'me');
   if (asked) { asked = ''; chips([]); sending(true); tell({ k: 'answer', t }); return step('Going on…'); }
-  working = true; sending(true); tell({ k: 'tell', t }); step('Looking at the screen…');
+  chips([]); working = true; sending(true); tell({ k: 'tell', t }); step('Looking at the screen…');
 };
 
 // The computer: its picture comes in over one connection, and taps, typing and orders go out on it. Closing the connection wipes the computer.
@@ -353,30 +388,52 @@ let ws = null, again = '', until = 0, left_ = 0, at_ = '', asked = '', working =
 const g = $('screen').getContext('2d'), tell = o => { if (ws?.readyState === 1) ws.send(JSON.stringify(o)); };
 function step(t) { $('log').querySelector('.step')?.remove(); if (t) bubble(t, 'step'); } // what Screen Buddy is doing right now: one bubble that keeps changing
 function idle() { working = false; asked = ''; step(''); if (!photo) chips([]); sending(!!busy); }
-function off(why, again = true) { $('screen').hidden = $('ring').hidden = $('home').hidden = true; $('load').className = ''; tabs([]); clearInterval(left_); if (me) $('left').textContent = ''; $('d-wait').hidden = false; $('d-why').textContent = why; $('d-url').value = ''; $('d-open').hidden = !again; typing(false); top_(); }
+function off(why, again = true, head = 'Your visit is over', button = 'Start a new visit') { clearTimeout(slow); away(false); $('talk').classList.add('nopc'); $('d-head').textContent = head; $('d-open').textContent = button; $('d-spin').hidden = again; big(false); $('screen').hidden = $('ring').hidden = $('home').hidden = true; $('load').className = ''; tabs([]); clearInterval(left_); if (me) $('left').textContent = ''; $('d-wait').hidden = false; $('d-why').textContent = why; $('d-url').value = ''; $('d-open').hidden = !again; typing(false); top_(); }
 function typing(on, secret) {
-  $('talk').classList.toggle('typing', on); $('d-kb').setAttribute('aria-pressed', on); $('d-type').hidden = $('d-keys').hidden = !on;
+  $('talk').classList.toggle('typing', on); $('d-kb').setAttribute('aria-pressed', on); $('d-type').hidden = $('d-keys').hidden = !on; $('d-text').placeholder = on && secret ? 'Type your password, then the arrow' : 'Type here, then press the arrow';
   $('d-text').type = on && secret ? 'password' : 'text'; $('d-text').value = ''; place();
 }
 function fit() { const c = $('screen'), s = $('stage'); return c.width ? s.clientWidth / c.width : 1; } // as wide as the phone; what doesn't fit below is reached by dragging
 function place() {
   const c = $('screen'), s = $('stage'), k = fit() * zoom, w = c.width * k, h = c.height * k;
   px = w <= s.clientWidth ? (s.clientWidth - w) / 2 : Math.min(0, Math.max(s.clientWidth - w, px)); py = h <= s.clientHeight ? 0 : Math.min(0, Math.max(s.clientHeight - h, py));
+  $('d-fit').hidden = c.hidden || zoom < 1.05;
   c.style.transform = `translate(${px}px,${py}px) scale(${k})`;
 }
-new ResizeObserver(place).observe($('stage'));
+// Typing makes room for the keyboard, so keep the spot they tapped in the middle of what's left.
+let tapY = 0;
+$('stage').addEventListener('pointerup', e => { if (e.target === $('screen')) { const b = e.target.getBoundingClientRect(); tapY = (e.clientY - b.top) / b.height; } }, true);
+new ResizeObserver(() => { $('ring').hidden = true; if ($('talk').classList.contains('typing')) py = $('stage').clientHeight / 2 - tapY * $('screen').height * fit() * zoom; place(); }).observe($('stage'));
+$('d-fit').onclick = () => { zoom = 1; place(); };
 function close_() { const w = ws; tell({ k: 'bye' }); ws = null; again = at_ = ''; clearInterval(pulse); w?.close(); idle(); }
-function leave(why) { close_(); off(why); }
-$('d-leave').onclick = () => { fresh(); leave('The computer is closed and wiped.'); };
+function leave(why, head, button) { close_(); off(why, true, head, button); }
+let slow = 0;
+function away(on) { if (on && working) bubble('The connection dropped, so I stopped. Tell me to go on when it\'s back.'); $('away').hidden = !on; }
+function sorry(e) { // what went wrong, in a title and one button
+  const [head, button] = e.code === 'busy' ? ['The computer is in use', 'Try again'] : e.code === 'offline' ? e.status ? ['The computer is off right now', 'Check again'] : ["You're not connected", 'Try again'] : ["That didn't work", 'Try again'];
+  off(e.message, true, head, button);
+}
+function hint() { if (store.get('sb-hint')) return; $('hint').hidden = false; $('pc').inert = $('chat').inert = true; $('hint-ok').focus({ preventScroll: true }); }
+$('hint').onclick = () => { store.set('sb-hint', 1); $('hint').hidden = true; $('pc').inert = $('chat').inert = false; };
+$('hint').onkeydown = e => { if (e.key === 'Escape') $('hint').click(); };
+$('help').onclick = () => $('how').showModal(); $('how-ok').onclick = () => $('how').close(); $('bye-no').onclick = () => $('bye').close();
+for (const d of [$('how'), $('bye')]) d.onclick = e => { if (e.target === d) d.close(); };
+$('away-end').onclick = () => $('bye-yes').click();
+$('now-chat').onclick = () => big(false); $('now-stop').onclick = () => $('send').click();
+$('d-leave').onclick = () => $('bye').showModal();
+$('bye-yes').onclick = () => { $('bye').close(); fresh(); leave('The computer is closed, and everything on it is wiped.', 'All done'); };
 $('d-open').onclick = () => start();
 function size() { const s = $('stage'), w = Math.round(Math.min(1280, Math.max(600, s.clientWidth * 1.5))); return { w, h: Math.round(Math.min(1400, Math.max(400, w * s.clientHeight / s.clientWidth))) }; }
 async function open_() {
-  close_(); off('Starting your computer…', false); zoom = 1; if (!photo) talk = [];
+  close_(); off('Finding your computer…', false, 'Starting'); zoom = 1; if (!photo) talk = [];
+  slow = setTimeout(() => { $('d-why').textContent = "This is taking longer than usual. You can keep waiting."; $('d-open').textContent = 'Start again'; $('d-open').hidden = false; }, 20000);
   try {
     const d = await call('/functions/v1/phone?desk', { token: await token() });
     if ($('talk').hidden || ws) return;
-    join((window.SB_DESK || d.url).replace(/^http/, 'ws') + '/desk', { ticket: d.ticket, v: 2, ...size() });
-  } catch (e) { if (e.code === 'signin') return signOut(e.message); leave(e.message); }
+    const n = size(); sized = n.w + 'x' + n.h;
+    join((window.SB_DESK || d.url).replace(/^http/, 'ws') + '/desk', { ticket: d.ticket, v: 2, ...n });
+    $('d-why').textContent = 'Connecting to it…'; ws.addEventListener('open', () => { $('d-why').textContent = 'Almost there. Opening the internet…'; });
+  } catch (e) { if (e.code === 'signin') return signOut(e.message); close_(); sorry(e); }
 }
 function join(url, hello) {
   const mine = ws = new WebSocket(url); mine.binaryType = 'blob'; top_();
@@ -391,15 +448,16 @@ function join(url, hello) {
     }
     const m = JSON.parse(e.data); heard = true;
     if (m.k === 'ready') {
-      again = m.again; until = Date.now() + m.minutes * 60000; $('d-wait').hidden = true; $('home').hidden = false; sites();
+      clearTimeout(slow); $('talk').classList.remove('nopc'); again = m.again; until = Date.now() + m.minutes * 60000; $('d-wait').hidden = true; $('home').hidden = false; sites();
       const tick = () => { $('left').textContent = `${Math.max(0, Math.ceil((until - Date.now()) / 60000))} min left`; }; tick(); left_ = setInterval(tick, 5000);
-      bubble("This computer is yours. Use its screen like any computer, or tell me what to do and watch me do it. It's wiped when you leave. School sites don't open here.");
+      bubble("This computer is yours until you leave. Use it yourself, or tell me what to do:"); tryThese(); hint();
     }
     else if (m.k === 'page') {
       if (document.activeElement !== $('d-url')) $('d-url').value = m.url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
       $('home').hidden = !!m.url || !m.tabs; if (m.url !== at_) { if (m.url) visited(m.url); at_ = m.url; } if (m.tabs) tabs(m.tabs);
       if (!m.url) sites();
     }
+    else if (m.k === 'back') away(false);
     else if (m.k === 'load') $('load').className = m.on ? 'on' : '';
     else if (m.k === 'focus') { typing(m.on, m.secret); if (m.on) $('d-text').focus(); }
     else if (m.k === 'step') { if (!working) return; step(m.t); if (m.x != null) { const k = fit() * zoom, r = $('ring'); py = $('stage').clientHeight / 2 - m.y * $('screen').height * k; px = $('stage').clientWidth / 2 - m.x * $('screen').width * k; place(); r.style.left = px + m.x * $('screen').width * k + 'px'; r.style.top = py + m.y * $('screen').height * k + 'px'; ringOn(1200); } }
@@ -407,7 +465,7 @@ function join(url, hello) {
     else if (m.k === 'ok' || m.k === 'ask') {
       if (!working) return; // they pressed Stop just before this came
       step(''); typing(false); big(false); asked = m.k; sending(false); bubble(m.t);
-      if (m.k === 'ok') chips([['Yes', 'yes'], ['No', 'no']].map(([t, k]) => [t, () => { asked = ''; chips([]); bubble(t, 'me'); tell({ k }); sending(true); step('Going on…'); }]));
+      if (m.k === 'ok') chips([[/^Can I press/.test(m.t) ? 'Yes, press it' : /^Can I send/.test(m.t) ? 'Yes, send it' : 'Yes, go ahead', 'yes'], ["No, don't", 'no']].map(([t, k]) => [t, () => { asked = ''; chips([]); bubble(t, 'me'); tell({ k }); sending(true); step('Going on…'); }]), 'yn');
     }
     else if (m.k === 'idle') idle();
     else if (m.k === 'end') leave(m.t);
@@ -415,8 +473,9 @@ function join(url, hello) {
   // Phones drop connections when they lock or switch apps. The computer waits 2 minutes, so keep knocking for that long.
   mine.onclose = () => {
     if (mine !== ws) return;
+    if (again) away(true);
     idle();
-    if (!again) return leave('The computer lost its connection, so it was closed and wiped.');
+    if (!again) return leave('The computer lost its connection, so it was closed and wiped.', 'Connection lost', 'Start again');
     if (heard) lost = Date.now();
     if (Date.now() - lost > 125000) return leave('You were away for a while, so the computer was closed and wiped.');
     $('left').textContent = 'Reconnecting…';
@@ -450,7 +509,7 @@ function sites() {
 }
 $('h-clear').onclick = () => { store.set('sb-top', null); sites(); };
 $('h-go').onclick = () => $('d-url').focus();
-function go(t) { tell({ k: 'go', t }); $('load').className = 'on'; }
+function go(t) { if (!LIVE) return bubble(`In the real one, this opens ${t} on the computer.`); $('d-url').value = t; tell({ k: 'go', t }); $('load').className = 'on'; }
 function big(on) { $('talk').classList.toggle('big', on); $('d-big').setAttribute('aria-pressed', on); }
 $('d-big').onclick = () => { typing(false); big(!$('talk').classList.contains('big')); };
 // The computer's screen takes the shape of the space it has. Not while a keyboard is up, or every tap would redraw the page.
@@ -462,9 +521,9 @@ $('d-back').onclick = () => tell({ k: 'back' }); $('d-fwd').onclick = () => tell
 $('d-kb').onclick = () => { const on = !$('talk').classList.contains('typing') && !!ws; typing(on); if (on) $('d-text').focus(); }; $('d-done').onclick = () => typing(false);
 for (const b of $('d-keys').querySelectorAll('[data-key]')) b.onclick = () => tell({ k: 'key', t: b.dataset.key });
 $('d-type').onsubmit = e => { e.preventDefault(); const t = $('d-text').value; if (t) tell({ k: 'text', t }); $('d-text').value = ''; };
-$('d-send').innerHTML = '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">' + ICON.send + '</svg>';
+$('d-send').innerHTML = '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">' + ICON.send + '</svg>';
 // The phone's keyboard covers the page on an iPhone, so fit everything into what is left above it.
-const room = () => { const v = window.visualViewport; if (!v || v.scale > 1.01) return; $('app').style.height = v.height + 'px'; $('app').classList.toggle('short', v.height < 480); $('talk').classList.toggle('asking', v.height < 480 && document.activeElement === $('text')); scrollTo(0, 0); down(); };
+const room = () => { const v = window.visualViewport; if (!v || v.scale > 1.01) return; $('app').style.height = v.height + 'px'; $('app').classList.toggle('short', v.height < 480 && v.width < 520); $('app').classList.toggle('tiny', v.height < 260); $('talk').classList.toggle('asking', v.height < 480 && v.width < 520 && document.activeElement === $('text')); scrollTo(0, 0); down(); };
 window.visualViewport?.addEventListener('resize', room); $('text').addEventListener('focus', room); $('text').addEventListener('blur', room);
 { // One finger: tap, or drag to scroll (or to move around when zoomed in). Two fingers: zoom.
   const on = new Map(), s = $('screen'); let from = null, moved = false, gap = 0;
