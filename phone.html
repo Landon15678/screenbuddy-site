@@ -125,7 +125,7 @@ dialog{border:0;padding:0;color:var(--ink);background:var(--bg);width:100%;max-w
 <div id="tabs"></div>
 <form id="d-bar"><button type="button" class="ic" id="d-back" aria-label="Back"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button type="button" class="ic" id="d-fwd" aria-label="Forward"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><button type="button" class="ic" id="d-re" aria-label="Reload"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 6.3M20 5v6h-6"/></svg></button><input id="d-url" aria-label="Web address or Google search" placeholder="Search Google" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" enterkeyhint="go"><button type="button" class="ic" id="d-kb" aria-pressed="false" aria-label="Keyboard"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M6 9.5h.01M10 9.5h.01M14 9.5h.01M18 9.5h.01M7.5 15h9"/></svg></button><button type="button" class="ic" id="d-big" aria-pressed="false" aria-label="Bigger screen"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg></button><div id="load"></div></form>
 <div id="stage"><div id="d-wait" class="note"><span class="spin" id="d-spin"></span><div role="status"><b id="d-head"></b><p id="d-why"></p></div><button class="main" id="d-open" hidden></button></div><canvas id="screen" aria-label="The computer's screen" hidden></canvas><div id="ring" hidden></div><div id="home" hidden><button id="h-go">Search or type a website</button><div id="h-sites"></div><button class="link" id="h-clear" hidden>Clear the sites I use</button></div><button class="sq" id="d-fit" hidden>Zoom out</button><div id="away" hidden><div class="note"><span class="spin"></span><div role="status"><b>Connection lost</b><p>It comes back by itself, so just wait. Your open pages are kept for 2 minutes.</p></div><button class="sq" id="away-end">End the visit instead</button></div></div></div>
-<form id="d-type" hidden><input id="d-text" maxlength="2000" autocomplete="off" aria-label="Type on the computer" placeholder="Type here, then press the arrow" enterkeyhint="send" autocapitalize="off"><button class="round" id="d-send" aria-label="Type it"></button></form>
+<form id="d-type" hidden><input id="d-text" maxlength="2000" autocomplete="off" aria-label="Type on the computer" placeholder="Type on the computer" enterkeyhint="send" autocapitalize="off"><button class="round" id="d-send" aria-label="Enter"></button></form>
 <div id="d-keys" hidden><button class="sq" data-key="enter">Enter</button><button class="sq" data-key="backspace">Delete</button><button class="sq" data-key="tab">Next box</button><button class="sq" id="d-done">Done</button></div>
 <div id="now"><span id="now-t"></span><button class="sq" id="now-stop" hidden>Stop</button><button class="sq" id="now-chat">Open chat</button></div>
 </section>
@@ -390,7 +390,7 @@ function step(t) { $('log').querySelector('.step')?.remove(); if (t) bubble(t, '
 function idle() { working = false; asked = ''; step(''); if (!photo) chips([]); sending(!!busy); }
 function off(why, again = true, head = 'Your visit is over', button = 'Start a new visit') { clearTimeout(slow); away(false); $('talk').classList.add('nopc'); $('d-head').textContent = head; $('d-open').textContent = button; $('d-spin').hidden = again; big(false); $('screen').hidden = $('ring').hidden = $('home').hidden = true; $('load').className = ''; tabs([]); clearInterval(left_); if (me) $('left').textContent = ''; $('d-wait').hidden = false; $('d-why').textContent = why; $('d-url').value = ''; $('d-open').hidden = !again; typing(false); top_(); }
 function typing(on, secret) {
-  $('talk').classList.toggle('typing', on); $('d-kb').setAttribute('aria-pressed', on); $('d-type').hidden = $('d-keys').hidden = !on; $('d-text').placeholder = on && secret ? 'Type your password, then the arrow' : 'Type here, then press the arrow';
+  $('talk').classList.toggle('typing', on); $('d-kb').setAttribute('aria-pressed', on); $('d-type').hidden = $('d-keys').hidden = !on; $('d-text').placeholder = on && secret ? 'Type your password' : 'Type on the computer';
   $('d-text').type = on && secret ? 'password' : 'text'; $('d-text').value = ''; place();
 }
 function fit() { const c = $('screen'), s = $('stage'); return c.width ? s.clientWidth / c.width : 1; } // as wide as the phone; what doesn't fit below is reached by dragging
@@ -431,20 +431,44 @@ async function open_() {
     const d = await call('/functions/v1/phone?desk', { token: await token() });
     if ($('talk').hidden || ws) return;
     const n = size(); sized = n.w + 'x' + n.h;
-    join((window.SB_DESK || d.url).replace(/^http/, 'ws') + '/desk', { ticket: d.ticket, v: 2, ...n });
+    join((window.SB_DESK || d.url).replace(/^http/, 'ws') + '/desk', { ticket: d.ticket, v: 2, video: !!window.VideoDecoder, ...n });
     $('d-why').textContent = 'Connecting to it…'; ws.addEventListener('open', () => { $('d-why').textContent = 'Almost there. Opening the internet…'; });
   } catch (e) { if (e.code === 'signin') return signOut(e.message); close_(); sorry(e); }
 }
+// Plays one H.264 stream: give it a message, get its picture. A picture that takes a second is a player that holds them back, which is no use here.
+function player() {
+  const waiting = [], p = new VideoDecoder({ output: f => { const ok = waiting.shift(); ok ? ok(f) : f.close(); }, error() {} });
+  return b => new Promise((ok, no) => {
+    if (b[0] & 1) p.configure({ codec: 'avc1.' + [b[10], b[11], b[12]].map(x => x.toString(16).padStart(2, '0')).join(''), optimizeForLatency: true });
+    p.decode(new EncodedVideoChunk({ type: b[0] & 1 ? 'key' : 'delta', timestamp: performance.now() * 1000, data: b.subarray(5) }));
+    waiting.push(ok); setTimeout(no, 1000);
+  });
+}
+function draw(f, top, low, part) { // part: a small picture for only some rows. The rest of the screen stays sharp
+  const c = $('screen'), w = f.displayWidth || f.width, h = f.displayHeight || f.height, W = part ? w * 2 : w, H = part ? h * 2 : h;
+  if (c.width !== W || c.height !== H) { const was = c.width; c.width = W; c.height = H; if (!was) zoom = 1; top = 0; low = h; }
+  part ? g.drawImage(f, 0, top, w, low - top, 0, top * 2, W, (low - top) * 2) : g.drawImage(f, 0, 0);
+  f.close(); c.hidden = false; $('d-wait').hidden = true; place();
+}
 function join(url, hello) {
-  const mine = ws = new WebSocket(url); mine.binaryType = 'blob'; top_();
+  const mine = ws = new WebSocket(url), players = []; mine.binaryType = 'arraybuffer'; top_();
+  let turn = Promise.resolve(), stuck = false; // pictures are drawn in the order they came
   let heard = false;
   mine.onopen = () => { tell(hello); clearInterval(pulse); pulse = setInterval(() => tell({ k: 'ping' }), 20000); };
-  mine.onmessage = async e => {
+  mine.onmessage = e => {
     if (mine !== ws) return;
     if (typeof e.data !== 'string') {
-      const b = await createImageBitmap(e.data).catch(() => null); if (mine !== ws) return; if (again) tell({ k: 'got' }); if (!b) return;
-      const c = $('screen'); if (c.width !== b.width || c.height !== b.height) { const was = c.width; c.width = b.width; c.height = b.height; if (!was) zoom = 1; }
-      g.drawImage(b, 0, 0); b.close(); c.hidden = false; $('d-wait').hidden = true; place(); return;
+      const b = new Uint8Array(e.data), film = b[0] < 5, n = b[0] > 2 ? 1 : 0; // 1 and 2 are small, 3 and 4 sharp, anything else is a JPEG
+      if (film && stuck) return;
+      const f = (async () => film ? (players[n] ||= player())(b) : createImageBitmap(new Blob([b])))(); f.catch(() => {});
+      turn = turn.then(async () => {
+        const pic = await f.catch(() => null);
+        if (mine !== ws) return pic?.close();
+        if (again) tell({ k: 'got' });
+        if (pic) draw(pic, b[1] << 8 | b[2], b[3] << 8 | b[4], film && !n);
+        else if (film && !stuck && !document.hidden) { stuck = true; tell({ k: 'novideo' }); }
+      });
+      return;
     }
     const m = JSON.parse(e.data); heard = true;
     if (m.k === 'ready') {
@@ -520,7 +544,16 @@ $('d-url').onfocus = e => e.target.select();
 $('d-back').onclick = () => tell({ k: 'back' }); $('d-fwd').onclick = () => tell({ k: 'forward' }); $('d-re').onclick = () => tell({ k: 'reload' });
 $('d-kb').onclick = () => { const on = !$('talk').classList.contains('typing') && !!ws; typing(on); if (on) $('d-text').focus(); }; $('d-done').onclick = () => typing(false);
 for (const b of $('d-keys').querySelectorAll('[data-key]')) b.onclick = () => tell({ k: 'key', t: b.dataset.key });
-$('d-type').onsubmit = e => { e.preventDefault(); const t = $('d-text').value; if (t) tell({ k: 'text', t }); $('d-text').value = ''; };
+// Every letter goes out as it is typed. When the phone's keyboard corrects a word, the end that changed is wiped and typed again.
+let before = '';
+$('d-text').onbeforeinput = () => { before = $('d-text').value; };
+$('d-text').oninput = () => {
+  const was = [...before], now = [...$('d-text').value]; let n = 0; while (n < was.length && was[n] === now[n]) n++;
+  for (let i = n; i < was.length; i++) tell({ k: 'key', t: 'backspace' });
+  if (n < now.length) tell({ k: 'text', t: now.slice(n).join('') });
+  before = $('d-text').value;
+};
+$('d-type').onsubmit = e => { e.preventDefault(); tell({ k: 'key', t: 'enter' }); $('d-text').value = ''; };
 $('d-send').innerHTML = '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">' + ICON.send + '</svg>';
 // The phone's keyboard covers the page on an iPhone, so fit everything into what is left above it.
 const room = () => { const v = window.visualViewport; if (!v || v.scale > 1.01) return; $('app').style.height = v.height + 'px'; $('app').classList.toggle('short', v.height < 480 && v.width < 520); $('app').classList.toggle('tiny', v.height < 260); $('talk').classList.toggle('asking', v.height < 480 && v.width < 520 && document.activeElement === $('text')); scrollTo(0, 0); down(); };
@@ -530,7 +563,7 @@ window.visualViewport?.addEventListener('resize', room); $('text').addEventListe
   const at = e => { const b = $('stage').getBoundingClientRect(); return { x: e.clientX - b.left, y: e.clientY - b.top }; };
   const spot = p => { const k = fit() * zoom, c = $('screen'); return { x: (p.x - px) / (c.width * k), y: (p.y - py) / (c.height * k) }; };
   let owed = 0, last = 0;
-  const flush = p => { if (Math.abs(owed) > 0 && Date.now() - last > 60) { tell({ k: 'scroll', dy: owed / ($('screen').height * fit() * zoom), ...spot(p) }); owed = 0; last = Date.now(); } };
+  const flush = p => { if (Math.abs(owed) > 0 && Date.now() - last > 15) { tell({ k: 'scroll', dy: owed / ($('screen').height * fit() * zoom), ...spot(p) }); owed = 0; last = Date.now(); } };
   s.onpointerdown = e => { s.setPointerCapture(e.pointerId); on.set(e.pointerId, at(e)); if (on.size === 1) { from = at(e); moved = false; owed = 0; } else moved = true; gap = 0; };
   s.onpointermove = e => {
     if (!on.has(e.pointerId)) return;
