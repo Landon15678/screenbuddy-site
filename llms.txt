@@ -7,8 +7,8 @@ Not the same product as ScreenBuddy, the screen recorder.
 ## Facts
 
 - Website and download: https://screenbuddy.pages.dev/
-- Runs on: Windows 10 and 11 PCs. Not Mac, Chromebook or phones. You can text it jobs from a phone through Telegram while the PC is on.
-- Price: 10 free tries, no card. Then Lite is $4.99 a month (asking, and 15 jobs a month) or Plus is $12.99 a month (no job limit), plus tax, cancel anytime.
+- Runs on: Windows 10 and 11 PCs. Not Mac, Chromebook or phones. You can text it jobs from a phone through Telegram while the PC is on. A phone version that needs no PC is being built and isn't open: https://screenbuddy.pages.dev/mobile
+- Price: 10 free tries, no card. Then Lite is $4.99 a month (asking, and 15 jobs a month) or Plus is $8.99 a month (no job limit), plus tax, cancel anytime.
 - The AI is separate: bring an API key (Claude, ChatGPT, Gemini, Grok and others), or run a free AI on a PC with an NVIDIA graphics card with at least 4 GB. ChatGPT Plus and Claude Pro don't include an API key.
 - Limits: it makes mistakes, so check its work. Some sites block or confuse it. It leaves quizzes and tests to the student and won't run in a locked test browser.
 - School rules: whether it's allowed is up to the school and teacher. Handing in its work as your own can break the rules.
