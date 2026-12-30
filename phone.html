@@ -410,7 +410,7 @@ function leave(why, head, button) { close_(); off(why, true, head, button); }
 let slow = 0;
 function away(on) { if (on && working) bubble('The connection dropped, so I stopped. Tell me to go on when it\'s back.'); $('away').hidden = !on; }
 function sorry(e) { // what went wrong, in a title and one button
-  const [head, button] = e.code === 'busy' ? ['The computer is in use', 'Try again'] : e.code === 'offline' ? e.status ? ['The computer is off right now', 'Check again'] : ["You're not connected", 'Try again'] : ["That didn't work", 'Try again'];
+  const [head, button] = e.code === 'busy' ? ['The computer is in use', 'Try again'] : e.code === 'hours' ? ["This month's time is used up", 'Check again'] : e.code === 'blocked' ? ["This account can't use it", 'Check again'] : e.code === 'offline' ? e.status ? ['The computer is off right now', 'Check again'] : ["You're not connected", 'Try again'] : ["That didn't work", 'Try again'];
   off(e.message, true, head, button);
 }
 function hint() { if (store.get('sb-hint')) return; $('hint').hidden = false; $('pc').inert = $('chat').inert = true; $('hint-ok').focus({ preventScroll: true }); }
